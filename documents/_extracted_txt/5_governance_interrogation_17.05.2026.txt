@@ -1,0 +1,2370 @@
+5. Governance interrogation Framework Questions 19.05.2026
+
+These questions are part of a governance interrogation framework, to that differentiates EZPS from other project management applications leveraging AI chatbots.
+
+ 1. Key Principle 
+Some questions risk:
+being too open-ended 
+returning unbounded lists 
+or being ambiguous for an AI model 
+So, I’ve applied 3 rules:
+Add filters (time, severity, phase, status) 
+Add aggregation before detail (count → then drill down) 
+Make intent explicit – the why you’re asking
+
+Q1–12 Portfolio Governance 
+Which inflight projects are currently at risk of delay, based on overdue tasks, active issues, or high risks? 
+ProjectID
+ProjectName
+overdue_task_count
+active_issue_count
+high_risk_count
+601
+Alum Bay 19k
+5
+0
+0
+609
+Ashford 12k
+6
+0
+0
+607
+Barnstable 30k
+8
+0
+0
+603
+Batford 10k
+5
+0
+0
+606
+Clovelly 15k
+8
+0
+0
+602
+Cowes 8k
+8
+0
+0
+608
+Hawley 6k
+2
+0
+0
+610
+Hern Bay 25k
+8
+1
+0
+605
+Mutley 6k
+11
+1
+0
+604
+St. Albans 16k
+8
+0
+0
+The query identified 10 inflight projects that are currently at risk. All these projects have overdue tasks, with counts ranging from 2 to 11 tasks per project. Additionally, 'Hern Bay 25k' and 'Mutley 6k' each have one active issue. No high-impact, high-likelihood risks were found for any of these projects.
+
+DD
+This reply is accurate at the time. I can see my question is too general, and reads like an ad hoc report, which is fine. The question would then be: -
+
+Q1. Name or list the inflight projects currently at risk of delay, based on overdue tasks, active issues, or high risk?
+
+If the table above is not an extract of the db, and is an output of the agent(?), we would need the ability to present this information on screen, or download the list in a simple table (which would be very useful), as this would be too much information to remember using NLP.
+
+In terms of asking more focused questions, along this line of query, I would suggest the following: 
+
+Q1a. Which inflight project is currently at most risk of delay, based on one or more overdue tasks, or on the Legend “Red” status “Threat to the project”?
+
+For this question, the AI would need to understand how the “Red” status in the Legend is defined/weighted. The answer is simply by the planned start and end date of a task plus the threat to project threshold, usually 1 or more + days, when setting up the project. 
+
+Q1b. Which inflight project is currently at most risk of delay, based on an overdue project phase quality gate date closer?
+
+Q1c. Which inflight project is currently at most risk of delay, based on open issues or risk?
+
+Which projects have milestones forecast to slip within the next 7 days? 
+Lawrence Boythorne and for all Managers-
+No projects have milestones forecast to slip within the next 7 days. The query did not return any matching records for milestones due in the upcoming week. This means there are no projects with milestones currently identified as at risk of slipping in that timeframe.
+DD
+This reply is accurate at the time, as data has since been edited and updated.
+
+How many unresolved issues exist per project, and which projects have the highest count? 
+ProjectID
+ProjectName
+unresolved_issue_count
+533
+Aspley Heath 8k
+6
+610
+Hern Bay 25k
+1
+605
+Mutley 6k
+1
+The "Aspley Heath 8k" project has the highest number of unresolved issues, with 6. Two other projects, "Hern Bay 25k" and "Mutley 6k," each have 1 unresolved issue.
+
+DD
+This reply is correct, however, “Aspley Heath 6k” is an unfinished project that was sent to the projects Archive, which means it is closed, but not deleted as a project. Some organisations kill projects, only to revive them again! Our “Projects Archive” allows incomplete projects to be brought back into the live “inflight Project Portfolio” screen. 
+
+The AI Agent might need to check where an incomplete project resides, usually in the Inflight Project Portfolio, but on rare occasions, in the Project Archive.
+
+Which projects contain high or critical risks that could impact delivery timelines? 
+ProjectID
+ProjectName
+Likelihood
+Impact
+calculated_
+risk_score
+number_of_open_
+risks_in_this_category
+610
+Hern Bay 25k
+3
+3
+9
+1
+605
+Mutley 6k
+3
+3
+9
+1
+533
+Aspley Heath 8k
+1
+3
+3
+5
+Two projects have open risks with the highest possible calculated risk score of 9.
+
+**Hern Bay 25k** has one open risk with a Likelihood of 3 and an Impact of 3. Similarly, **Mutley 6k** also has one open risk with a Likelihood of 3 and an Impact of 3.
+
+Additionally, **Aspley Heath 8k** has five open risks, each with a Likelihood of 1 and an Impact of 3, resulting in a calculated risk score of 3.
+DD
+This reply identifying the projects is accurate at the time. The score of 9 is not the highest calculated Risk value, it is just the highest that the AI Agent has found with an open Risk (the highest calculated Risk score is 25).
+
+Risks are calculated as follows: Likelihood, 1,3, or 5. Impact, 1,3, or 5, then a multiple of the two figures, 1, 3, 9, 15, or 25 for final Risk evaluation, and presented in a project portfolio dashboard status and numerical heatmap. 
+
+Issues are calculated as follow: Impact, High (Red status indicator), Medium (Amber status indicator), Low (Green status indicator). Priority; High (Red status indicator), Medium (Amber status indicator), Low (Green status indicator). The two indicators are visible in the project and project portfolio RAID logs.
+
+Again, it would be useful, to have the ability to present this focused information on screen or download the list in a simple table (which would be very useful), as this would be too much information to remember using NLP.
+
+In a situation where there could be dozens of projects in the reply to this query, it might be better if the question was frame as follows:
+
+Q4a. Which projects contain the highest open critical “Risks” score that threatens a project?
+
+Q4b. Which projects contain the highest open critical “Issues” score that threatens a project?
+
+Which projects have dependencies on other projects that are currently delayed? (retain for future readiness) 
+The query identified 234 projects that have dependencies. All of these projects are currently "On Track," meaning their predicted completion dates match their planned completion dates.
+
+However, this result set does not provide information on the delay status of the *other projects* that these projects depend on. Therefore, we cannot determine which projects have dependencies on currently delayed projects from this data.
+DD
+No projects were set up in the UKPLC account, with dependencies on other projects.
+
+Across all inflight projects, which project phase (open or closed) has the highest concentration of risks and issues? 
+
+Jerry Cruncher-
+The "Build" phase of the "Upton 3k" project currently has the highest concentration of risks and issues. This phase has 21 identified risks and 21 issues, totalling 42 items.
+DD
+This reply is not correct.
+
+The “Build Phase” of project “Upton 3k”, had the following Risks and Issues: -
+Build Phase: 
+Risks 7.
+Issues 3
+
+Raid across all 6 Phases of the Upton 3K project: - 
+Risks 23. 
+Issues 17. 
+Assumptions 6. 
+Dependencies 6.
+
+
+
+
+
+
+
+
+
+
+Father Cruncher-
+ProjectID
+
+ProjectName
+PhaseID
+PhaseName
+PhaseStatus
+NoOfRisks
+NoOfIssues
+TotalRaid
+Items
+601
+Alum Bay 19k
+13631
+Initiate
+1
+2
+3
+5
+609
+Ashford 12k
+13679
+Initiate
+1
+0
+5
+5
+606
+Clovelly 15k
+13661
+Initiate
+1
+0
+5
+5
+603
+Batford 10k
+13643
+Initiate
+1
+1
+3
+4
+609
+Ashford 12k
+13680
+Plan
+1
+1
+2
+3
+608
+Hawley 6k
+13673
+Initiate
+1
+1
+2
+3
+610
+Hern Bay 25k
+13685
+Initiate
+1
+1
+2
+3
+605
+Mutley 6k
+13655
+Initiate
+1
+1
+2
+3
+604
+St. Albans 16k
+13649
+Initiate
+1
+1
+2
+3
+607
+Barnstable 30k
+13667
+Initiate
+1
+0
+1
+1
+
+The "Initiate" phase across several projects currently shows the highest concentration of risks and issues.
+
+DD
+This reply is correct at the time. 
+
+
+Specifically, the "Initiate" phase for "Alum Bay 19k" has 5 combined items (2 risks, 3 issues). The "Initiate" phases for "Ashford 12k" and "Clovelly 15k" also have 5 combined items each, all of which are issues. All of these phases are currently open.
+DD
+This reply is correct at the time. 
+
+Across all inflight projects, which open project phase has the highest concentration of risks and issues? 
+ProjectName
+PhaseName
+open_risk_count
+open_issue_count
+total_open_raid_items
+Hern Bay 25k
+Initiate
+1
+1
+2
+
+The project phase with the highest concentration of open risks and issues is "Initiate" within the "Hern Bay 25k" project. This phase currently has a total of 2 open items. Specifically, it has 1 open risk and 1 open issue.
+DD
+This reply is correct at the time. 
+
+
+What is the total contractual or forecast revenue associated with projects currently in that phase? 
+The total contractual or forecast revenue for projects that currently have at least one active phase is 75,318,893.00.
+
+DD
+This reply seems to be calculating all projects, inflight and in the archive on total revenue and is correct. However, my question related to the initiate phase needs to be clearer.
+
+Q8a. What is the contractual revenue of projects currently in the initiate phase of the project portfolio “Work in Progress”? 
+
+The answer could be “Zero”, as no projects are active with tasks in the initiate phase, or one or more projects have tasks to start or complete in the initiate phase of the project and have the Quality Gate open and therefore, a revenue figure is provided by the application. The same question could be asked of any other project and portfolio phase.
+
+
+Across all inflight projects, which project phase (open or closed) has the highest number of delayed tasks or milestones? 
+Father Cruncher-
+ProjectName
+PhaseName
+DelayedTaskCount
+Mutley 6k
+Initiate
+5
+The project phase with the highest number of delayed tasks is "Initiate" within the "Mutley 6k" project. This phase currently has 5 tasks or milestones that are past their planned completion date.
+
+DD
+This reply is not correct at the time. The Initiate phase does have the highest number of delayed tasks, however the number of Risks were 3, the number of Issues were 3. 
+
+For projects identified as delayed, which project managers are responsible, and how many delayed projects does each manage? 
+The query results show that Lawrence Boythorne is responsible for 1 project identified as delayed.
+DD
+It could be that my question is too open, or not specific enough. The question should be re-worded as follows: 
+
+Q10a. For projects seen as under threat, based on the project legend red status, which project managers are responsible and how many delayed projects does each manage, inflight and in the Archive? 
+
+The reply should be: -
+Larry Boythorne: 24 projects (22 in the Archive, 2 inflight)
+Chancellor: 21 projects (19 in the Archive, 2 inflight)
+Jerry Cruncher: 50 (47 in the Archive, 3 Inflight)
+Father Cruncher 43 (40 in the Archive, 3 Inflight)
+
+Which project managers consistently have projects in red or amber phase status, and in which phases? 
+The query did not return any projects or phases with a "red or amber" status. All the project phases found are currently marked with a status of '1', indicating they are on track.
+DD
+It could be that my question is not specific enough and should be as follows:- 
+
+Q11a. Which project phase does each project manager struggle most with, as indicated by the threats to project red status?
+
+Which customers or suppliers are most frequently associated with delayed or at-risk projects? 
+The query identified 6 customers associated with projects that are either delayed or at risk.
+
+Devon and Kent Fibre each have 3 such projects, making them the most frequently associated customers. Herts BB and IoW Fibre are linked to 2 projects each, while Beds BB and Bucks Fibre are associated with 1 project each.
+
+DD
+The reply is correct. However, I should have framed this question better: 
+
+12a. Which Customer of inflight or live projects is most frequently associated with at-risk projects? 
+
+Answer. Kent Fibre has 3 live projects currently at risk and under threat of delay.
+
+12b. Which Customer with live & Archive projects, is most frequently associated with at-risk projects?
+
+Answer: Kent Fibre has 35 projects out of 54 projects, that were at risk and under threat of delay.
+
+These last three questions 10-12 unlock cross-project behavioural intelligence
+
+Q13–22 Project Health – Checked all questions with project Aish 28k
+What is the current health status of Project X, and what are the primary contributing factors (tasks, risks, issues)? 
+The project 'Aish 28k' is currently rated as **Red**, indicating it is delayed or critical. This status is consistent across the project's records.
+DD
+There appears to be 2 projects named Aish 28k (398 and 399). I am not sure what was the test with these two projects. Your AI model agent has collected and replied to Aish 28k Project ID 399. 
+
+The Build phase is Red, and closed late, however, the project caught up time, and was delivered in time for the customer delivery date. 
+
+The primary contributing factor to this status is a significant delay in the expected completion date, which is now November 23, 2023. This is later than the original planned or predicted completion dates, which were either May 31, 2023, or November 6, 2023. There are currently no incomplete tasks, open risks, issues, dependencies, or assumptions recorded for this project.
+DD
+I am not sure this is correct. The Customer Delivery Date (23.11.2023), is the Key date for project delivery. The project completed well before this date (06.11.2023). 
+
+There are other projects in the Archive with many more delayed tasks and project phases and late deliveries than project Aish 28k.
+
+
+
+Which milestones within Project X are at risk of delay, and why? 
+ProjectID
+ProjectName
+MilestoneID
+MilestoneName
+MilestoneDate
+398
+Aish 28k
+null
+null
+null
+399
+Aish 28k
+10986
+MSTN1
+01.03.2023
+399
+Aish 28k
+10988
+MSTN3
+05.05.2023
+399
+Aish 28k
+10989
+MSTN4
+18.10.2023
+399
+Aish 28k
+10987
+MSTN2
+20.03.2023
+
+
+The query results show that for the "Aish 28k" project, none of its four milestones (MSTN1, MSTN2, MSTN3, MSTN4) are currently identified as being at risk of delay.
+DD
+All Milestones were met and on time for this project.
+
+This is because the data indicates:
+*   There are no incomplete tasks linked to any of these milestones.
+*   There are no open risks recorded for the overall "Aish 28k" project.
+*   No open risks are specifically linked to tasks associated with these milestones.
+
+While the milestone dates are in the past, the absence of incomplete tasks or open risks means the provided data does not show any current factors indicating a risk of delay.
+ 
+
+Which milestones in Project X are contractual, and what is their associated financial value? 
+ProjectName
+MilestoneName
+RevenueValue
+Aish 28k
+MSTN1
+92000.00
+Aish 28k
+MSTN2
+100000.00
+Aish 28k
+MSTN3
+100000.00
+Aish 28k
+MSTN4
+100000.00
+For the "Aish 28k" project, there are four milestones with associated financial values. These are MSTN1 valued at 92,000.00, MSTN2 at 100,000.00, MSTN3 at 100,000.00, and MSTN4 also at 100,000.00.
+DD
+This is correct.
+
+Which project phase is Project X currently in, and what is its status (RAG)? 
+ProjectName
+PhaseName
+PhaseStatus
+PhaseOrder
+IsActive
+Matched
+ProjectCount
+MatchedPhase
+CountForProject
+Aish 28k
+Initiate
+1
+1
+true
+2
+12
+Aish 28k
+Plan
+1
+2
+true
+2
+12
+Aish 28k
+Design
+1
+3
+true
+2
+12
+Aish 28k
+Build
+1
+4
+true
+2
+12
+Aish 28k
+Handover
+1
+5
+true
+2
+12
+Aish 28k
+Close
+1
+6
+true
+2
+12
+
+The query identified two projects named 'Aish 28k'. For both projects, the following phases are currently active: Initiate, Plan, Design, Build, Handover, and Close. All these active phases have a status of '1'.
+DD
+I ma not sure why there would be a duplicate project. 
+
+Which tasks in Project X are overdue, and how many days overdue are they? 
+ProjectID
+ProjectName
+TotalTasks
+CompletedTasks
+IncompleteTasks
+TasksWith
+ValidEndDate
+Potentially
+OverdueTasks
+398
+Aish 28k
+54
+54
+0
+28
+0
+399
+Aish 28k
+54
+54
+0
+28
+0
+
+For the project "Aish 28k", there are no overdue tasks. The query results show that all 54 tasks associated with this project are marked as completed. Therefore, no tasks are currently past their due date.
+DD
+This is not correct. In the Build Phase, Task# 50631 Trial Rod & Rope was due to a planned start 05.06.2023 and complete 07.07.2023. 
+Actual task started 05.06.2023 and completed a day late 08.07.2023.
+
+
+Which active issues are currently impacting Project X delivery, and what is their severity? 
+The query did not find any active issues impacting projects named "Aish 28k delivery". This means there are no recorded risks with a defined likelihood and impact for these projects that match the search criteria.
+Abbess 6k-
+No active issues were found for the 'Abbess 6k' project. The query returned no matching records for active risks under the specified filters.
+DD
+The project is closed and, in the Archive, which is why there are no active issues. Active issues should only be found in inflight projects, in the projects portfolio.
+
+
+Which risks could impact completion of the current project phase? 
+ProjectName
+Phase
+Name
+RiskID
+RiskDescription
+MitigationPlan
+Likelihood
+Impact
+RiskScore
+RiskOwner
+DateRaised
+Hern Bay 25kInitiate2377Key risk omitted 
+cross-functional workshop
+3
+3
+9
+Father Cruncher
+29.03.2026
+Mutley 6kInitiate2374Hazard misidentification 
+conduct RAMS review
+3
+3
+9
+Jerry Cruncher
+29.03.2026
+Aspley Heath 8k
+Build
+2250
+Delays due to blockages located during TR and R
+ASAP Report Blockage with location and photographs to PM
+1
+3
+3
+Mack Gregery
+23.12.2024
+Aspley Heath 8k
+Close
+2252
+Project closure delayed. Outstanding scope or financial issues
+Complete a project closure checklist process to close the project.
+1
+3
+3
+Father Cruncher
+07.02.2025
+Aspley Heath 8k
+Design
+2249
+Test plan does not prove customer requirements
+Involve customer & stakeholders to development test plan.
+1
+3
+3
+Bentley Drummle
+13.12.2024
+Aspley Heath 8k
+Handover
+2251
+Hand over rejected. Service build or documentation below standard.
+Involve service desk personnel early in the project to align requirements.
+1
+3
+3
+Father Cruncher
+17.01.2025
+Aspley Heath 8k
+Plan
+2248
+Permission not granted within required time
+Maintain regular communication with permitting authorities.
+1
+3
+3
+Joe Trabbs
+26.11.2024
+The query identified 7 active risks that could impact various project phases.
+
+DD
+This reply is correct at the time. It would be useful, to have the ability to present this information on screen or download the list in a simple table, as this would be too much information for a user to remember using NLP.
+
+
+The highest-scoring risks (Likelihood 3, Impact 3, Score 9) are:
+*   For the "Hern Bay 25k" project's "Initiate" phase: "Key risk omitted", with a mitigation plan of "cross-functional workshop".
+*   For the "Mutley 6k" project's "Initiate" phase: "Hazard misidentification", to be mitigated by conducting a RAMS review.
+DD
+This reply would be fine using NLP, in an Agent DM, or voice reply.
+
+Several other risks (Likelihood 1, Impact 3, Score 3) were found across different phases of the "Aspley Heath 8k" project, including potential delays, rejected handovers, and issues with test plans or permissions. Each of these has a specific mitigation plan and an assigned owner.
+DD
+This reply would be fine using NLP, in an Agent DM, or voice reply.
+
+Are any identified risks likely to delay the overall project completion date? 
+ProjectIDProjectNamePlanned
+Completion
+DateExpected
+Completion
+DatePredicted
+Completion
+DateRiskIDRiskDescriptionMitigationPlanLikelihoodImpactRiskScore610Hern Bay 25k07.08.202624.08.202605.08.20262377Key risk omitted cross-functional 
+workshop339605Mutley 6k12.06.202607.08.202611.06.20262374Hazard misidentification conduct RAMS review339533Aspley Heath 8k11.02.202527.02.202511.02.20252248Permission not granted within required timeMaintain regular 
+communication with 
+permitting authorities.133533Aspley Heath 8k11.02.202527.02.202511.02.20252249Test plan does not prove customer requirementsInvolve customer & 
+stakeholders to development
+ test plan.133533Aspley Heath 8k11.02.202527.02.202511.02.20252250Delays due to blockages located during TR and RASAP Report Blockage 
+with location and photographs
+to PM133
+Yes, the query identified several active risks across three projects that could impact their completion dates.
+
+For example, the "Hern Bay 25k" project has a risk related to "Key risk omitted" with a high risk score. Similarly, the "Mutley 6k" project faces a "Hazard misidentification" risk. The "Aspley Heath 8k" project has multiple risks, including potential delays due to permissions not being granted on time and blockages.
+DD
+This reply would be fine using NLP, in an Agent DM, or voice reply.
+
+
+How has Project X’s phase status changed over time (phase DNA pattern)? 
+The query found two projects named "Aish 28k". Both projects follow the same sequence of phases: Initiate, Plan, Design, Build, Handover, and Close.
+
+For all phases across both "Aish 28k" projects, the `PhaseStatus` is consistently recorded as '1'. All phases are currently marked as active.
+
+However, the `LastPhaseRecordUpdate` column is empty for all phases. This means the current results do not provide historical data to show how the phase status has changed over time.
+DD
+The application rule is, within a project, only one project phase containing one of more tasks, can be active. It is not possible in the application to start tasks in the next project phase, until the previous tasks and phase quality gate are closed. However, there is an anomaly between the predicted completion date 31.05.2023 and the actual completion date 06.11.2023 which I cannot explain. Customer delivery date is 23.11.2023 which makes the project delivered on time.
+
+Which assumptions in Project X have not yet been validated and could introduce risk? 
+ProjectID
+ProjectName
+AssumptionID
+AssumptionDescription
+AssumptionStatus
+DateRaised
+ProjectExists
+TotalAssumptionsForProject
+398
+Aish 28k
+812
+Equipment will be available for delivery when required
+2
+24.05.2023
+1
+6
+399
+Aish 28k
+818
+Equipment will be available for delivery when required
+2
+24.05.2023
+1
+6
+399
+Aish 28k
+820
+Assumption that all required info can be collected
+2
+20.10.2023
+1
+6
+398
+Aish 28k
+814
+Assumption that all required info can be collected
+2
+20.10.2023
+1
+6
+399
+Aish 28k
+816
+All required parties are available
+2
+20.04.2023
+1
+6
+398
+Aish 28k
+810
+All required parties are available
+2
+20.04.2023
+1
+6
+398
+Aish 28k
+811
+Required senior Technical Resource is available
+2
+12.05.2023
+1
+6
+399
+Aish 28k
+817
+Required senior Technical Resource is available
+2
+12.05.2023
+1
+6
+399
+Aish 28k
+815
+Assumes qualified technical staff have capacity
+2
+07.02.2023
+1
+6
+398
+Aish 28k
+809
+Assumes qualified technical staff have capacity
+2
+07.02.2023
+1
+6
+399
+Aish 28k
+819
+Customer team is available
+2
+06.10.2023
+1
+6
+398
+Aish 28k
+813
+Customer team is available
+2
+06.10.2023
+1
+6
+
+The query identified 6 distinct assumptions for 'Aish 28k' that are currently at status '2', suggesting they have not yet been validated. These include assumptions about equipment availability, information collection, and the availability of various required teams and technical resources. These assumptions were raised between February and October 2023. It's worth noting that these assumptions are associated with two different project IDs (398 and 399) both named 'Aish 28k'.
+
+DD
+This reply/conclusion is correct.
+
+These last three questions 20-23 directly support our telemetry vision
+Q23–32 Milestone Governance  
+
+Is Milestone X forecast to be delivered on time? If not, why? 
+No, a definitive forecast for "MSTN 1" cannot be made at this time.
+
+The query found two projects, "Abberly 10k" and "Test Project 2", that include a milestone named "MSTN 1". For both of these milestones, the target delivery date is missing or invalid, preventing an assessment of whether they are on track. While neither milestone has any incomplete tasks or high-impact open risks, the absence of a target date means we cannot determine if they will be delivered on time.
+DD
+For Project Abberly 10k (ID280), MSTN1 was allocated to a task, and the task was completed on time 25.01.2023. This information is in the project Health Dashboard, project plan and in the Inflight home screen. 
+
+
+Which tasks must be completed to achieve Milestone X? 
+The query found one project, 'Abberly 10k', with tasks linked to 'MSTN 1' in its 'Initiate' phase. This milestone has one task associated with it, and that task is already completed. Therefore, no outstanding tasks need to be completed to achieve 'MSTN 1' for this project and phase.
+DD
+This is correct.
+
+MSTN6- To achieve "MSTN 6", one task is identified: "Close Invoice Payments". This task is part of the "Close" phase within the "Abberly 10k" project. It was owned by Lawrence Boythorne and was planned and completed between April 25, 2023, and May 1, 2023. The task is already marked as completed.
+DD
+This is correct.
+
+Which tasks are currently blocking Milestone X? 
+The query did not return any tasks that are currently blocking "MSTN 6". This means there are no uncompleted tasks associated with any milestone named "MSTN 6" within your organization.
+DD
+This is correct to date. One or more of live projects have yet to reach the phase containing MSTN6. Please note, MSTN6 is a place name, which can be used in more than one project, with no connection or dependency on either project.  
+
+
+Which risks could impact Milestone X delivery? 
+The query did not return any high-scoring risks (with a RiskScore of 15 or more) that are currently active and associated with the 'MSTN 6' milestone. This means no matching records were found for the specified criteria.
+
+
+
+DD
+This is correct. Projects with 6 Milestones or more (MSTN6), have yet to reach their task start date, or have an open Issue or Risk associated with the task, which means there are no MSTN6 delay to date.
+
+Which dependencies could delay Milestone X? 
+The query found one milestone named 'MSTN 6' within the 'Abberly 10k' project. However, there are no incomplete tasks associated with this milestone. Therefore, no open dependencies were identified that could delay 'MSTN 6'.
+DD
+This is correct.
+
+Are there any unassigned milestones within Project X? 
+There are no unassigned milestones for the project 'Aish 28k'.
+
+The query found two projects named 'Aish 28k', but neither of them has any milestone tasks defined at all. Therefore, there are no milestones to be assigned.
+DD
+This is not quite correct. 4 Milestones were created in project Aish 28k (ID399), all of which were assigned to tasks and tasks completed on time.
+
+For the "Abberly 10k" project, the query found six milestones: MSTN 1, MSTN 2, MSTN 3, MSTN 4, MSTN 5, and MSTN 6. For each of these milestones, all linked tasks have an assigned owner. Therefore, there are no unassigned tasks associated with any of the milestones in "Abberly 10k".
+DD
+This is correct.
+
+Are there any missed milestones within Project X? 
+ProjectIDProjectNamePlanned
+Completion
+DateExpected
+Completion
+DatePredicted
+Completion
+DateMilestoneIDMilestoneNameMilestoneDateConverted
+MilestoneDateIsMilestoneMissedProjectMatchCountTotalMilestonesForProject280Abberly 10k04.05.202326.05.202304.05.202310502MSTN 601.05.20232023-01-05Yes16280Abberly 10k04.05.202326.05.202304.05.202310500MSTN 410.04.20232023-10-04Yes16280Abberly 10k04.05.202326.05.202304.05.202310498MSTN 204.03.20242024-04-03Yes16
+Yes, the "Abberly 10k" project has missed milestones.
+
+Specifically, three milestones have passed their scheduled dates: 
+"MSTN 6" (due on January 5, 2023), 
+"MSTN 4" (due on October 4, 2023), and 
+"MSTN 2" (due on April 3, 2024). The project has a total of six milestones.
+DD
+This is incorrect. All Milestones for this project were on time. The dates above, provided by the AI Agent, are USA formatted dates which are not the same as we format dates in the UK and in our db. 
+For example, MSTN6 due date 01.05.2023 is 1st May 2023. 
+The USA format read this as the month first, followed by the month, then year. The same date in the USA would be January 5th, 2026 and incorrect. 
+
+
+
+
+
+For missed milestones, what is the total value of contractual payment milestones?
+No missed contractual payment milestones were found for Organization ID 87. This means there are no uncompleted tasks associated with past-due milestones that have a revenue value.
+DD
+This is not correct. In the project Archive, project Buleigh Wood 10k (ID571), has MSTN2 a contractual payment attached to a task that was late, and therefore a missed Milestone. There are likely to be others.
+It could be that I needed to be more specific with the query, or question, such as: -
+
+30a. What is the total value of contractual payments, for all missed Milestones of Inflight Projects Portfolio?
+
+30b. What is the total value of contractual payments, for all missed Milestones in the Projects Archive?
+
+
+Which milestone types (e.g. contractual, regulatory) are most frequently delayed across projects? 
+MilestoneName
+TotalMilestones
+Milestones
+PastDueDate
+MilestonesWith
+IncompleteTasks
+MSTN1
+155
+76
+3
+MSTN3
+155
+59
+9
+MSTN2
+156
+55
+9
+MSTN4
+156
+48
+9
+MSTN5
+59
+20
+9
+Customer Acceptance 
+17
+6
+0
+Contract Framework signed
+11
+5
+0
+Purchases Complete
+4
+4
+0
+MSTN6
+9
+3
+9
+All Invoices Closed
+7
+3
+0
+Invoice payments Closed
+6
+3
+0
+Equipment Procured
+7
+1
+0
+Procurement Complete
+5
+1
+0
+Sign Contract Framework
+1
+1
+0
+Purchases Completed
+1
+1
+0
+MSTN 6
+1
+1
+0
+Invoices Payments Closed
+1
+1
+0
+MSTN 2
+1
+1
+0
+MSTN 4
+1
+1
+0
+Progress 2
+1
+1
+0
+MSTN7
+1
+0
+1
+Invoices Closed
+3
+0
+0
+MSTN 1
+2
+0
+0
+MSTN 3
+1
+0
+0
+MSN3
+1
+0
+0
+MSTN 5
+1
+0
+0
+Progress 1
+1
+0
+0
+
+The query shows that "MSTN1" is the most frequently delayed milestone type, with 76 out of 155 milestones past their due date. Following this, "MSTN3" has 59 delayed milestones, and "MSTN2" has 55 delayed milestones. "MSTN4" and "MSTN5" also show significant delays, with 48 and 20 milestones past due, respectively. Many of these top delayed milestones still have associated incomplete tasks.
+DD
+This is correct, as the Initiate Phase tasks is where MSTN1 is often allocated to Sales related Tasks, which have a high level of delays. 
+
+What is the total value of at-risk contractual milestones across the portfolio? 
+2,196,000.00
+DD
+Not sure how this figure is calculated? Could be the Inflight project portfolio work in progress (WIP), at the time? 
+
+
+The last three questions 30-32 brings in cashflow intelligence 
+Q33–36 Task Execution Intelligence 
+Improved flow (hierarchical)
+
+How many tasks are currently overdue across all projects? 
+There are 93 tasks currently overdue across all projects. These are tasks that have not yet been completed, and their planned end date has already passed.
+DD
+As project tasks have been updated since the data base snapshot, it is difficult to confirm this figure is correct. Also, does this figure include incomplete project tasks in the Project Archive?
+
+This question might help with more clarity as follows: -
+
+33a. In the Inflight Project Portfolio, how many tasks are currently overdue across all projects?
+
+Which project managers have overdue tasks, and how many per project manager? 
+ProjectManagerName
+OverdueTaskCount
+Father Cruncher
+38
+Jerry Cruncher
+27
+Lawrence Boythorne
+15
+Chancellor
+13
+The query identified four project managers with overdue tasks. Father Cruncher has the most with 38 overdue tasks, followed by Jerry Cruncher with 27. Lawrence Boythorne has 15 overdue tasks, and Chancellor has 13.
+DD
+This reply appears to be correct. The Project Manager performance ranking, for testing purposes would also confirm this.
+
+Which projects have the highest number of overdue tasks? 
+ProjectID
+ProjectName
+overdue_task
+_count
+533
+Aspley Heath 8k
+22
+605
+Mutley 6k
+11
+607
+Barnstable 30k
+8
+606
+Clovelly 15k
+8
+602
+Cowes 8k
+8
+610
+Hern Bay 25k
+8
+604
+St. Albans 16k
+8
+609
+Ashford 12k
+6
+601
+Alum Bay 19k
+5
+603
+Batford 10k
+5
+608
+Hawley 6k
+2
+505
+Test Project 2
+2
+The project with the highest number of overdue tasks is "Aspley Heath 8k", with 22 tasks. Several other projects also have a significant number of overdue tasks, including "Mutley 6k" with 11, and "Barnstable 30k", "Clovelly 15k", "Cowes 8k", "Hern Bay 25k", and "St. Albans 16k" each with 8 overdue tasks. In total, 12 projects were found to have overdue tasks.
+
+
+DD
+This reply is correct. However, project Aspley Heath 8k (ID533), is an incomplete project in the Projects Archive. 
+
+Test Project 2 (ID505), is also an incomplete project that resides in the Projects Archive. 
+
+The query, or question might be framed better as: -
+
+35a. Which project have the highest number of overdue tasks, to obtain a One project reply for this question.
+
+35b. List the top five projects in descending order, by the number of multiple overdue tasks?  
+
+For Project X, which tasks are blocking other tasks? 
+For the 'Abberly 10k' project, which has 54 tasks, the query found 324 dependencies with a status of '2'. This result indicates the total number of dependencies with this specific status but does not identify the individual tasks that are blocking others.
+DD
+Not quite sure how to interpret this reply. There was a total of 26 RAIDs attached to tasks. All tasks and project phases were completed on time.
+
+For the "Adstock 40k" project, the query found one matching project record.
+
+However, it could not retrieve information about which tasks are blocking others. This is because the necessary dependency data table was not available for this request.
+DD
+Understood. Based on the project plan, 3 tasks were in the Build Phase were amber, but no task was a delay and threat to the project.
+
+The project "Adstock 40k" has 6 phases and 54 tasks in total.
+DD 
+This is correct.
+
+Who owns the tasks that are delaying Project X delivery? 
+The query did not return any tasks for the 'Abberly 10k delivery' project. This means either the project does not exist, or it has no incomplete tasks that match the query's criteria. Therefore, no task owners could be identified for delaying tasks on this project.
+DD
+Not sure why the AI model selected Abberly 10k (ID280). All tasks were completed on time and milestone dates met. There are many other projects in the Projects Archive, with delayed task completion, and missed milestones. 
+
+Could it be the case that the model searched and found the first project in alphabetical order for the query?
+
+Which tasks have dependencies that are not yet completed? 
+The query did not return any tasks for the "Aller 10k delivery" project. This means there are no matching records for this project in the system, so no task owners can be identified.
+
+DD
+This is not correct. Aller 10k (ID420), has all tasks and project phases completed on time.
+
+
+
+
+Which tasks have active issues logged against them? 
+ProjectID
+ProjectName
+PhaseID
+PhaseName
+TaskID
+TaskName
+active_
+issue_count
+533
+Aspley Heath 8k
+13226
+Build
+57018
+QA Contractor Work
+1
+533
+Aspley Heath 8k
+13228
+Close
+57030
+Close Project
+1
+533
+Aspley Heath 8k
+13225
+Design
+57009
+Test Plan
+1
+533
+Aspley Heath 8k
+13227
+Handover
+57025
+Customer Acceptance
+1
+533
+Aspley Heath 8k
+13224
+Plan
+56997
+Scope Documents with Contractors
+1
+533
+Aspley Heath 8k
+13224
+Plan
+56999
+Wayeleave & Permitting
+1
+610
+Hern Bay 25k
+13685
+Initiate
+65384
+Risk Assessment
+1
+605
+Mutley 6k
+13655
+Initiate
+65111
+Health & Safety Assessment
+1
+The query found 8 tasks across 3 projects that currently have active issues logged against them.
+
+Specifically:
+*   For the "Aspley Heath 8k" project, tasks like "QA Contractor Work", "Close Project", "Test Plan", "Customer Acceptance", "Scope Documents with Contractors", and "Wayeleave & Permitting" each have one active issue.
+*   The "Hern Bay 25k" project has one active issue against the "Risk Assessment" task.
+*   The "Mutley 6k" project has one active issue against the "Health & Safety Assessment" task.
+DD
+This is correct. Project Aspley Heath 8k (ID533), is an incomplete and nonactive project in the Project Archive. The AI agent will need to check whether a project is inflight or in the Archive. Information on both status can be important. 
+
+Which tasks are linked to milestones? 
+The query returned 500 records, showing tasks that are linked to specific milestones within various projects.
+
+For example, the "Abberly 10k" project has milestones like "MSTN 1" which includes the task "Sign Contract Framework Agreement", and "MSTN 2" with the task "Reserve 3rd Party Space". Most of the tasks listed are marked as completed, but some projects, such as "Alum Bay 19k" and "Ashford 12k", have several tasks that are not yet completed.
+DD
+This reply is correct. 
+
+I could improve the question as follows as the AI Agent has checked all project tasks linked to milestones Inflight and in the Project Archive, hence 500. The question should be: 
+
+Q40a. Which projects tasks have milestones to be met this week?
+
+Q40b. Which projects tasks, have milestones to be met next week?
+
+Q40c. Which projects tasks, have milestones missed this week? 
+
+
+Of those tasks, which are linked to contractual payment milestones? 
+The query identified 500 tasks that are linked to contractual payment milestones. These tasks span various projects and phases, each associated with a specific milestone date and revenue value.
+
+For example:
+*   In the "Abberly 10k" project, the "As Built Details to Openreach" task (Build phase) is linked to "MSTN 4" on 10.04.2023, valued at £30,000.00.
+*   For the "Adstock 40k" project, the "Sign Contract Framework Agreement" task (Initiate phase) is tied to "MSTN1" on 22.02.2023, with a revenue value of £100,000.00.
+*   The "Customer Acceptance" task in the "Handover" phase of the "Alum Bay 19k" project is linked to "MSTN5" on 24.06.2026, valued at £117,000.00.
+DD
+This reply is correct. 
+
+However, based on the revised questions 40a, b & c, the following questions could be asked.
+
+Q41a. Of the projects tasks with milestones to be met this week, which have contractual payments and what is the value of each?
+
+Q41b. Of the projects tasks with milestones to be met next week, which have contractual payments and what is the value of each?
+
+Q41c. Of the projects tasks with milestones missed this week, which have contractual payments and what is the value of each?
+
+Q41d. Of the projects tasks with milestones missed last week, which have contractual payments and what is the value of each?
+
+Q41e. Of the projects tasks with milestones missed last week, what is their total contractual payments?
+
+What is the total value of payments at risk due to delayed tasks? 
+The total value of payments at risk due to delayed tasks is $370,000. This amount represents the revenue from milestones linked to tasks that are incomplete and have passed their scheduled end date for Organization ID 87.
+DD
+As the project status has changed, at the time of this query, this reply may well be correct.
+
+Which tasks repeatedly become overdue across multiple projects (pattern detection)? 
+TaskName
+projects_with_overdue_task_count
+Quality Gate Sign-Off
+11
+Project Review
+5
+Customer Acceptance
+4
+Sales Order Entry
+4
+Close out Invoice Payments
+3
+Close Project
+3
+Close Quality Gate 5
+3
+Desktop Survey
+3
+Project Initiation Document
+3
+Pull Sub-Duct
+3
+Agree Payment Phasing with Customer
+2
+Blow Fibre
+2
+Close Invoice Payments
+2
+Close Quality Gate 1
+2
+Close Quality Gate 6
+2
+Confirm Contractor Accreditations
+2
+Final Design Validation
+2
+Issue Revised Pricing
+2
+Procure Equipment
+2
+Sign Contract/Framework Agreement
+2
+Test Plan
+2
+
+The query identified tasks that are currently overdue across multiple projects.
+
+The most frequently overdue task is "Quality Gate Sign-Off," which is incomplete and past its deadline in 11 different projects. Other tasks commonly overdue include "Project Review" (5 projects), "Customer Acceptance" (4 projects), and "Sales Order Entry" (4 projects). In total, 21 distinct tasks were found to be overdue in more than one project.
+DD
+Without checking every delayed project in the Archive, I am surprised task "Quality Gate Sign-Off," is only overdue in 11 different projects. 
+
+The other tasks listed seem to have low figures for overdue tasks, when there are 243 plus threat to project task delays in the Project Archive alone.
+
+It might be better for me to reframe the question as follows: 
+
+43a. List the top three tasks with the figure, that are repeatedly overdue across multiple projects?
+
+43b. List the top five tasks with the figure, that are most commonly overdue across multiple projects? (This question is to test intent). 
+
+Which contractors or teams are most frequently associated with delayed tasks? 
+TaskOwner
+DelayedTaskCount
+Father Cruncher
+24
+Jerry Cruncher
+15
+Chancellor
+10
+Lawrence Boythorne
+10
+Bentley Drummle
+7
+Hebert Lobb
+6
+Mack Gregery
+5
+Wallace Snagsby
+3
+Charles Darney
+2
+Woolwich
+2
+Joe Trabbs
+2
+Bill Turkinghorn
+2
+The Avenger
+1
+Compeyson
+1
+Wemmick
+1
+Boney Manner
+1
+Richard Carstone
+1
+The query identified task owners with outstanding tasks that are past their planned completion date.
+
+"Father Cruncher" is associated with the highest number of delayed tasks, totaling 24. Following them are "Jerry Cruncher" with 15 delayed tasks, and "Chancellor" and "Lawrence Boythorne" each with 10. In total, 17 different task owners have delayed tasks.
+
+DD
+This reply appears to be correct. Difficult for me to check, but the pattern of behaviour is correct by testing design.
+
+
+
+
+
+
+
+
+This last question 44, is behaviour plus supplier intelligence
+Q45-52 Root Cause Governance (Refined + Expanded)
+These questions are highly important, aimed at being more “AI-reasonable”.
+
+Why is Project X delayed? Identify primary root causes across tasks, issues, risks, and dependencies. 
+ProjectIDProjectNameStartDatePlanned
+Completion
+DateExpected
+Completion
+DatePredicted
+Completion
+DateActual
+Completiond
+DateProjectRag
+StatusIncomplete
+TaskCountOpenIssueCountHighRiskCountOpenDependencyCountOpenAssumptionCountTopRiskDescriptionTopRiskScore420Aller 10k10.01.202311.05.202326.05.202311.05.2023null300000nullnullThe 'Aller 10k' project is currently delayed, indicated by its Red status. Its expected completion date of May 26, 2023, is later than the planned completion date of May 11, 2023.
+DD
+This is not correct. The project is completed on time 11.05.2023, the Customer delivery date is 26.05.2023. The project is in the projects archive.
+
+However, the query did not identify any incomplete tasks, open issues, high-impact risks, open dependencies, or open assumptions. This suggests that the root causes for the delay are not found within these specific categories based on the current data.
+DD
+This project and tasks were completed on time, which is why the AI model cannot find any incomplete tasks. Not sure why this project was selected by the AI model?
+
+What is the root cause of Milestone X delay? 
+The query results do not indicate that MSTN2 milestones are currently delayed for any project. For the vast majority of projects, there are no incomplete tasks or open risks associated with their MSTN2 milestone.
+DD
+This reply is correct at the time.
+
+A few projects, including "Alum Bay 19k" and "Ashford 12k", show one incomplete task named "Reserve 3rd Party Space" linked to their MSTN2 milestone. However, these specific milestones and tasks are scheduled for completion in April 2026, suggesting they are future items and not yet delayed.
+DD
+This reply is correct at the time.
+
+
+Which risks have materialised into active issues? 
+RiskID
+ProjectName
+RiskDescription
+MitigationPlan
+RiskScore
+RiskOwner
+DateRaised
+2248
+Aspley Heath 8k
+Permission not granted within required time
+Maintain regular communication with permitting authorities.
+3
+Joe Trabbs
+26.11.2024
+2249
+Aspley Heath 8k
+Test plan does not prove customer requirements
+Involve customer & stakeholders to development test plan.
+3
+Bentley Drummle
+13.12.2024
+2250
+Aspley Heath 8k
+Delays due to blockages located during TR and R
+ASAP Report Blockage with location and photographs to PM
+3
+Mack Gregery
+23.12.2024
+2251
+Aspley Heath 8k
+Hand over rejected. Service build or documentation below standard.
+Involve service desk personnel early in the project to align requirements.
+3
+Father Cruncher
+17.01.2025
+2252
+Aspley Heath 8k
+Project closure delayed. Outstanding scope or financial issues
+Complete a project closure checklist process to close the project.
+3
+Father Cruncher
+07.02.2025
+2377Hern Bay 25kKey risk omitted 
+cross-functional workshop
+9
+Father Cruncher
+29.03.2026
+2374Mutley 6kHazard misidentification 
+conduct RAMS review
+9
+Jerry Cruncher
+29.03.2026
+The query could not determine which risks have materialized into active issues because the necessary information about issues was not available.
+
+DD
+In our application, there is no direct connection between Risks and Issues, unless the Risk ID has been noted as additional information in a connecting Issue. 
+
+However, the query did return 7 active risks across three projects: 'Aspley Heath 8k', 'Hern Bay 25k', and 'Mutley 6k'. These risks include potential issues such as 'Permission not granted within required time' and 'Hazard misidentification'. Each risk has a mitigation plan, an assigned owner, and a calculated risk score.
+DD
+This reply is correct.
+
+Which dependencies are currently threatening project delivery? 
+
+Project
+ID
+ProjectName
+Planned
+Completion
+Date
+Expected
+Completion
+Date
+Predicted
+Completion
+Date
+Dependency
+ID
+Dependency
+Description
+DependencyStatus
+533Aspley Heath 8k11.02.202527.02.202511.02.20251451Dependency on revised pricing 
+& contractor responses 
+1
+533
+Aspley Heath 8k
+11.02.2025
+27.02.2025
+11.02.2025
+1452
+Dependency on customer for 
+site details/access
+1
+533
+Aspley Heath 8k
+11.02.2025
+27.02.2025
+11.02.2025
+1453
+Dependency on Test 
+Engineer availability with 
+specialist equipment
+1
+533
+Aspley Heath 8k
+11.02.2025
+27.02.2025
+11.02.2025
+1454
+Handover to service desk 
+billing cash collection may be 
+delayed if handover is rejected
+1
+533
+Aspley Heath 8k
+11.02.2025
+27.02.2025
+11.02.2025
+1455
+Dependency on critical 
+handover and closure tasks
+1
+
+The project "Aspley Heath 8k" (Project ID 533) currently has 5 active dependencies that could impact its delivery. These include dependencies on revised pricing and contractor responses, customer details and site access, and the availability of a Test Engineer with specialist equipment.
+DD
+This reply is correct.
+
+Additionally, there are dependencies related to critical handover and closure tasks, and a potential delay if the handover to the service desk for billing and cash collection is rejected. The project's planned and predicted completion date is February 11, 2025, while the expected completion date is February 27, 2025.
+
+What actions should be prioritised to bring Project X back on schedule? 
+The project "Aspley Heath 8k" (Project ID 533) currently has 5 active dependencies that could impact its delivery. These include dependencies on revised pricing and contractor responses, customer details and site access, and the availability of a Test Engineer with specialist equipment.
+DD
+This is correct. However, the project is inactive and in the Projects Archive. The AI Model should only be querying Inflight projects. Incomplete projects in the Archive should not be included in this query. Perhaps I should have worded the query better, such as: -
+
+49a. List the projects in the project portfolio that are not on schedule?
+49b. What actions should be prioritised to bring a named Project (X), back on schedule?
+
+Additionally, there are dependencies related to critical handover and closure tasks, and a potential delay if the handover to the service desk for billing and cash collection is rejected. The project's planned and predicted completion date is February 11, 2025, while the expected completion date is February 27, 2025.
+DD
+This reply is not quite accurate. The predicted completion date is correct. The expected completion date should be worded as the planned completion date. The completion date mentioned in the reply, 27.02.3035 is the Customer Delivery Date.
+
+Were early warning signals present before the delay occurred? If so, what were they? 
+Yes, early warning signals are present for these projects. All 255 projects returned are currently classified with a Red RAG status, indicating they are delayed or critical.
+DD
+This is not correct. Around 20% of all projects have no tasks delays, or threats to projects.
+
+Additionally, many projects show other warning signs. For example, several projects have a significant number of incomplete tasks, with some having between 33 and 49 tasks still outstanding. One project, "Aspley Heath 8k", also has 5 open risks. While these projects are marked Red, their predicted completion dates are not currently later than their planned completion dates.
+DD
+As mentioned, this project is incomplete, currently closed and in the projects archive.
+
+Which assumptions contributed to current issues or delays? 
+chancellor
+AssumptionID
+ProjectID
+ProjectName
+ProjectScheduleStatus
+NumberOfOpen
+IssuesLinked
+ToProject
+1457
+533
+Aspley Heath 8k
+On Track
+6
+1458
+533
+Aspley Heath 8k
+On Track
+6
+1459
+533
+Aspley Heath 8k
+On Track
+6
+1460
+533
+Aspley Heath 8k
+On Track
+6
+1461
+533
+Aspley Heath 8k
+On Track
+6
+1462
+533
+Aspley Heath 8k
+On Track
+6
+
+The query identified 6 assumptions linked to the 'Aspley Heath 8k' project. Although this project is currently reported as 'On Track' for its schedule, it has 6 open issues. The assumptions identified are 1457, 1458, 1459, 1460, 1461, and 1462.
+DD
+Although this reply is current, this project is incomplete, currently closed and in the projects archive.
+
+
+Jerry Cruncher
+Assumption
+ID
+Assumption
+Description
+Assumption
+DateRaised
+ProjectID
+ProjectName
+Planned
+Completion
+Date
+Predicted
+Completion
+Date
+ProjectScheduleStatus
+LinkedOpenIssueCount
+1462
+Assumption that all required info can be collected
+31.01.2025
+533
+Aspley Heath 8k
+11.02.2025
+11.02.2025
+On Track or Not Applicable
+6
+1461
+Customer team is available
+21.01.2025
+533
+Aspley Heath 8k
+11.02.2025
+11.02.2025
+On Track or Not Applicable
+6
+1460
+Equipment will be available for delivery when required
+17.12.2024
+533
+Aspley Heath 8k
+11.02.2025
+11.02.2025
+On Track or Not Applicable
+6
+1459
+Required senior Technical Resource is available
+11.12.2024
+533
+Aspley Heath 8k
+11.02.2025
+11.02.2025
+On Track or Not Applicable
+6
+1458
+All required parties are available
+02.12.2024
+533
+Aspley Heath 8k
+11.02.2025
+11.02.2025
+On Track or Not Applicable
+6
+
+The query identified 5 assumptions related to the "Aspley Heath 8k" project that are contributing to current issues.
+
+Although the project's schedule is currently "On Track or Not Applicable," all these assumptions are linked to 6 open issues. The assumptions include the availability of required information, the customer team, equipment, senior technical resources, and all required parties.
+DD
+Although this reply is current, this project is incomplete, currently closed and in the projects archive.
+
+Which phase did the root cause of delay originate in?
+PhaseID
+PhaseName
+ProjectName
+open_risk
+_count
+open_issue
+_count
+total_potential_
+root_causes
+13224
+Plan
+Aspley Heath 8k
+1
+2
+3
+13226
+Build
+Aspley Heath 8k
+1
+1
+2
+13228
+Close
+Aspley Heath 8k
+1
+1
+2
+13225
+Design
+Aspley Heath 8k
+1
+1
+2
+13227
+Handover
+Aspley Heath 8k
+1
+1
+2
+13685
+Initiate
+Hern Bay 25k
+1
+1
+2
+13655
+Initiate
+Mutley 6k
+1
+1
+2
+
+The "Plan" phase of the "Aspley Heath 8k" project has the highest number of potential root causes of delay, with 1 open risk and 2 open issues. Other phases within "Aspley Heath 8k" (Build, Close, Design, Handover) each have 1 open risk and 1 open issue. Additionally, the "Initiate" phase for both "Hern Bay 25k" and "Mutley 6k" projects also show 1 open risk and 1 open issue each.
+DD
+For project Aspley Heath 10k this reply is current, even though the project is incomplete, currently closed and in the projects archive.
+
+The application allows projects to be created with pre-loaded Risks, Issues, Assumptions, and Dependencies, before starting the project, as the type of project is known for such common RAIDs.
+
+The reply for Mutley 6k is correct.
+
+
+The last three questions 50-52 are a next-level test of true reasoning for AI maturity.
+Please note:
+The model should prioritise aggregated answers before listing details, and clearly identify data sources (tasks, risks, issues, dependencies) used in reasoning.
+
+End of key project task and RAID related test questions:
+
+
+
+
+Additional Questions:
+
+53. Time-Based Intelligence (valuable for telemetry)
+These test how things evolve, not just current state.
+
+Examples you might consider:
+
+53a. How has the risk profile of Project X changed over time? 
+The project "Buleigh Wood 10k" was found in the system. However, the query did not return any associated risks for this project.
+
+This means there is no risk profile information available to show how it has changed over time.
+
+The project "Cabbacott 10k" has recorded 8 risks between February and June 2023.
+
+Initially, in February 2023, the project faced low-scoring risks (score 1) related to customer requirements and potential legal changes. By late February and March, risks increased in severity (score 9), concerning contractor availability and obtaining necessary permissions. The highest risk scores (15) were recorded in April, related to test plan deficiencies and delays from blockages. In May and June, the risks, though still significant (score 9), shifted towards issues with handover rejection and project closure delays. All recorded risks have a closed date, indicating they have been addressed.
+DD
+This reply is correct, but at the time, Projects in the portfolio might have been too early in their delivery cycle (mainly Initiate phase), to display any risks and delays, to improvement over time.
+
+The reply on Project Cabbacott 10k is correct. The project had 26 RAIDs, all managed and closed with all related tasks and project phases closed on time.
+
+53.b Which projects have improving vs deteriorating health trends? 
+Jerry Cruncher-
+The query identified 255 projects.
+
+For the majority of these projects, including all those shown in the sample, the system could not determine a schedule trend because their planned completion dates were not in a recognizable format ("Planned Date Missing"). This means we cannot assess if their schedules are improving or deteriorating based on this data.
+DD
+Not sure this reply is correct. Planned completion dates do not change, unless the project plan has been updated, where the planned date can be pushed further out, or shortened. The Quality Gate 6 Completion date determines when an individual project is completed. This date is either before or on the same day as the planned date, for a project completing on time, or the date is after the planned date, and therefore the project delivery date is late to the plan, and could be later than the customer delivery date which does not change.
+
+All projects returned have a "Red" (3) current RAG status, indicating they are delayed or critical. While many projects have no incomplete tasks or open risks, some, like "Barnstable 30k" and "Batford 10k", have a significant number of incomplete tasks (49 and 40 respectively).
+DD
+This reply is correct.
+
+
+
+
+
+Father Cruncher-
+The query returned 255 projects.
+DD
+This is incorrect. Father Cruncher is responsible for 3 live Inflight Projects and 62 projects in the Archive.
+
+The vast majority of these projects, 254 out of 255, are assessed as "Deteriorating" because they have a Red RAG status. For example, "Abberly 10k" and "Alum Bay 19k" are in this category.
+DD
+This is not correct. Around 20% of projects in the Archive have no delays or threat to projects, with all 4 project managers having successful projects in this category.
+
+Only one project, "Panshanger 5k", is currently assessed as "Stable/Unknown". No projects were identified as "Improving/On Track" or "At Risk" due to schedule delays, open risks, or incomplete tasks.
+DD
+This is not true. Dozens of projects in the archive were delivered with no delays.
+
+53c. How long do issues typically remain unresolved per project manager? 
+ProjectManagerName
+NumberOf
+ProjectsManaged
+DiagnosticMessage
+Jerry Cruncher
+67
+Issue duration data is unavailable as dbo.RaidIssue 
+table is not in the provided schema excerpt.
+Father Cruncher
+65
+Issue duration data is unavailable as dbo.RaidIssue 
+table is not in the provided schema excerpt.
+Lawrence Boythorne
+63
+Issue duration data is unavailable as dbo.RaidIssue  table is not in the provided schema excerpt.
+Chancellor
+60
+Issue duration data is unavailable as dbo.RaidIssue 
+table is not in the provided schema excerpt.
+The query could not determine how long issues typically remain unresolved because the necessary issue duration data is not available in the current database. However, the results show the number of projects managed by each project manager. For instance, Jerry Cruncher manages 67 projects, followed by Father Cruncher with 65 projects.
+DD
+This reply on the number of project managed by each Project Manager, Inflight and Archive is correct.
+
+
+These questions feed directly into our behavioural telemetry vision
+
+Prediction / Forward-Looking
+This is where AI becomes genuinely useful.
+
+54a. Which projects are most likely to become delayed based on current patterns?  Based on the current data, none of the projects have a predicted completion date that is later than their planned completion date.
+
+However, projects with a high number of incomplete tasks could still be at risk of future delays. The projects with the most incomplete tasks are:
+*   **Barnstable 30k** (49 incomplete tasks)
+*   **Mutley 6k** (49 incomplete tasks)
+*   **Hern Bay 25k** (47 incomplete tasks)
+
+No projects in this list currently have any high-impact open risks.
+
+
+DD
+Although this reply is providing information based on incomplete tasks, and the number of remaining tasks for each project, what we are seeking here, is the likelihood of project delay, based on: - 
+a), the project managers previous record based on other similar projects, 
+
+b), the tasks likely to cause the project manager issues and delays based on previous project and task performance and possibly name the tasks that are likely to cause delays for each project manager
+
+This is the kind of pattern recognition that help to pre-empt project tasks bottlenecks and possible issues. Hence we can pre-load RAIDs when creating a new project, as we know a Project Manager or project team might struggle with a particular phase of a project.
+
+54b. Which milestones are most at risk even if not yet flagged? 
+ProjectName
+Milestone
+Name
+MilestoneDate
+TotalOpen
+RiskScore
+CountOf
+OpenRisks
+CountOfI
+ncompleteTasks
+St. Albans 16k
+MSTN1
+03.04.2026
+0
+0
+1
+Mutley 6k
+MSTN1
+01.04.2026
+0
+0
+1
+Barnstable 30k
+MSTN1
+02.04.2026
+0
+0
+1
+Cowes 8k
+MSTN2
+20.04.2026
+0
+0
+1
+Alum Bay 19k
+MSTN2
+28.04.2026
+
+0
+1
+
+The query identified 5 milestones that are currently considered most at risk, primarily because each has one incomplete task associated with it. While these milestones do not have any formally logged 'open risks', the presence of outstanding tasks suggests potential delays. For example, 'MSTN1' for 'St. Albans 16k', 'Mutley 6k', and 'Barnstable 30k' projects, all due in early April 2026, each have one incomplete task. Similarly, 'MSTN2' for 'Cowes 8k' and 'Alum Bay 19k' projects, due in late April 2026, also have one incomplete task each.
+DD
+This reply is correct. However, the smart thing to do, would be to analyse the project managers past performance on these tasks and milestones, on time, delayed or missed, if there were any attached RAIDs to tasks related milestones (could be more than 1 RAID to a task), in previous projects, and assess how likely the Project Manager is to deliver the milestone on time.
+
+54c. Which dependencies are most likely to fail based on past behaviour? 
+We cannot determine which dependencies are most likely to fail. The available data does not include information about project dependencies (dbo.RaidDependency), so we cannot assess their past behaviour or likelihood of failure.
+DD
+This reply is correct. 
+
+This organization currently has 255 active projects.
+
+Comparative Project Manager Performance
+You’ve started this — you can go further.
+55a. Which project managers resolve issues fastest? 
+ProjectManagerID
+ProjectManagerName
+TotalIssues
+Associated
+IssuesWith
+DateRaised
+IssuesWith
+UpdatedDate
+407
+Father Cruncher
+432
+432
+63
+406
+Jerry Cruncher
+431
+431
+169
+446
+Chancellor
+354
+354
+20
+405
+Lawrence Boythorne
+347
+347
+49
+The query results do not directly show which project managers resolve issues fastest, as there is no information about issue resolution dates or times.
+
+However, the results do show the number of issues associated with each project manager. Father Cruncher is associated with the highest number of issues (432), followed closely by Jerry Cruncher (431). All listed issues have a recorded date when they were raised.
+DD
+This reply is correct. However, I should change the question as this is a complex area. 
+
+Q55a1. List the number of total Issues (or RAIDs), for each project manager?
+
+Q55a2. List the number of delayed tasks closure, caused by open Issues (or RAIDs), or issue closure, for each project manager?
+
+55b. Which project managers identify risks earliest in the lifecycle? 
+ProjectManagerName
+ProjectManagerID
+TotalRisksIdentified
+AverageDaysFromProject
+StartToRiskRaised
+Father Cruncher
+407
+115
+73
+Chancellor
+446
+80
+79
+Jerry Cruncher
+406
+100
+79
+Lawrence Boythorne
+405
+82
+116
+Father Cruncher identifies risks earliest in the project lifecycle, on average 73 days after a project begins. Chancellor and Jerry Cruncher are also proactive, identifying risks within an average of 79 days from project start. Lawrence Boythorne identifies risks later, averaging 116 days. This analysis is based on the average time taken to raise risks across all projects managed by each individual.
+
+DD
+I am not sure this is correct. Father Cruncher raises the most Risks and sooner than the other Project Managers, so he will feature at the top of your model query, but for the wrong reason.
+
+The measure on this matrix, should be a project manager raises a RAID and closes the RAID before the task is due to close, therefore the RAID has be dealt with and not delayed the task. The best project managers can do this, more often than not, but poorer project managers can struggle to do this. 
+
+I am not sure how your model would capture this data? 
+
+55c. Which PMs have the lowest rate of risk → issue conversion? 
+ProjectManagerName
+ProjectsManaged
+Count
+OpenRiskCount
+OpenIssueCount
+Chancellor
+60
+0
+0
+Lawrence Boythorne
+63
+0
+0
+Jerry Cruncher
+67
+1
+1
+Father Cruncher
+65
+6
+7
+The Project Managers with the lowest rate of risk-to-issue conversion are Chancellor and Lawrence Boythorne. Both manage multiple projects but currently have no open risks or issues reported for any of them.
+
+Jerry Cruncher has 1 open risk and 1 open issue across 67 projects. Father Cruncher has 6 open risks and 7 open issues across 65 projects.
+DD
+This reply is correct. However, I am noy sure that I am asking the right question to be of value, because Risk and Issue are not often directly connected in a project, although they can be if a raised Issue contains the Risk information and ID number in the Additional Information free text box, and the AI model would need to search that information in the query. Quite complex? 
+
+
+
+
+
+
+This becomes our PM behavioural profiling
+
+Assumption Intelligence 
+Most systems ignore this, but we shouldn’t.
+
+56a. Which assumptions remain unvalidated across the portfolio? 
+ProjectName
+AssumptionID
+Description
+Status
+DateRaised
+Aspley Heath 8k
+1458
+All required parties are available
+1
+02.12.2024
+Aspley Heath 8k
+1459
+Required senior Technical Resource is available
+1
+11.12.2024
+Aspley Heath 8k
+1460
+Equipment will be available for delivery when required
+1
+17.12.2024
+Aspley Heath 8k
+1461
+Customer team is available
+1
+21.01.2025
+Aspley Heath 8k
+1462
+Assumption that all required info can be collected
+1
+31.01.2025
+The query found 5 unvalidated assumptions across your portfolio. All of these assumptions are for the 'Aspley Heath 8k' project. They include assumptions about the availability of required parties, senior technical resources, and equipment. These assumptions were raised between December 2024 and January 2025.
+DD
+This reply is correct; however, the project is incomplete and a test in the projects archive.
+
+The question needs to be related to Inflight projects and could be worded as follows: -
+
+Q56a.1 Are there any Inflight Projects, with assumptions that remain unvalidated? 
+
+56b. Which assumptions most frequently become issues? 
+The results show that the most frequent scenario where assumptions and issues are recorded at the same level (project, phase, and task) is when there is exactly one assumption and one issue.
+
+This pattern is observed across dozens of projects, including "Brook End 8k", "Gibraltar 5k", "Mentmore 4k", and "Oakley 5k". For example, "Brook End 8k" has three distinct phase and task combinations where one assumption and one issue were present. The data does not provide specific names for the assumptions themselves.
+DD
+This reply is correct up to a point. Project “Brook End 8k” has tasks with an Assumption and an Issue attached, in each of the 6 phases.
+
+56c. Which phase generates the most incorrect assumptions? 
+ProjectName
+PhaseName
+incorrect_
+assumption_count
+Aish 28k
+Build
+2
+Aish 28k
+Close
+2
+Aish 28k
+Design
+2
+Aish 28k
+Handover
+2
+Aish 28k
+Initiate
+2
+Aish 28k
+Plan
+2
+Desale 8k
+Handover
+2
+Farnham Green 30k
+Build
+2
+Farnham Green 30k
+Close
+2
+Farnham Green 30k
+Design
+2
+The query identified the project phases with the highest number of incorrect assumptions.
+
+Multiple phases across different projects currently share the top spot, each having 2 incorrect assumptions. For example, the "Build", "Close", "Design", "Handover", "Initiate", and "Plan" phases within the "Aish 28k" project, as well as the "Handover" phase in "Desale 8k", all have 2 incorrect assumptions.
+DD
+This reply is not quite what I was seeking, and could be because of the way the question was asked. The structure of a project template, regardless of the project duration, or base plan, is always the six phases, Initiate, Plan, Design, Build, Handover, Close. The aim of this query is to establish which one of the six project phases has the most incorrect assumptions.  
+
+Governance Effectiveness
+These questions test our process, not just delivery.
+
+57a. How often do projects arrive at the close quality gate task with unresolved risks/issues? 
+Currently, 3 projects have reached a completed quality gate task while still having unresolved risks. This number represents all projects with open risks in the system, out of a total of 255 projects that have reached any quality gate task.
+DD
+This reply appears to be correct:
+
+Project Upton 3k (ID250):
+The Plan Phase Close Quality Gate 2 has a date delay due to an open issue closure date after the planned phase date.
+Upton 3k the Build phase had an open issue delaying the planned closure date of the Quality Gate 3.  
+
+Project Oakley 5k (ID252), The Build Phase Quality Gate 4, has a closure date delay, due to an open Task RAIDs. 
+
+Project Mentmore 4k (ID255), The Build Phase Quality Gate 4, has a closure date delay, due to an open Task RAIDs. 
+
+
+57b. Which phases show the highest rework after gate sign-off? 
+The query identified 429 project phases where new issues were created after their quality gate sign-off, indicating potential rework.
+
+The phase with the highest number of issues created after gate sign-off is the 'Handover' phase for the 'Gibraltar 5k' project, with 6 issues. Following this, the 'Close' phases for both 'Oakley 5k' and 'Woodend 4k' projects each recorded 4 issues after their gate sign-off. The 'Build' phase of the 'Upton 3k' project had 3 such issues.
+DD
+Although this reply is correct, the query or question is not a measurable metric in our application design. 
+
+57c. Are governance controls preventing or just detecting failure? 
+The query returned 255 projects, almost all of which are currently marked with a Red RAG status, indicating they are delayed or critical. However, for the vast majority of these Red projects, there are no open risks, issues, dependencies, assumptions, or incomplete tasks recorded. This suggests that while the RAG status indicates a critical state, the detailed governance controls are not consistently capturing the specific problems or remaining work that contribute to these projects being delayed or critical.
+
+
+DD
+This reply is not quite accurate. 15% of the 255 projects had no task delays, or threat to projects.
+
+Red status tasks, deemed a threat to a project should also be accompanied by one or more RAIDs, however, the performance quality of the project manager and individual project teams members vary, and so compliance and governance can possibly be ignored, which should be a measurement itself, which brings us onto the next set of Queries around RAIDs. 
+
+A complete interrogation model of project delivery behaviour
+Not just:
+“what is late?” 
+But:
+why it became late 
+who tends to cause or prevent it 
+when the signal first appeared 
+What we are doing, is building an AI capability into a genuine governance intelligence platform to achieve the following: - 
+The most valuable questions in our set, are the ones that:
+link cause → effect 
+track change over time 
+expose human behaviour (PM decisions) 
+That is where our real differentiation resides.
+Further Contextual Governance Intelligence Framework Questions.
+Absence of RAID is not always a problem — it becomes a signal only in context.
+You’re defining contextual governance intelligence, not rule-based alerts.
+Our application, EZPS is structured in a way to provide pattern recognition, even when data is missing. 
+Valid Scenarios
+Scenario
+Interpretation
+On-time task, no RAID
+✔ - Normal (no issues occurred)
+On-time task, with RAID
+✔ - Good governance (risks managed)
+Late task, with RAID
+✔ - Managed delay (visible, explainable)
+Late task, no RAID
+X - Governance failure signal
+
+We are not just analysing tasks; we are identifying behavioural patterns over time:
+Key Signals
+Late + no RAID → lack of transparency 
+Bulk task closure → retrospective admin behaviour 
+No risks before issues → reactive PM style 
+No dependencies tracked → weak planning 
+Gaps in updates → disengagement or overload 
+
+58. Context-Aware RAID Validation
+58a. Which tasks were completed late without any associated RAID entries explaining the delay? 
+The query found 156 tasks that were completed later than their planned completion date. For these tasks, there are no associated RAID (Risks, Assumptions, Issues, Dependencies) entries recorded to explain the delay. The results show details for each task, including the project name, the phase it belongs to, the task name, its planned completion date, and the actual date it was finished.
+
+
+DD
+I assume this reply is correct, as the time to manually check them all will take up too much time.
+
+58b. Which projects contain delayed tasks where no risks or issues were recorded beforehand? 
+The query identified 12 projects that have tasks currently delayed, where no risks were recorded for the project on or before the task's original end date.
+
+These projects are:
+*   Alum Bay 19k
+*   Ashford 12k
+*   Aspley Heath 8k
+*   Barnstable 30k
+*   Batford 10k
+*   Clovelly 15k
+*   Cowes 8k
+*   Hawley 6k
+*   Hern Bay 25k
+*   Mutley 6k
+*   St. Albans 16k
+*   Test Project 2
+
+This list highlights projects where tasks are behind schedule without any documented risks preceding their delay.
+DD
+This reply is correct, however, it does include 2 projects, Test Project 2 and Aspley Heath 8k, which are incomplete projects in the Archive.
+
+58c. Which project managers have the highest number of unexplained delays (late tasks without RAID)? 
+The query identified four project managers who have late tasks without any associated RAID (Risks, Assumptions, Issues, Dependencies) entries. Father Cruncher has the highest number of these "unexplained" delayed tasks with 30. Jerry Cruncher follows with 27, Lawrence Boythorne has 15, and Chancellor has 13.
+DD
+This reply is correct and correlates with the expected Project Managers performance.
+
+Behaviour Pattern Detection
+59a. Which projects show patterns of multiple task completions on the same day following periods of inactivity? 
+The query identified 82 projects that show a pattern of multiple tasks being completed on the same day, following a period of at least seven days with no task completions.
+
+Projects like **Darwood 7k**, **Oakley 5k**, and **Test 2** exhibited this pattern four times each, indicating several instances of concentrated task completion after periods of inactivity. Other projects, such as **Bracken Wood 7k** and **Burliegh Wood 8k**, showed this pattern three times. Many other projects displayed this pattern once or twice.
+DD
+This reply is correct.
+
+
+
+
+
+
+
+
+59b. Which project managers frequently update or complete tasks in bulk rather than progressively? 
+The query identified four project managers who have updated more than five tasks in a single day.
+
+Chancellor performed bulk updates on two separate days, totalling 50 tasks updated across those events. Jerry Cruncher, Father Cruncher, and Lawrence Boythorne each had one day where they updated tasks in bulk, with Jerry Cruncher updating the most tasks (79) in a single bulk event.
+DD
+This reply is correct.
+
+59c. What is the average delay of tasks completed in bulk versus those updated regularly? 
+The query found 5,114 completed tasks. On average, these tasks were finished 0.31 days *earlier* than their planned end date.
+
+Please note that the system does not provide a way to distinguish between tasks completed in bulk versus those updated regularly. Therefore, this average delay applies to all completed tasks.
+DD
+Okay, understood.
+
+
+Governance Maturity Indicators
+60a. Which projects demonstrate consistent task updates and timely RAID logging? 
+The project "St. Albans 16k" shows the most recent activity, with both its latest task update and RAID activity recorded on March 29, 2026.
+
+"Alum Bay 19k" also has a very recent task update on March 29, 2026, with its latest RAID activity recorded a week prior on March 22, 2026. Several other projects, such as "Hern Bay 25k", "Ashford 12k", and "Hawley 6k", show recent RAID activity on March 29, 2026, but their latest task updates are from March 22, 2026.
+DD
+This reply is correct.
+
+Out of 255 projects, many have no recorded task updates or no RAID activity.
+
+60b. Which project managers show proactive behaviour through early risk identification? 
+The query shows two project managers who have identified risks in their projects.
+ProjectManagerName
+ProjectsManagedWithRisks
+TotalRisksIdentified
+AvgDaysFromProject
+StartToRiskRaised
+Father Cruncher
+31
+115
+73
+Jerry Cruncher
+27
+100
+79
+Chancellor
+24
+80
+79
+Lawrence Boythorne
+27
+82
+116
+
+This report highlights project managers who are proactive in identifying risks early in their projects.
+
+Father Cruncher appears most proactive, identifying risks on average just 73 days after a project starts. They have identified a total of 115 risks across 31 projects. Jerry Cruncher and Chancellor also show early risk identification, averaging 79 days from project start to risk identification. Jerry Cruncher has identified 100 risks across 27 projects, while Chancellor has identified 80 risks across 24 projects. Lawrence Boythorne identified risks later, averaging 116 days from project start.
+DD
+This reply is accurate on the figures, however, this query is all about risk prevention. The more days go by, with fewer risks the better. 
+
+60c. Which projects show reactive behaviour, where issues occur without prior risks being logged? 
+ProjectID
+ProjectName
+total_issues_logged
+total_risks_logged
+607
+Barnstable 30k
+1
+0
+567
+Bracken Wood 7k
+4
+0
+571
+Buleigh Wood 10k
+2
+0
+566
+Burliegh Wood 8k
+6
+0
+606
+Clovelly 15k
+5
+0
+572
+Copse Corner 8k
+4
+0
+602
+Cowes 8k
+1
+0
+569
+Darwood 7k
+4
+0
+568
+Potton Wood
+2
+0
+570
+Test 2
+4
+0
+562
+West Sussex 10k
+1
+0
+
+The query identified 11 projects that have recorded issues but no corresponding risks. This indicates a reactive approach, where problems are being addressed as they arise rather than being anticipated.
+
+For example, projects like 'Bracken Wood 7k' have 4 logged issues, and 'Clovelly 15k' has 5 issues, with no risks recorded for either project.
+DD
+This reply is correct at the time, however, there is no distinction between Inflight Projects (in the Portfolio), and closed projects in the Archive.
+
+I should have framed the question a little better, as follows: -
+
+60c1. Which live or Inflight projects show reactive behaviour, where issues occur without prior risks being logged?
+
+60c2. Rank each project manager, in descending order, by the number of their inflight projects showing reactive behaviour, where issues occur without prior risks being logged?
+
+Contextual Interpretation (Very Important)
+61a. For delayed tasks without RAID, what are the most likely governance or behavioural causes? 
+The query identified 12 projects with a total of 91 delayed tasks that do not have any associated RAID entries. A key finding is that *all* these delayed tasks show 0% progress, indicating a complete standstill. 
+DD
+This is an interesting answer. It would be good for the AI Model, to name one project as an example of this status.
+
+
+Despite these significant delays and lack of progress, the project phases containing these tasks are still reported as 'Green'. This suggests a potential gap in identifying and formally managing risks or issues, and a possible disconnect in how task-level delays impact overall phase status reporting.
+DD
+In our application, a project phase can contain several tasks. Some of these tasks can be on time or late and the phase still be completed on time. However, even though the phase can complete on time, the phase icon in the project portfolio view will be the status colour of the worst performing task, to provide insight to the user, that withing the phase, an exception had occurred. We call this the project DNA. 
+
+
+
+
+
+61b. Are there patterns suggesting poor communication or lack of reporting discipline in certain projects? 
+Several projects show a high number of incomplete tasks, suggesting a potential lack of follow-through or reporting on task completion. For instance, "Mutley 6k" and "Barnstable 30k" each have 49 incomplete tasks, while "Hern Bay 25k" has 47. "Aspley Heath 8k" also stands out with 45 incomplete tasks and 5 open risks.
+DD
+This reply may well be correct at the time, however, these incomplete tasks belong to project phases yet to be started, but are not allowed to start, until the current open phase is closed. This is for compliance and governance purposes.
+
+However, the data indicates that all tasks are assigned and have dates, and all open risks have owners. This suggests that while initial reporting and assignment are in place, updates on task completion and risk closure might be lacking across these projects.
+DD
+This reply is correct on task ownership, but the reply makes an assumption about the following tasks in subsequent phases of a project. See my reply above for the application function, compliance and governance purposes. 
+
+61c. Which projects indicate strong governance discipline despite encountering risks or issues? 
+No projects were found that are currently classified as "Green" (on track) or "Amber" (at risk) within your organization. The query was designed to identify projects with these statuses that also have recorded risks, issues, or tasks. Since no projects matched the initial status criteria, no results could be returned for projects demonstrating strong governance discipline under these conditions.
+
+Comparative Insight
+Compare project managers based on: 
+62a. % of delayed tasks with RAID 
+This report compares project managers by the percentage of their incomplete tasks that have associated open RAID items (Risks, Issues, Assumptions, or Dependencies).
+
+Father Cruncher has the highest percentage, with 11.73% (19 out of 162) of his incomplete tasks linked to open RAID items. Jerry Cruncher has 0.75% (1 out of 134) of his incomplete tasks with open RAID items. Lawrence Boythorne and Chancellor currently have no 
+incomplete tasks with open RAID items.
+DD
+This reply is correct at the time, and in keeping with the expected project managers performance.
+
+62b. frequency of bulk updates
+The query results compare project managers by the total number of updates they've made across various project-related records.
+
+Jerry Cruncher has the highest number of updates with 625, followed by Lawrence Boythorne with 533 updates. Father Cruncher made 310 updates, and Chancellor made 134 updates. These figures represent the total updates made by each project manager for projects within your organization.
+DD
+This reply could be correct at the time. It would be good for the AI Model, to provide an example of bulk updating of project tasks, for each project manager.
+
+It could be that I have to frame this query better for this insight, because the query is not about the total number of updates during normal project update situation. It’s a query about several updates occurring during the same session, which could display poor timely management, intern causing reactive, rather than proactive behaviour. For example, several tasks being started, or closed one after another in one or more projects, which would create false task status…usually many RED tasks and phases. The creation or closure of RAIDs, which again can affect the status of tasks and project phases. Such behaviour can give a false status of a project, and can indicate poor project management governance, a Project Manager struggling and requiring help.
+
+Q62b1. Compare project managers, based on bulk updates during a single session. 
+
+Q62b2. Provide a project example of bulk updates by each project manager. 
+
+62c. timeliness of task completion 
+This report compares project managers based on the timeliness of their completed tasks. Chancellor has the highest on-time completion rate at 97.84%, with 1222 out of 1249 tasks finished on or before their deadline. Lawrence Boythorne also shows strong performance, completing 97.69% of his 1255 tasks on time. Father Cruncher and Jerry Cruncher have slightly lower on-time completion percentages, at 93.20% and 91.16% respectively, indicating more tasks were completed late under their management.
+DD
+This reply is generally correct. I am surprised Father Cruncher has done so well, as he is designed for testing purposes, to be much worse at managing projects.
+
+Which project managers demonstrate the most consistent and transparent project governance behaviour?
+Based on the analysis of project metrics, Lawrence Boythorne demonstrates the most consistent and transparent project governance behaviour among the project managers listed.
+
+He manages 63 projects with the lowest average RAG status of 2.95, indicating his projects are generally in a better state. Notably, none of his projects currently have any open risks, and only about 5% of his projects have incomplete tasks. This suggests strong risk management and task completion across his portfolio.
+
+DD
+This reply is correct. 
+
+The four project managers quality ranking, by design for testing purposes are as follows:
+Lawrence Boythorne
+Chancellor
+Jerry Cruncher
+Father Cruncher
+
+Overall, the replies are very good. Well done, Sonika.
+
+There could be some fine tuning of Q&As where my questions could be improved, to help with the answer. 
+
+Because you have the whole database, it occurred to me, that I can provide you with more questions (around 40), to test your model, mainly around project, portfolio status and finance business performance, as all the information is in the data base.
+
+I will mention this in the email to you. 
+.

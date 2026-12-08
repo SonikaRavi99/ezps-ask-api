@@ -1,0 +1,115 @@
+2. EZPS Governance Reasoning Logic Map 08.03.2026
+AI Traversal Logic for Conversational Project Governance
+User Question       │       ▼ Intent Detection (What governance insight is being asked?)       │       ▼ Scope Resolution (Portfolio / Project / Phase / Task / RAID / Milestone)       │       ▼ Governance Traversal Engine
+
+1. Portfolio Layer (Strategic Context)
+Purpose: Understand executive-level oversight.
+AI asks internally:
+Which portfolio does this relate to?
+Which projects belong to the portfolio?
+Are there cross-project risks or dependencies?
+Are there portfolio milestone conflicts?
+Example Question
+"Which projects are most at risk this quarter?"
+Traversal:
+Portfolio    ├── Project A    ├── Project B    └── Project C
+AI scans:
+Risk levels
+schedule variance
+milestone delays
+
+2. Project Layer (Delivery Context)
+Purpose: Identify overall project status.
+Key objects:
+Project status
+schedule health
+milestone schedule
+RAID log
+financial burn
+Example Question
+"Why is Project Alpha delayed?"
+Traversal:
+Project    ├── Phases    ├── Milestones    ├── RAID    └── Tasks
+AI investigates:
+milestone slippage
+task delays
+open risks
+
+3. Phase Layer (Execution Stage)
+Purpose: Understand the stage of project delivery.
+Typical phases:
+Initiate Plan
+Design
+Build
+Handover Close
+AI checks:
+completion status
+blocked tasks
+unresolved RAID items
+Example Question
+"Is the Build phase on track?"
+Traversal:
+Phase    ├── Tasks    ├── Milestones    └── RAID items
+
+4. Task Layer (Operational Work)
+Purpose: Identify root cause issues.
+Key attributes:
+owner
+status
+dependency
+completion %
+due date
+Example Question
+"What tasks are blocking Milestone 3?"
+Traversal:
+Milestone    └── Task Dependencies          ├── Task A          ├── Task B          └── Task C
+AI checks:
+overdue tasks
+dependency chains
+owner accountability
+
+5. RAID Layer (Governance Intelligence)
+RAID =
+Risks
+Assumptions
+Issues
+Dependencies
+AI governance logic:
+Task delay      │      ▼ Issue logged?      │      ▼ Risk triggered?      │      ▼ Dependency impacted?
+Example Question
+"What risks threaten the delivery date?"
+Traversal:
+Project    └── RAID Log           ├── Risk severity           ├── Mitigation           └── Owner
+
+6. Milestone Layer (Delivery Control Points)
+Milestones represent governance checkpoints.
+AI checks:
+planned date
+forecast date
+blocking tasks
+related risks
+Example Question
+"Will Milestone 4 be delivered on time?"
+Traversal:
+Milestone    ├── Dependent Tasks    ├── RAID risks    └── Phase completion
+
+Core Reasoning Pattern (The Key Logic)
+Every question follows a structured traversal path.
+User Question       │       ▼ Identify Object Type (Project / Milestone / Risk / Task)       │       ▼ Resolve Hierarchy Portfolio → Project → Phase → Task       │       ▼ Check Governance Signals Status Dependencies RAID Milestones       │       ▼ Explain Root Cause       │       ▼ Return Answer
+
+Example Full AI Reasoning
+User asks:
+"Why is the customer onboarding programme delayed?"
+AI traversal:
+Portfolio    ↓ Project: Customer Onboarding    ↓ Milestone: Platform Go-Live    ↓ Blocking Tasks    ↓ Task Owner Delay    ↓ Open Issue Logged    ↓ Associated Risk Escalation
+Response:
+"The delay is caused by Task T-148 (API Integration) which is 12 days overdue. This task blocks Milestone ‘Platform Go-Live’. An issue was raised on 14 May and a risk escalation has been logged due to dependency on the vendor delivery."
+No hallucination. Just structured reasoning across governance layers.
+
+The Key Insight (Why This Is Powerful)
+What your intern is building is not a chatbot.
+It is AI navigating a structured governance graph.
+Portfolio Intelligence Graph         │         ├── Projects         │       ├── Phases         │       │      ├── Tasks         │       │      └── Milestones         │       └── RAID
+The AI simply traverses the graph to answer questions.
+This is exactly what makes Conversational Project Governance Intelligence possible.
+

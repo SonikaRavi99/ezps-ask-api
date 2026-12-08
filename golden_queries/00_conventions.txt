@@ -1,0 +1,56 @@
+Golden query conventions (Step B)
+================================
+
+1. Every query MUST scope tenants the same way the app will:
+   - Projects live in dbo.Project with OrganizationID (American spelling) and optional CustomerID.
+   - Always filter: p.IsDeleted = 0 (and o.IsDeleted = 0 when joining Organisation).
+
+2. Portfolio (inflight vs archive) — use dbo.Project.IsArchived, not hardcoded ProjectID lists:
+   - Inflight / WIP / live: (p.IsArchived = 0 OR p.IsArchived IS NULL)
+   - Archive: p.IsArchived = 1
+   - Optional env GOVERNANCE_LIVE_PROJECT_IDS adds ProjectID IN (...) when your deployment sets it.
+
+3. EZPS RiskScore (dbo.RaidRisk):
+   - Likelihood and Impact each on scale 1, 3, 5 only.
+   - RiskScore = CAST(Likelihood AS int) * CAST(Impact AS int) → valid values 1, 3, 9, 15, 25 (max 25).
+   - Do not describe 9 as the maximum possible score.
+   - Open risk Status: usually 1 (confirm per tenant).
+
+4. Issues (dbo.RaidIssue): Impact and Priority are separate ints; not RiskScore.
+   Open/unresolved: Status = 1 (confirm per tenant). Default: inflight only (IsArchived=0); omit Archive unless user asks.
+
+5. Status columns are INTs, not text. Map "open" via DISTINCT Status or tenant docs.
+
+6. UK nvarchar dates: day/month/year; milestone missed logic must not swap month/day.
+   Task StartDate and EndDate (nvarchar, TRY_CONVERT 104). Overdue only when IsTaskStarted=1, StartDate <= today, EndDate < today.
+   Not started (Status 2, IsTaskStarted=0) = light blue — never overdue.
+
+7. Six phases per project: Initiate, Plan, Design, Build, Handover, Close. Sequential default; parallel tasks allowed.
+   Amber delay: Status 3 or started+past EndDate. Threat: Status 5+started or EndDate+ProjectThreshold days late.
+   Q1a: TOP 1 project ORDER BY overdue_task_count DESC — not RaidRisk score.
+
+8. Contractual milestone: ProjectMilestones.RevenueValue > 0.
+
+9. Milestone TYPE: ProjectMilestones.ProjectMilestoneTypeId → ProjectMilestoneType.Name (not MilestoneName).
+   Join on Id only — do NOT filter ProjectMilestoneType.OrganisationId to the project tenant (catalog often org 1).
+   Met/missed: task ActualFinishDate vs MilestoneDate — not IsCustomerAccepted.
+
+10. Supplier KPIs: dbo.ProjectCost (delivery dates, Budget/ActualCost, QA flags) — not Project.SupplierID alone.
+
+11. Quality gate delays by phase:
+    - Live: QGFinishDate < today on open/active gates (see golden 39 / 41).
+    - Archive: actual QG/task ActualFinishDate > planned QGFinishDate (golden 40) — never past planned date alone.
+
+12. PM on-time trends: golden 44 combines 3-month current KPI + phase-matched last-10 archive (same PhaseName).
+    Do not claim Improving unless previous_period_total_tasks > 0; use vs_own_phase_history when MoM is empty.
+
+13. Supplier delivery/defects: ProjectCost Planned/ActualDeliveryDate and QA flags; MoM with LAG (goldens 45–46, 48).
+    VarianceAgainstBudget: over budget is NEGATIVE. Profitability: only ActulBudgetSpend IS NOT NULL (golden 47).
+
+14. Also: task risks by TaskName (49); PM reliability all portfolios (50); phase predictability (51);
+    project-level delays (52–53); on-time probability Predicted vs Expected (54); PM met/missed (55);
+    supplier meet commitments (56); contractual likely-missed (57).
+
+15. One file = one business question + one canonical SQL answer.
+   Name files: NN_short_snake_description.sql
+   After each golden query runs, paste the "intent" (English question) in the header comment block.

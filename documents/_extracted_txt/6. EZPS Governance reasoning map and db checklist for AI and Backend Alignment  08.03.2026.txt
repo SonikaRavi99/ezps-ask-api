@@ -1,0 +1,217 @@
+6. EZPS Governance Reasoning Map Front and Back-end checklist 08.03.2026
+To implement the EZPS Governance Reasoning Map, requires some context about how the tables relate and also how governance decisions are made.
+Three things are required:
+The Data (tables)
+The Relationships (how they connect)
+The Governance Logic (how decisions are inferred)
+The following is a practical checklist for the AI and backend application to be aligned.
+
+1. Here is an outline of what Sonika Needs From us (Beyond Tables)
+These are the things to help the AI understand the system instead of guessing.
+A. Governance Hierarchy Definition
+Here is an outline of our rule-based structure:
+Portfolio			 (can be a group of separate and related projects)    └── Projects			 (projects always have 6 phases, each phase has a quality gate)         └── Phases			 (each project phase can have one of more tasks)              └── Tasks		 (each project task has its own RAID Log)
+                   └── Tasks RAIDs	(when a Tsk RAID is open; the task cannot be completed/closed)
+                          └── Task Role owner (each task has one owner)
+Plus, governance elements:
+Milestones RAID Logs
+Approved Status
+Change Control
+
+Without the hierarchy definition, the AI cannot understand traversal.
+B. Business Rules 
+Here is how status is determined.
+Project Health
+Milestones example:
+Total Milestones 	6
+Not Assigned 		0
+Assigned 		6
+Met 			0
+Missed 		1
+
+Task Status
+Task status examples:
+Light blue = Task process not started
+Dark blue = Task process started and on time
+Green = Task process complete
+Amber = Task process delay
+Red = Task threat to project
+
+Weekly Project Tasks Summary examples:
+Planned Tasks				0
+Tasks Completed			3
+Missed Tasks				0
+Overdue Tasks not in progress 		0
+
+RAIDs
+Examples:
+Issues
+Green					0
+Amber					1
+Red					0
+
+Riska
+Green					0
+Amber					0
+Red					0
+
+Dependencies
+Green					0
+Amber					0
+Red					0
+
+Assumptions
+Assumptions				0
+RAID Age
+Examples:
+
+One month or less			1
+One month plus			0
+Two months plus			0
+
+These rules allow the AI to reason rather than summarise.
+
+C. Dependency Rules
+Because of regulation and governance type projects, tasks are in sequence order, can be started out of sequence, but must finish in sequence within the project phase, with the last task of closing the active phase quality gate, prior to starting the first task in the next phase. Any open RAIDs at the task level of the phase level will not allow the project phase to close.
+Example:
+Task A must complete before Task B
+A RAID attached to a task, must be closed before the task can be finished.
+All tasks must be finished, before the active project phase quality gate can be closed, before the first task in the next phase of the project can be started.
+Milestone cannot complete until one or more dependent tasks are complete. 
+Sonika needs to know:
+Task dependencies
+Milestone dependencies
+Project phase dependencies
+D. Definitions (Glossary)
+Very important for LLM accuracy.
+Example:
+Portfolio = group of projects aligned to a strategic objective Milestone = governance checkpoint Issue = problem currently impacting delivery Risk = potential future problem Dependency = work reliant on another task/project
+2. The Likely Database Tables Your Backend Developer Should Provide
+Below is a governance schema for what is described.
+Sonika will need something close to the list below.
+Core Structure Tables
+Portfolio
+portfolio_id portfolio_name portfolio_owner description status created_date
+status (red, amber, or green)
+finance (red, amber, or green)
+Projects
+project_id portfolio_id project_name project_owner project_status start_date end_date
+Planned_completion_date
+Predicted_completion_date
+Customer_committed_date
+threat_to_project_threshold
+revenue budget
+projected_margin
+customer_name description
+approval_status
+programme
+
+Project Phases
+phase_id project_id phase_name phase_status start_date end_date sequence_order
+planned_completion_date
+Quality_gate_completion_date
+
+Tasks
+task_id phase_id project_id task_name task_description
+role task_owner status priority start_date due_date actual_date
+task_completed_by
+upload_attachments
+
+
+Governance Tables
+Milestones
+customer_name
+project_id
+milestone_id project_name
+project_phase
+task_number
+task_name milestone_name planned_date actual_date
+project_manager
+assigned status 
+RAID Log
+Risks
+risk_id project_id
+Task_name
+date_raised risk_description
+mitigation_plan
+likelihood
+impact
+status (open or closed) owner
+
+Issues
+issue_id project_id task_id
+task_name
+date_raised issue_description
+impact_description
+owner
+impact (high, medium, low)
+priority (high, medium, low)
+mitigation_plan
+additional_information status (open or closed)
+
+
+
+Assumptions
+assumption_id project_id
+project_phase
+task
+date_raised assumption_description
+reason_for_assumption
+action_to_validate
+impact_if_assumption_correct
+additional_information status (open or closed)
+
+Dependency
+Project_phase
+Task_name
+Date_raised
+dependency_id project_id dependency_description
+location
+deliverables
+delivery_date
+importance (high, medium, low)
+additional_information status
+
+*RAIDs can be Raised at Project Phase Level
+Supporting Tables
+Project Team Resources
+user_id
+full_name
+last_login role
+organisation
+created_date
+
+3. Metadata Sonika Will Need
+Ask your backend developer to also provide:
+Table Relationships
+Example:
+portfolio_id → projects project_id → phases phase_id → tasks project_id → milestones project_id → RAIDs
+This is critical for AI traversal logic.
+Field Descriptions
+Example:
+status = lifecycle state of the object forecast_date = predicted completion date actual_date = real completion date
+Otherwise, the AI model guesses.
+
+4. The Single Most Important Thing to Provide for Sonika.
+"The AI should never guess across tables. It must traverse the governance hierarchy."
+Example traversal:
+User Question      ↓ Identify entity      ↓ Find project      ↓ Check milestone      ↓ Check tasks      ↓ Check RAID      ↓ Explain answer
+This is what makes Conversational Project Governance Intelligence work.
+This document covers the design and reasoning layer.
+Governance hierarchy diagram
+Business rules
+The database schema and sample executive questions will follow separately.  
+
+
+
+
+
+
+
+
+
+ PAGE   \* MERGEFORMAT 2
+
+
+
+

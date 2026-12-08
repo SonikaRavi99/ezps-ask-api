@@ -1,0 +1,131 @@
+EZPS AI BI  2nd Q and A Test Review Reply Interactions Framework 01.11.2026 
+The EZPS AI Agent: the intelligence should be in the analysis, not the length of the answer. 
+The user should not have to read a report each time they ask a straightforward operational 
+question.  
+They should receive the answer they asked for, with the ability to explore the underlying 
+information through a natural conversation. 
+Here is a suggested interactions framework implementation. 
+1. The principle: Answer first, explain only when asked 
+The Agent should distinguish between three levels of user interaction: 
+1. Direct answer: Answer the specific question in the fewest words necessary. 
+2. Related insight: Offer the opportunity to explore connected information. 
+3. Deeper analysis: Only produce tables, comparisons, Pareto breakdowns, explanations, 
+predictions or recommendations when the user requests them or when they are 
+essential to answering accurately. 
+This is particularly important because a Project Manager or Director may be asking questions 
+while working. They want information, not another report to read. 
+2. Example: Pareto analysis – project manager task delays 
+Example Interaction: 
+User: 
+Which 20% of project managers generate 80% of delayed tasks? 
+Recommended Agent response 
+AI Agent 
+Father Cruncher currently has the highest number of delayed tasks, with 4 delayed tasks, 
+representing 40% of all delayed tasks identified. 
+Would you like to explore the next highest-performing project manager? 
+This is closer to the experience we are aiming for. 
+However, there is an important distinction here. The answer identifies the highest contributor, 
+but it does not establish that 20% of project managers generate 80% of delayed tasks. 
+If the Pareto calculation confirms that no 20% group accounts for 80%, the Agent should say so 
+rather than imply that the Pareto threshold has been achieved. 
+3. The natural conversation continues 
+Rather than treating every question as an isolated database query, the Agent should maintain 
+the context of the original question. 
+
+===== PAGE =====
+
+Here is how one could structure the interaction. 
+User 
+Which 20% of project managers generate 80% of delayed tasks? 
+EZPS AI 
+Father Cruncher currently has the highest number of delayed tasks, with 4, representing 40% of 
+all delayed tasks identified. 
+Would you like to explore the next highest contributor? 
+User 
+Yes. How many delayed tasks does the next project manager have? 
+EZPS AI 
+Jerry Cruncher has the next highest number, with 3 delayed tasks. 
+Would you like to compare their performance? 
+User 
+Yes, compare them. 
+EZPS AI 
+Father Cruncher has 4 delayed tasks compared with Jerry Cruncher's 3. Together, they account 
+for 70% of all delayed tasks identified. 
+Father Cruncher has one more delayed task than Jerry Cruncher. 
+Would you like to investigate the reasons behind these delays? 
+Illustrative continuation using assumed figures for Jerry Cruncher and the combined result. 
+These figures would need to be confirmed against the live EZPS database. 
+With this approach, the Agent progressively builds the analysis through the conversation. It 
+doesn't present everything at once. 
+The user controls the depth of investigation. 
+ 
+4. Suggested instructions for training the LLM 
+Introduce a specific set of response principles into the Agent's system instructions. 
+EZPS AI – Conversational Response Principles 
+1. Answer the question directly 
+Respond to the precise question asked. Lead with the most relevant finding, name, number or 
+conclusion. 
+
+===== PAGE =====
+
+2. Keep responses concise 
+Default to one or two sentences. Avoid unnecessary explanations, background information or 
+repetition. 
+3. Do not display supporting tables automatically 
+Only produce tables, rankings, comparisons or detailed breakdowns when explicitly requested 
+or essential to answering the question. 
+4. Maintain conversational context 
+Interpret follow-up questions in the context of the previous query. Avoid requiring users to 
+repeat information already established in the conversation. 
+5. Offer relevant follow-up exploration 
+Where appropriate, finish with one short, relevant question that allows the user to investigate 
+further. 
+6. Do not over-explain limitations 
+Avoid repetitive disclaimers such as "exploratory finding" or "not a certified EZPS metric" unless 
+there is a genuine data-quality, calculation or confidence issue that materially affects the 
+answer. 
+7. Preserve metric definitions 
+Do not substitute one measure for another . For example, delayed tasks, overdue tasks, 
+incomplete tasks and strictly overdue tasks must retain their individual definitions. 
+8. Never manufacture certainty 
+If the data does not support the requested conclusion, explain this briefly. Distinguish observed 
+facts from predictions and hypotheses. 
+5. Intelligent response depth 
+Introduce a simple response hierarchy . 
+User interaction Agent behaviour 
+Direct question Short answer 
+Follow-up question Contextual answer 
+Compare / rank Small table 
+Explain / investigate Narrative analysis 
+Show me the data Detailed evidence table 
+Predict / forecast Prediction with probability and supporting evidence 
+
+===== PAGE =====
+
+This gives the Agent a consistent behavioural framework without restricting its analytical 
+capability. 
+Importantly, the LLM should not confuse its ability to generate a detailed answer with the need 
+to generate one. 
+About EZPS 
+Traditional BI applications generally require users to understand the reporting environment, 
+select dashboards, apply filters, interpret charts and then draw their own conclusions. 
+Our approach potentially changes that relationship. 
+A user can simply ask: 
+• Where are our biggest delivery problems? 
+• Which project managers have the most overdue work? 
+• Which suppliers are contributing most to project delays? 
+• Are delays increasing across the programme? 
+• What is the likely impact on our portfolio? 
+• What should we investigate first? 
+The Agent does the analytical work and returns the relevant information. 
+The user then decides whether to explore further. 
+That is a move from Business Intelligence as a reporting facility towards Business Intelligence 
+as a conversational decision-support capability. 
+One final thought:  
+Resist trying to make every response clever. Sometimes the most intelligent response is simply 
+a name and a number . 
+For EZPS, this should be a fundamental design principle: 
+Analyse deeply. Answer simply. Explore interactively . 
+That is the conversational experience we would like to build. 
+ 
+ 

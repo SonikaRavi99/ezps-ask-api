@@ -1,0 +1,1673 @@
+5. Governance interrogation Framework Questions 11.05.2026
+These questions are part of a governance interrogation framework, to that differentiates EZPS from other project management applications leveraging AI chatbots.
+
+ 1. Key Principle 
+Some questions risk:
+being too open-ended 
+returning unbounded lists 
+or being ambiguous for an AI model 
+
+So, I’ve applied 3 rules:
+Add filters (time, severity, phase, status) 
+Add aggregation before detail (count → then drill down) 
+Make intent explicit – the why you’re asking
+
+On this point, the application is a one to many, that being, one or more organisations using the application (there are 34), where each organisation can have one or more client customer organisations, running one or more projects for each client. 
+
+Each organisation will have its own company personnel, and suppliers for delivering projects. Project teams and suppliers are not shared by the different organisations (34). 
+
+The organisation with projects that should be under your Q&A test and designed to give more of a complete accurate answer is: 
+UKPLC 
+
+The 4 Project Managers: -
+
+Lawrence Boythorne, 
+Chancellor, 
+Jerry Cruncher 
+Father Cruncher 
+
+plus their project team members, and suppliers. 
+
+UKPLC has 10 live in-flight projects 
+(Project IDs)
+601
+602
+603
+604
+605
+606
+607
+608
+609
+610
+
+UKPLC has 245 Archived projects that belong to these 4 project managers 
+(Project IDs)
+244 - 572
+
+
+For now, the AI Agent (code) will need to be confined to querying one specific account (UKPLC). 
+
+At a later date, an AI Agent could benchmark a group of accounts in the same business sector.
+
+Of the other organisations in the EZPS test projects Devs instance (the remaining 33), many projects’ accounts are for testing the application where projects are not intentionally completed, and were closed, or sent to the project portfolio archive. 
+
+As mentioned, it might make sense to give you a demo of the application, so that you have context in relation to the user experience, database and the Q&A.
+
+I will comment on each of your Q&A session below, where I can. In some cases, it may be difficult for me to find the project to answer the Q&A.
+
+Q1–12 Portfolio Governance 
+Which inflight projects are currently at risk of delay, based on overdue tasks, active issues, or high risks? 
+Org1-The query identified 9 active projects that are currently at risk of delay. All of these projects have overdue tasks, with counts ranging from 5 to 26 per project. For example, 
+
+DD
+(Organisation Nextgenaccess an inactive account) 
+
+'Kinrara' has 26 overdue tasks, and 'GFOS 3' has 20. Additionally, 'Comms Roll Out 2' has 1 active risk. No projects were found to have high-impact risks.
+
+
+Which projects have milestones forecast to slip within the next 7 days? 
+Org1- The query did not find any projects with milestones scheduled to occur within the next seven days. This means there are currently no milestones due in the upcoming week that matched the criteria.
+DD
+Based on organisation UKPLC open projects, this part of the answer is correct.
+
+Org2- The query identified 5 milestones across 4 projects that are currently at risk because they have incomplete tasks that are already overdue. For example, Project 'As' has Milestone 'MSTN2' with 1100 overdue tasks.
+
+While these milestones are experiencing delays, the data does not show any incomplete tasks specifically due within the next 7 days for any milestone. Therefore, no milestones are currently forecast to slip *specifically within the next 7 days* based on tasks due in that timeframe.
+
+How many unresolved issues exist per project, and which projects have the highest count?  
+ProjectID
+ProjectName
+unresolved_issue_count
+13
+Project Health
+1
+11
+Test Changes
+1
+102
+Test Multisite Proce
+1
+260
+Test RAID Import
+1
+64
+Test-100-Sites
+1
+Five projects currently have unresolved issues. Each of these projects has exactly one unresolved issue. The projects with unresolved issues are "Project Health", "Test Changes", "Test Multisite Proce", "Test RAID Import", and "Test-100-Sites".
+DD
+These are test projects (some incomplete), in different organisation accounts.
+
+Which projects contain high or critical risks that could impact delivery timelines? 
+The query identified two projects with high or critical risks that could impact delivery timelines.
+
+The project "TEST-MS-1" has a risk (ID 128) with a Likelihood of 5 and an Impact of 5, resulting in a high-risk score of 25. The project "Test-100-Sites" also has a risk (ID 106) with a Likelihood of 5 and an Impact of 3, giving it a risk score of 15. These scores indicate significant potential for impact on project delivery.
+
+Which projects have dependencies on other projects that are currently delayed? (retain for future readiness) 
+The query identified two projects with high or critical risks that could impact delivery timelines.
+
+The project "TEST-MS-1" has a risk (ID 128) with a Likelihood of 5 and an Impact of 5, resulting in a high risk score of 25. The project "Test-100-Sites" also has a risk (ID 106) with a Likelihood of 5 and an Impact of 3, giving it a risk score of 15. These scores indicate significant potential for impact on project delivery.
+DD
+This may be correct, but no project in the archive is intentionally dependent on another project. 
+
+Across all inflight projects, which project phase (open or closed) has the highest concentration of risks and issues? 
+Org2-The 'Initiate' phase of the "Test RAID Import" project currently has the highest concentration of risks. This phase has 2 recorded risks.
+Org1- The "Plan" phase of the "Comms Roll Out 2" project currently has the highest concentration of risks, with 5 risks identified.
+
+Please note that the query could only count risks; it was unable to count issues because the necessary data table was not found.
+DD
+The phase with the highest concentration of issues is “Initiate”.
+
+Across all inflight projects, which open project phase has the highest concentration of risks and issues? 
+Org1-The project phase with the highest concentration of open risks is "Handover" within the "Comms Roll Out 2" project. This phase currently has 1 open risk recorded. This is the highest number of open risks found in any single phase across all active, in-flight projects.
+
+DD
+This answer is not correct. All open projects have yet to reach the “Handover” Phase.
+
+What is the total contractual or forecast revenue associated with projects currently in that phase? 
+Org1-The total contractual or forecast revenue for projects currently in an active phase is £157,500.00.
+DD
+The answer to this question should be “Zero”, as no project has reached the “Handover” phase to date.
+
+Across all inflight projects, which project phase (open or closed) has the highest number of delayed tasks or milestones? 
+Org1-The "Build" phase of the "Kinrara" project(ID 8)currently has the highest number of delayed tasks or milestones among all active projects. There are 21 tasks or milestones in this phase that are past their planned end date and are not yet completed.
+DD
+(Project “Kinrara” (ID8), belongs to Org.NextGenAccess an inactive account),
+
+For projects identified as delayed, which project managers are responsible, and how many delayed projects does each manage? 
+Org1-The query identified one project manager, David Douglas, who is responsible for 2 delayed projects.
+DD
+That would be correct, for a sum-total of all organisations (34), as I run most test projects. However, the test should be for UKPLC only. The answer should then be Father Cruncher.
+
+Which project managers consistently have projects in red or amber phase status, and in which phases? 
+The query identified two project managers: David Douglas and Lawrence Brotherton.
+
+Neither manager currently has any projects flagged with an overall Red or Amber status. However, all phases associated with their projects are currently flagged as Red or Amber. This means that while the projects themselves are not showing an overall risk, every individual phase within those projects is currently experiencing delays or risks.
+DD
+Father Cruncher is the worst performing Project Manager.
+
+Which customers or suppliers are most frequently associated with delayed or at-risk projects? 
+The query identified two customers, St. Albans DC and Westsussex Gen, each associated with one project that is currently either delayed or at risk. No suppliers were found to be linked to delayed or at-risk projects in this analysis.
+DD 
+I should have been clearer on this question. By customer, the projects queried, should be “open” and “closed projects”. The answer would be Kent Fibre. Of the 10 live projects, the answer would again, be Kent Fibre.
+ 
+These last three questions 10-12 unlock cross-project behavioural intelligence
+Q13–22 Project Health 
+
+What is the current health status of Project X, and what are the primary contributing factors (tasks, risks, issues)? 
+Project "As" is currently rated **Red**, indicating it is delayed or critical.
+
+The primary contributing factor to this status is a very high number of incomplete tasks, totalling 4,011. Additionally, the project's planned and predicted completion dates are set far into the future (2121 and 2499 respectively), while its expected completion date was in the past (October 2020), further highlighting significant schedule concerns.
+DD
+I am not sure which project this answer relates to, but it sounds like an incomplete project testing a new module at the time back in 2020, which could be sitting in an inactive organisation account.
+This question should be to query live inflight projects only. 
+
+Which milestones within Project X are at risk of delay, and why? 
+No milestones were found for "Project As" that have incomplete tasks, open risks, issues, dependencies, or assumptions. This means there are no records matching the criteria for potential delay factors within the project's milestones.
+DD
+Again, this question should relate to any inflight projects in UKPLC.
+
+Which milestones in Project X are contractual, and what is their associated financial value? 
+For the 'Afna' project, the query found two milestones: 'asdf' and 'fmg'.
+
+Neither of these milestones is considered contractual, as they both have a financial value of zero. In total, the 'Afna' project has two milestones, and none of them currently have an associated revenue value.
+
+There are no contractual milestones associated with projects starting with "As".
+
+While there is one project starting with "As" that has two milestones in total, none of these milestones have an associated financial value, meaning they are not considered contractual. The query only provided counts and did not return specific milestone details or their financial values.
+DD
+All 10 live projects have contractual milestones attached to tasks in UKPLC.
+
+Which project phase is Project X currently in, and what is its status (RAG)? 
+ProjectName
+ProjectRagStatus
+PhaseName
+PhaseStatus
+IsPhaseActive
+PhaseOrder
+MatchedProjectCount
+MatchedPhaseCountForProject
+As
+3
+Initiate
+1
+true
+1
+1
+6
+As
+3
+Plan
+1
+true
+2
+1
+6
+As
+3
+Design
+1
+true
+3
+1
+6
+As
+3
+Build
+1
+true
+4
+1
+6
+As
+3
+Handover
+1
+true
+5
+1
+6
+As
+3
+Close
+1
+true
+6
+1
+6
+The project "As" is currently in a Red status, meaning it is delayed or critical. According to the data, all six of its phases—Initiate, Plan, Design, Build, Handover, and Close—are marked as active.
+DD
+I am not sure which project these details refer to, other than it is not in UKPLC.
+
+Which tasks in Project X are overdue, and how many days overdue are they? 
+ProjectName
+PhaseName
+TaskName
+TaskPlannedEndDate
+DaysOverdue
+AfnaProject
+ExistsCount
+TotalOverdue
+TasksForAfna
+Afna
+Plan
+T1
+05.10.2020
+2184
+1
+4
+Afna
+Build
+T1
+06.11.2020
+2152
+1
+4
+Afna
+Plan
+T2
+09.10.2020
+2061
+1
+4
+Afna
+Handover
+T1
+10.11.2020
+2030
+1
+4
+Afna
+Close
+null
+null
+null
+1
+4
+Afna
+Design
+null
+null
+null
+1
+4
+Afna
+Initiate
+null
+null
+null
+1
+4
+The 'Afna' project has 4 overdue tasks. These include 'T1' in the 'Plan' phase, which is 2184 days overdue, and 'T1' in the 'Build' phase, overdue by 2152 days. Also overdue are 'T2' in the 'Plan' phase (2061 days) and 'T1' in the 'Handover' phase (2030 days).
+DD
+(This data relates to an inactive account with an incomplete project)
+
+
+Which active issues are currently impacting Project X delivery, and what is their severity? 
+The Kinrara project was found, but no active issues were returned by the query. This means there are currently no active issues impacting Kinrara delivery. 
+DD
+(Organisation Nextgenaccess an inactive account with 8 incomplete projects)
+Comms Roll Out 2 (ID5)
+Goodwood (ID6)
+Waterbeach (ID7)
+Kinara (ID8)
+FOS1 (ID9)
+GWFOS2 (ID10)
+GFOS3.1 (ID15
+Multiplesite Project (ID229)
+
+Which risks could impact completion of the current project phase? 
+ProjectIDProjectNamePhaseIDPhaseNamePhaseStatusRiskIDRiskDescriptionMitigationPlanLikelihoodImpactRiskScoreRiskOwnerDateRaised5Comms Roll Out 247Handover1181testtest111Larry31.01.2024The "Comms Roll Out 2" project has one identified risk for its Handover phase. This risk, described as "test," has a likelihood of 1 and an impact of 1, resulting in a Risk Score of 1. Larry is the owner of this risk, which was raised on January 31, 2024, and has a mitigation plan also described as "test."
+DD
+(This is a test in an inactive account with an incomplete project)
+
+Are any identified risks likely to delay the overall project completion date? 
+The query identified one risk for the 'Comms Roll Out 2' project. This risk has a very low score of 1 (Likelihood 1, Impact 1), meaning it is not considered likely to delay the project. While the project's predicted completion date of May 5, 2023, is much later than its planned completion date of August 7, 2020, this specific low-scoring risk is not indicated as the cause.
+DD
+(This is a test within an inactive account with an incomplete project)
+
+How has Project X’s phase status changed over time (phase DNA pattern)? 
+The "Goodwood" project has six phases: Initiate, Plan, Design, Build, Handover, and Close. All of these phases were created on the same day, July 25, 2020.
+
+
+DD
+This would be correct, as all projects and there 6 phases are created by using a template, which time stamps the project phases creation. Tasks may subsequently be edited, and new tasks created in one or more phases by the project manager, which will change the dates of following tasks and phases. 
+
+Currently, every phase for the "Goodwood" project has the same status, indicated by '1'. There is no record of any status changes over time, as the "PhaseLastUpdatedDate" is empty for all phases.
+DD
+Project Goodwood (ID6) belongs to an inactive organisation (NextgenAccess), and was a module function test.
+
+For project FOS1, all six phases—Initiate, Plan, Design, Build, Handover, and Close—currently show a `PhaseStatus` of '1'. The data does not indicate any changes in status across these phases, as they all share the same status value. There is no information available regarding when these phase statuses were last updated.
+DD
+Project FOS1 (ID9) belongs to an inactive organisation (NextgenAccess), and part of the same function test of a module.
+
+Which assumptions in Project X have not yet been validated and could introduce risk? 
+For the 'Kinrara' project, there are no unvalidated assumptions that could introduce risk. The project has a total of 2 assumptions, all of which have been validated. Additionally, there are currently no high-score open risks identified for Kinrara.
+
+DD
+(Organisation Nextgenaccess is an inactive account with an incomplete project (ID8) test.
+
+These next three questions 20-23 directly support our telemetry vision
+
+Q23–32 Milestone Governance 
+Is Milestone X forecast to be delivered on time? If not, why?
+ No, "Payment 1" for the "Comms Roll Out 2" project is not forecast to be delivered on time. Its target date was February 23, 2024, which has already passed.
+
+The project itself is currently marked with a Red status, indicating it is delayed or critical. While there are no incomplete tasks specifically for this milestone and no open high-impact risks for the project, the milestone is overdue and the project is in a critical state.
+
+DD
+(Organisation Nextgenaccess is an inactive account with an incomplete project (ID5) test.
+
+Which tasks must be completed to achieve Milestone X? 
+The query did not find any uncompleted tasks linked to 'Payment' milestones for your organization. This means that all tasks associated with milestones like 'Payment 2' are either already marked as complete, or no such tasks are currently defined in the system.
+
+DD
+Without reviewing the whole application, and no access to the database it’s difficult for me to confirm this answer one way or the other.
+
+
+Which tasks are currently blocking Milestone X? 
+Org1-No tasks are currently blocking the "MSTN1" milestone.
+
+The query found that "MSTN1" exists within the "Multisite Project" with a milestone date of December 18, 2021. However, there are no uncompleted tasks associated with this milestone that would be considered blocking.
+
+Org9- "Test Milestone 1" was found within the "NaqashMultisiteTest" project, which is managed by Awasisi.
+
+The query indicates there are no incomplete tasks currently associated with this milestone. Therefore, no tasks are identified as blocking "Test Milestone 1" at this time.
+
+DD
+I have no access to the user roles on this account. 
+
+Which risks could impact Milestone X delivery? 
+Org9-No active risks were found that could impact "Milestone A" delivery. This means there are no open risks currently linked to any milestones named "Milestone A" within the system for your organization.
+Org20- The query did not find any active risks specifically linked to projects that include the "MSTN 1" milestone. This means there are no recorded risks in the system that meet the criteria for impacting MSTN 1 delivery at this time.
+
+DD
+Not sure which organisation account this reply is referring to. 
+
+Which dependencies could delay Milestone X? 
+Org20-The query found one milestone named "MSTN 1" within the "Duna 03" project. This milestone includes the task "As Built details to Openreach".
+
+However, the system was unable to retrieve specific dependency information that could delay this milestone or task.
+
+Org1- The query did not find any dependencies for the project "Frazer Nash". This means there are no recorded dependencies that could delay this specific project based on the current data.
+
+DD
+To date, there has been no intended project to project dependency.
+
+Are there any unassigned milestones within Project X? 
+ProjectName
+ProjectID
+AfnaProjectExists
+TotalMilestones
+InAfna
+Unassigned
+MilestonesCount
+MilestoneID
+MilestoneName
+MilestoneDate
+RevenueValue
+AssignmentStatusSummary
+Afna
+45
+1
+2
+2
+57
+asdf
+06.09.2020
+0.00
+Unassigned
+Afna
+45
+1
+2
+2
+58
+fmg
+30.09.2020
+0.00
+Unassigned
+Yes, there are unassigned milestones within the "Afna" project.
+
+The project "Afna" has a total of 2 milestones, and both of them are currently unassigned. These unassigned milestones are "asdf" (due on September 6, 2020) and "fmg" (due on September 30, 2020).
+
+
+
+
+
+DD
+As an example, in the NexGenAccess Organisation account, there are projects with unassigned Milestones, of which there may be other projects with unassigned Milestones in other organisations:
+
+Customer Name  ID 	Project Name 	Milestone Name 	 Date       Assigned
+St Albans DC	6	Goodwood	Morris 1	 22.10.2020	No
+St. Albans DC 	6	Goodwood	Sunbeam 2	 22.10.2020	No
+St. Albans DC	7	Waterbeach	Sunbeam		 22.10.2020	No
+Westsussex Gen	8	Kinrara		Frazer Nash	 04.11.2020	No
+Telecom Customer 229	Multisite Project MSTN1	18.12.2021	No
+Telecom Customer 229	Multisite Project MSTN2	24.12.2021	No
+St. Albans DC	5	Comms Roll Out 2  Payment 1	23.02.2024	No
+St. Albans DC	5	Comms Roll Out 2  Payment 2	01.03.2024	No
+
+Are there any missed milestones within Project X? 
+No milestones in Project Afna are currently identified as missed with outstanding incomplete tasks.
+The query found two milestones: "asdf" and "fmg". Milestone "asdf" had a date of September 6, 2020, which is in the past, but it has no associated tasks or all its tasks are already completed. Milestone "fmg" had a date of September 30, 2020; the system could not fully process this date to determine if it's in the past, but it also has no associated tasks or all its tasks are completed.
+DD.
+It seems these two Milestones were not assigned to a task, but I cannot confirm that.
+
+For the project named "As", there are no missed milestones. The query found two milestones for this project, but none of them have associated tasks that are incomplete and past their milestone date.
+DD.
+It seems these two Milestones were not assigned to a task, but I cannot confirm that.
+
+For missed milestones, what is the total value of contractual payment milestones? 
+For Organization ID 9, there are no missed contractual payment milestones with an associated revenue value. This means all contractual payment milestones that were due in the past have been completed, or they do not have a defined revenue value.
+DD
+This Project (ID9) has no Milestones. Therefore the statement above is not quite correct, because no Milestones were created for the project.
+
+Which milestone types (e.g. contractual, regulatory) are most frequently delayed across projects? 
+The query found no milestones with incomplete tasks for your organization.
+
+This means that for Organization ID 9, there are currently no milestones that have associated tasks still pending completion.
+DD
+This Project (ID9) has no Milestones. Therefore, the statement above is not quite correct, as no Milestones were created for the project.
+
+
+The query looked for milestone types that have associated incomplete tasks, which could indicate potential delays.
+
+However, no milestones with incomplete tasks were found for Organization 1. This means that, based on the current data, all milestones for this organization either have all their tasks completed, or there are no milestones with incomplete tasks recorded.
+DD
+I am not sure which organisation is being referred to here? The only organisation that should be under scope is “UKPLC”.
+
+
+What is the total value of at-risk contractual milestones across the portfolio? 
+The query found no contractual milestones that are currently classified as "at-risk" and have an associated revenue value. Therefore, the total value of such milestones is zero.
+DD
+Again, I am not sure which organisation is being referred to here? The organisation that should be under scope for this test is “UKPLC”.
+
+The last three questions 30-32 brings in cashflow intelligence 
+
+Q33–36 Task Execution Intelligence 
+Improved flow (hierarchical)
+How many tasks are currently overdue across all projects? 
+There are 121 tasks currently overdue across all projects. These are tasks that have not yet been marked as complete, and their planned end date has already passed.
+DD
+Is this for open or inflight projects only, or does the statement include incomplete projects in the Projects Archive?
+
+
+Which project managers have overdue tasks, and how many per project manager? 
+the query found two project managers with overdue tasks. David Douglas has 107 overdue tasks, and Lawrence Brotherton has 14 overdue tasks.
+DD 
+Based on live open projects, this query answer may well be correct.
+
+Which projects have the highest number of overdue tasks? 
+Here are the projects with the highest number of overdue tasks:
+
+The project "Kinrara" has the most overdue tasks, with 26. Following that are "GFOS 3" with 20 overdue tasks and "GFOS 3.1" with 15. In total, 10 projects were identified with overdue tasks, ranging down to 5 overdue tasks for "Comms Roll Out 2" and "Data Comms Roll-out".
+DD
+(Organisation Nextgenaccess is an inactive account with an incomplete project (ID5) test.
+
+
+For Project X, which tasks are blocking other tasks? 
+For the Kinrara project, the system cannot identify which tasks are blocking others. The necessary information, such as a 'DependentTaskID' column or a 'RaidDependency' table, is not available in the database to track task dependencies.
+
+The Kinrara project currently has 66 tasks in total.
+The project 'Afna' was found in your organization. However, the system does not currently store or provide information about which tasks are blocking other tasks.
+DD
+Organisation Nextgenaccess is an inactive account with an incomplete project (ID5) test.
+
+
+The query returned 12 tasks associated with 'Afna', including their names, current status, and whether they are completed. While these task details are available, the specific dependency relationships needed to identify blocking tasks are not present in the data.
+DD
+It seems this data is missing, but I do not know which organisation the project resides.
+
+Who owns the tasks that are delaying Project X delivery? 
+The Kinrara project is significantly delayed, with its predicted completion date now May 5, 2023, far past its original November 2, 2020 plan.
+
+There are 40 incomplete tasks contributing to this delay, and all of them are currently unassigned. David Douglas is the project manager for Kinrara.
+DD
+This query reply is correct. However, the Organisation Nextgenaccess is an inactive account with an incomplete project (ID5) test.
+
+
+Which tasks have dependencies that are not yet completed? 
+The query cannot identify tasks with uncompleted dependencies because the necessary dependency tracking information is not available in the database.
+
+DD
+This reply is correct, as we have rarely use dependencies, which do exist as a relationship between some tasks, but are few.
+
+However, the query did return a list of tasks that are currently not yet completed. There are 269 such tasks across various projects and phases. For example, in "Comms Roll Out 2", tasks like "Close QG4" and "Task 1" in the "Build" phase are not completed. Similarly, "FOS1" has many uncompleted tasks, including "Big Tin Can" in the "Build" phase and "Fibre Network Design" in the "Design" phase.
+
+DD
+This query reply is correct. However, the Organisation Nextgenaccess is an inactive account and test.
+
+
+Which tasks have active issues logged against them? 
+The query found issues logged against tasks in two projects.
+
+*   In the **Kinrara** project, the "Produce RAID / RAG" task has 3 issues recorded.
+DD
+This is a correct reply.
+
+*   In the **Waterbeach** project, the "Desktop Survey / SIte Survey" task has 2 issues recorded.
+
+
+
+DD
+This is a correct reply.
+
+
+All these issues currently have a status of "2".
+DD
+Not sure what the “status of 2” means?
+
+Which tasks are linked to milestones? 
+Org1-No tasks were found that are either designated as milestone tasks or are linked to a specific milestone. This means there are currently no tasks matching these criteria for your organization.
+
+Org9-The query identified numerous tasks across different projects that are linked to specific milestones. For instance, Project 'Afna' has two completed tasks in its 'Initiate' phase, each tied to a unique milestone in September 2020. Project 'As' has dozens of tasks in its 'Build' phase, all linked to the 'MSTN1' milestone dated November 2, 2020. Importantly, all these tasks for Project 'As' are currently incomplete.
+DD
+Not sure which organisation, client and projects this reply refers to.
+
+Of those tasks, which are linked to contractual payment milestones? 
+Based on the data, no tasks are currently linked to contractual payment milestones across any of your projects. This means that for all projects analyzed, zero tasks are associated with milestones that have a positive revenue value.
+DD
+In organisation UKPLC, most live projects have Milestones with contractual payments linked to tasks.
+
+What is the total value of payments at risk due to delayed tasks? 
+The total value of payments currently identified as at risk due to incomplete tasks is $0.00. This means that, based on the current data, no payments are linked to milestones that have outstanding, unfinished tasks.
+have a positive revenue value.
+DD
+In organisation UKPLC, Project (ID), St. Albans 16k has an overdue MSTN3 (GMS11301, planned date 24.04.2026, linked to a delayed task actual date 28.04.2026.
+
+Which tasks repeatedly become overdue across multiple projects (pattern detection)? 
+The query identified tasks that are currently overdue in more than one project. "Big Tin Can", "Liaise with Openreach", and "Tungsten (Billing)" are the most common, each overdue in 5 different projects. Several other tasks, like "Confirm Chamber / Loop Joint Locations" and "Quality Gate Sign-Off", are overdue in 4 projects. In total, over 30 different tasks are overdue across multiple projects, indicating recurring delays in these specific activities.
+
+DD
+I would say that this reply is in the context of NexgenAccess. UKPLC will have many more tasks than 5, that are repeatedly overdue.
+
+
+
+
+
+Which contractors or teams are most frequently associated with delayed tasks? 
+The query identified the task owners with the most delayed tasks.
+
+The "finance123" team or contractor is associated with the highest number of delayed tasks, totaling 1100. Additionally, 934 delayed tasks are currently "Unassigned," indicating a significant backlog without a clear owner. "Awasisi" follows with 86 delayed tasks.
+DD
+I am unsure of the first part of this reply being correct. The second part of the reply is correct… many test projects have tasks with no owner.
+
+This last question 44, is behaviour plus supplier intelligence
+Q45-52 Root Cause Governance (Refined + Expanded)
+These questions are highly important, aimed at being more “AI-reasonable”.
+Why is Project X delayed? Identify primary root causes across tasks, issues, risks, and dependencies. 
+The Kinrara project is currently marked as "Red," indicating it is delayed or critical. Its predicted completion date is May 5, 2023, which is significantly later than the original planned date of November 2, 2020.
+DD
+This reply is correct.
+
+The primary root cause identified is a substantial number of incomplete tasks, with 40 tasks still outstanding. These include activities like "Finalise Costings," "Update GIS," "Fibre Network Design," "SubDuct Installation," "Cabling/Blow Fibre," and "Testing," many of which had planned end dates in late 2020. No high-impact open risks were found for this project.
+DD
+This reply is correct.
+
+With the reply, where a project and its tasks have not been updated or edited for a prolonged period of time, for example many months or years… well beyond the tasks and project phase planned closure dates, it would be reasonable for the AI Agent to suggest that the project may well have been abandoned and if so, the project should be formally closed.
+
+What is the root cause of Milestone X delay? 
+Org9- "Mile A" for the "Eifel Tower" project is delayed, as its target date was September 15, 2020. However, the system does not show any incomplete tasks or active risks directly linked to this milestone that would explain the delay. This suggests the root cause might not be recorded in the current task or risk logs.
+
+DD
+This reply is correct.
+Which risks have materialised into active issues? 
+The query found 4 risks that have materialized into active issues, each linked to an incomplete task.
+
+For instance, in the 'Test Multisite Proce' project, Risk ID 179 ('test') is associated with the incomplete task 'Quality Gate Sign-Off'. Another example is Risk ID 128 ('sadf') in the 'TEST-MS-1' project, which is linked to the incomplete task 'T3'. These risks have varying scores, with the highest being 25.
+DD
+This reply is correct.
+
+
+Which dependencies are currently threatening project delivery? 
+There are three projects with active dependencies that could threaten delivery.
+
+*   **Project Health** has a dependency described as "adsf", raised on August 18, 2020.
+*   **Test RAID Import** has a dependency described as "asdf", raised on February 16, 2024.
+*   **Test-100-Sites** has a dependency described as "asdf", raised on October 28, 2020.
+
+DD
+Although this reply is correct, these projects belong to an inactive account.
+
+What actions should be prioritised to bring Project X back on schedule? 
+The Afna project is significantly delayed, with a predicted completion date of March 20, 2023, well past its planned November 16, 2020, and expected September 30, 2020, completion dates.
+
+To bring it back on schedule, the most urgent action is to complete "Incomplete Task T3," which has the highest priority score. There are many other incomplete tasks, including "T1," "T2," and additional instances of "T3," all with a lower priority. A critical next step for all these tasks is to assign an owner, as they currently show "None."
+DD
+This reply is logical and practical. However, a better reply would be to query (Q&A with the user), if these projects are still alive, or should they be closed? 
+
+Were early warning signals present before the delay occurred? If so, what were they? 
+Yes, early warning signals were present for 29 projects.
+
+The most common signals were a Red project status and a significant number of incomplete tasks across many projects. For instance, the 'NaqashTestMultisite' project is predicted to finish much later than its planned completion date. Additionally, several projects, such as 'Test-100-Sites' and 'TEST-MS-1', have open risks, including some classified as high-impact. Other projects like 'Project Health' and 'Test RAID Import' also have open issues.
+
+DD
+This reply is correct, and logical.
+
+Which assumptions contributed to current issues or delays? 
+The query identified assumptions for three projects that currently have open issues or incomplete tasks.
+
+Specifically:
+*   **Project Health** has one open issue and 3 incomplete tasks, linked to assumption "adfs" (ID 4) raised on 18.08.2020.
+*   **Test RAID Import** has one open issue and 6 incomplete tasks, linked to assumption "asdf" (ID 123) raised on 16.02.2024.
+*   **Test-100-Sites** has one open issue and 698 incomplete tasks, linked to two assumptions: "asfd" (ID 9) raised on 09.10.2020 and "asdf" (ID 11) raised on 28.10.2020.
+
+All these assumptions were created by "Awasisi".
+
+DD
+These are test projects for various module integration testing by Awais and are not expected to be completed projects, which I cannot access and therefor I cannot verify the reply.
+
+
+Which phase did the root cause of delay originate in? 
+The query identified phases and projects that currently have high-impact open risks.
+
+Specifically, the "Build" phase of the "Test-100-Sites" project and the "Plan" phase of the "TEST-MS-1" project each have one high-impact open risk. These risks could be contributing factors to potential delays.
+
+DD
+These are test projects for various module integration testing by Awais and are not expected to be completed projects, which I cannot access and therefor I cannot verify the reply.
+
+The last three questions 50-52 are a next-level test of true reasoning for AI maturity.
+Please note:
+The model should prioritise aggregated answers before listing details, and clearly identify data sources (tasks, risks, issues, dependencies) used in reasoning.
+
+End of key project task and RAID related test questions:
+Additional Questions:
+1. Time-Based Intelligence (valuable for telemetry)
+These test how things evolve, not just current state.
+Examples you might consider:
+
+How has the risk profile of Project X changed over time? 
+For the project "Afna", the data shows risk activity for September 2020. In that month, one risk was created and subsequently closed. Its average likelihood was 3, average impact was 1, resulting in an average risk score of 3.
+
+The current data only provides information for this single month, so it does not show how the risk profile has changed over a longer period.
+DD
+These are test projects for various module integration testing by Awais and are not expected to be completed projects, which I cannot access and therefor I cannot verify the reply.
+
+The Goodwood project currently has no recorded risks. The query found no risks created in any period, and therefore no open risks or risk scores to report.
+DD
+The Goodwood project has no front end data for me to reference, as it was a module test.
+
+Which projects have improving vs deteriorating health trends? 
+All 10 projects listed are currently classified with a 'Red' health status, indicating they are delayed or critical. For most projects, including 'Comms Roll Out 2' and 'FOS1', their predicted completion dates have significantly slipped from 2020 to 2022 or 2023, indicating a deteriorating schedule trend. For example, 'Comms Roll Out 2' was planned for August 2020 but is now predicted for May 2023 and has 1 open risk. The 'Multisite Project' also has a 'Red' status and 41 incomplete tasks, but its predicted completion date is now earlier than its original planned date, suggesting a potential improvement in its schedule. 'Kinrara' and 'Waterbeach' also have 3 and 2 issues respectively.
+DD
+These are test projects for various module integration testing by Awais and are not expected to be completed projects, which I cannot access the data and therefor I cannot verify the reply.
+
+
+How long do issues typically remain unresolved per project manager? 
+Org1-For Project Manager Awasisi, there are 6 issues recorded across their projects. However, none of these issues are currently in an "unresolved" status (Status 1) with a valid start date. Therefore, the query cannot calculate an average duration for unresolved issues for Awasisi.
+
+0rg20-The results show the total number of issues associated with each project manager, not how long those issues remain unresolved.
+
+For example:
+*   James Last is linked to 3 issues.
+*   smetester123 is linked to 2 issues.
+*   Thomas Tallis is linked to 1 issue.
+DD
+All projects’ RAIDs have a time stamped date for creation and a date for closure. From this information, it should be possible to calculate how long each RAID remained open, even after closure and calculate the average time RAIDs remained open, linked to the Project Manager.
+
+These questions feed directly into our behavioural telemetry vision
+2. Prediction / Forward-Looking
+This is where AI becomes genuinely useful.
+Which projects are most likely to become delayed based on current patterns? 
+The query identified 10 projects with the highest potential for delay. 'Kinrara' has the highest delay score, marked as Red (delayed or critical), with a predicted completion date in May 2023, significantly past its November 2020 planned date, and 40 incomplete tasks. Other top projects like 'GFOS 3' and 'Multisite Project' also show high delay risk. These projects are primarily driven by their Red RAG status, predicted delays, and numerous incomplete tasks.
+
+DD
+The projects identified, appear to be in the context of NexgenAccess. The scope should be projects in the UKPLC Subscriber. 
+
+
+Which milestones are most at risk even if not yet flagged? 
+The query identified two milestones from the "Comms Roll Out 2" project that are associated with active risks.
+
+These are "Payment 2," due on March 1, 2024, and "Payment 1," due on February 23, 2024. Both milestones are linked to project risks, with the highest calculated risk score for either being 1. This indicates they are associated with some active risk, though the highest identified score is relatively low.
+
+
+
+DD
+The projects identified, appear to be in the context of NexgenAccess. The scope should be projects in the UKPLC Subscriber
+
+Which dependencies are most likely to fail based on past behaviour? 
+The query found four dependencies across three projects: 'Project Health', 'Test RAID Import', and 'Test-100-Sites'.
+
+Most of these dependencies show a status of '1'. However, one dependency (`DependencyID` 10) for the 'Test-100-Sites' project has a status of '2' and was raised on 09.10.2020.
+
+The results do not provide a definition for what status codes '1' or '2' represent. Therefore, it's not possible to determine which dependencies are "most likely to fail" based solely on this information.
+
+DD
+The context of this Q&A should be on organisations and projects in UKPLC.
+
+3. Comparative Project Manager Performance
+You’ve started this — you can go further.
+Which project managers resolve issues fastest? 
+This data shows the number of projects managed by each project manager, not how quickly they resolve issues.
+
+Awasisi manages the most projects with 27. Following are testnga with 3 projects, 1Mtester123 with 2 projects, and abc with 1 project.
+DD
+The context of this Q&A should be in organisations and projects in subscriber UKPLC. The four Project Managers measured should be, Lawrence Boythorne, Chancellor, Jerry Cruncher, Father Cruncher.
+
+Which project managers identify risks earliest in the lifecycle? 
+The query identified one project manager: Awasisi.
+
+On average, Awasisi raises risks 123 days after a project's start date. Based on the available data, Awasisi is the project manager who identifies risks earliest in the project lifecycle.
+
+Which PMs have the lowest rate of risk → issue conversion? 
+Org9- The query identified project managers based on their rate of converting risks into issues.
+
+Three project managers—1Mtester123, abc, and testnga—have the lowest conversion rate of 0. This means they currently have no open risks and no open issues associated with their projects.
+
+Project manager Awasisi has a conversion rate of 0.83, with 6 open risks and 5 open issues across their projects.
+
+Org1- Lawrence Brotherton has the lowest rate of risk converting to issues.
+
+They manage 1 project with no recorded risks and no issues. In comparison, David Douglas manages 9 projects, which collectively have 16 risks and 5 issues.
+
+
+
+DD
+The context of this list of replies should be in organisations and projects in subscriber UKPLC. The four Project Managers measured should be, Lawrence Boythorne, Chancellor, Jerry Cruncher, Father Cruncher.
+
+This becomes our PM behavioural profiling
+4. Assumption Intelligence 
+Most systems ignore this, but we shouldn’t.
+Which assumptions remain unvalidated across the portfolio? 
+There are two unvalidated assumptions across the portfolio.
+
+One assumption (ID 123, "asdf") was raised on February 16, 2024, for the "Test RAID Import" project. Another assumption (ID 11, "asdf") was raised on October 28, 2020, for the "Test-100-Sites" project.
+
+
+Which assumptions most frequently become issues? 
+The query looked for assumptions that might be related to issues by matching them to issues within the same project, phase, and task.
+
+The assumptions "adfs" (in Project Health, Design phase) and "asfd" (in Test-100-Sites, Build phase, Task A), and "asdf" (in Test-100-Sites, Build phase, Task B) each have one inferred related issue. Other assumptions, like "asdf" (in Test RAID Import, Initiate phase), have no inferred related issues.
+
+It's important to note that the database schema does not have a direct link to confirm if an assumption explicitly became an issue. The relationship is inferred based on shared project, phase, and task.
+DD
+This last note,”the database scheme does not have a direct link” is a good point as to why the reply cannot answer the question. As previously mentioned, the scope of the Q&A should be around UKPLC where questions like this have more chance of completing with a correct reply.
+
+Which phase generates the most incorrect assumptions? 
+The query results show assumptions for various project phases, categorized by their status. For the "Build" phase, there is one assumption with status 1 and another with status 2. The "Design" phase has one assumption with status 0, and the "Initiate" phase has one assumption with status 1.
+
+Since each of these phase and status combinations has only one assumption, no single phase currently stands out as generating the most assumptions. Additionally, without knowing what each assumption status code (0, 1, 2) represents, we cannot identify which ones are "incorrect."
+DD
+This reply seems correct and business logical.
+
+5. Governance Effectiveness
+These questions test our process, not just delivery.
+How often do projects arrive at the close quality gate task with unresolved risks/issues? 
+The query found no projects in your organization that have completed a "close" or "quality gate" task while still having open risks or issues. This means that, based on the current data, all projects reaching this stage have their risks resolved.
+
+
+DD
+In UKPLC, you will find project quality gate closure delays due to delayed task completion, particularly in the first three project phases “Initiate, Design, Plan”..
+
+Which phases show the highest rework after gate sign-off? 
+No phases were found with tasks updated after their gate sign-off date that are still incomplete. This means that for the projects and phases analyzed, there is no recorded rework (tasks updated after sign-off and still open) according to the current data.
+
+DD
+This question is our fault for not being logical in our application. A task phase quality control gate cannot close if a task in the phase is incomplete. Once all tasks in a phase are complete, the phase quality control gate can be closed.
+
+Are governance controls preventing or just detecting failure?
+For your 33 active projects, none are currently flagged as Red (delayed/critical) or Amber (at risk), which suggests that major issues are either being prevented or haven't escalated. However, governance controls are actively detecting potential problems, as evidenced by 6 open risks being tracked. Additionally, there are 6,415 incomplete tasks across these projects, representing a substantial amount of ongoing work that requires continued management.
+
+DD
+The first part of this reply is incorrect. Any project task, or project phase, open or closed, flagged with a red status indicator icon, is a signal of a task and possibly the project phase being delayed. It is possible for a project task in a phase to be a red status, and the project phase still close on time.
+
+A complete interrogation model of project delivery behaviour
+Not just:
+“what is late?” 
+But:
+why it became late 
+who tends to cause or prevent it 
+when the signal first appeared 
+What we are doing, is building an AI capability into a genuine governance intelligence platform to achieve the following: - 
+
+The most valuable questions in our set, are the ones that:
+link cause → effect 
+track change over time 
+expose human behaviour (PM decisions) 
+
+That is where our real differentiation resides.
+
+Further Contextual Governance Intelligence Framework Questions.
+Absence of RAID is not always a problem — it becomes a signal only in context.
+You’re defining contextual governance intelligence, not rule-based alerts.
+Our application, EZPS is structured in a way to provide pattern recognition, even when data is missing. 
+
+Valid Scenarios
+Scenario
+Interpretation
+On-time task, no RAID
+✔ - Normal (no issues occurred)
+On-time task, with RAID
+✔ - Good governance (risks managed)
+Late task, with RAID
+✔ - Managed delay (visible, explainable)
+Late task, no RAID
+X - Governance failure signal
+
+We are not just analysing tasks; we are identifying behavioural patterns over time:
+Key Signals
+Late + no RAID → lack of transparency 
+Bulk task closure → retrospective admin behaviour 
+No risks before issues → reactive PM style 
+No dependencies tracked → weak planning 
+Gaps in updates → disengagement or overload 
+
+A. Context-Aware RAID Validation
+Which tasks were completed late without any associated RAID entries explaining the delay? 
+ProjectName
+PhaseName
+TaskName
+TaskID
+PlannedEndDate
+ActualFinishDate
+TaskOwner
+Name
+MS
+Design
+T1
+1387
+09.10.2020
+10.09.2020 11:13
+null
+MS
+Plan
+T2
+1385
+02.10.2020
+10.09.2020 11:13
+null
+MS
+Plan
+T3
+1386
+07.10.2020
+10.09.2020 11:13
+null
+MS-1
+Design
+T1
+22088
+02.12.2020
+03.11.2020 13:24
+null
+Project Health
+Design
+T1
+463
+07.09.2020
+11.08.2020 16:35
+null
+Project Health
+Initiate
+T1
+457
+10.08.2020
+11.08.2020 16:34
+null
+Project Health
+Plan
+T3
+462
+03.09.2020
+11.08.2020 16:34
+null
+Test MultiSite
+Plan
+Multiple Site 
+Works Orders
+1095
+05.10.2020
+09.09.2020 09:14
+null
+Test Multisite-1
+Initiate
+T1
+1075
+07.09.2020
+10.09.2020 16:09
+null
+Test Multisite-1
+Initiate
+T2
+1076
+10.09.2020
+10.09.2020 16:09
+null
+TEST-MS-1
+Close
+T1
+1188
+08.10.2020
+09.09.2020 13:29
+null
+TEST-MS-1
+Design
+T1
+1182
+08.10.2020
+09.09.2020 13:25
+null
+TEST-MS-1
+Handover
+T1
+1187
+02.10.2020
+09.09.2020 13:28
+null
+TEST-MS-1
+Plan
+T2
+1180
+01.10.2020
+09.09.2020 13:25
+null
+TEST-MS-1
+Plan
+T3
+1181
+06.10.2020
+09.09.2020 13:25
+null
+Without-MS
+Close
+T1
+1405
+09.11.2020
+10.09.2020 11:12
+null
+Without-MS
+Design
+T1
+1400
+09.10.2020
+10.09.2020 11:12
+null
+Without-MS
+Handover
+T1
+1404
+03.11.2020
+10.09.2020 11:12
+null
+Without-MS
+Plan
+T2
+1398
+02.10.2020
+10.09.2020 11:12
+null
+Without-MS
+Plan
+T3
+1399
+07.10.2020
+10.09.2020 11:12
+null
+
+The query found 20 tasks that were completed after their planned end dates. For these tasks, there are no associated RAID (Risks, Assumptions, Issues, Dependencies) entries in the system to explain why they were delayed. These tasks are spread across several projects and phases, including "MS", "Project Health", and "TEST-MS-1". Additionally, many of these tasks do not have an assigned owner listed.
+
+
+
+DD
+The Q&A reply has the business logic, but across the wrong projects, which is why there are no task owners. UKPLC is the organisation to run this Q&A analysis.
+
+Which projects contain delayed tasks where no risks or issues were recorded beforehand? 
+ProjectID
+ProjectName
+87
+As
+107
+dd
+100
+ddd
+57
+Duration-Test
+31
+Eifel Tower
+94
+mm
+93
+MS
+36
+MS
+95
+MS-1
+29
+NaqashMultisiteTest
+27
+NaqashTestMultisite
+76
+Not Multisite
+47
+sdfgsd
+56
+Test Categories
+28
+Test MultiSite
+12
+Test Potrfolio
+46
+TEST PROJ
+241
+Test the Template do
+73
+TEST-COVID-19
+61
+Test-Import
+62
+Test-NaqashWork
+81
+TEST-PLAN-RAG
+
+The query identified 22 projects that have tasks past their planned completion dates. For these projects, no risks or issues have been recorded in the system. This list includes projects such as "Eifel Tower", "TEST PROJ", and "TEST-COVID-19".
+DD
+The Q&A reply has the business logic, but across the wrong projects. UKPLC is the organisation to run this Q&A analysis.
+
+Which project managers have the highest number of unexplained delays (late tasks without RAID)? 
+ProjectManagerName
+NumberOfUnexplainedDelays
+Awasisi
+2010
+1Mtester123
+99
+testnga
+17
+abc
+4
+The query identified project managers with tasks that are either overdue or completed late, and do not have any associated RAID (Risk, Assumption, Issue, Dependency) items to explain the delay.
+
+**Awasisi** has the highest number of these unexplained delays, with 2,010 tasks. Other project managers with unexplained delays include 1Mtester123 (99 tasks), testnga (17 tasks), and abc (4 tasks).
+
+DD
+The Q&A reply has the business logic, but across the wrong projects. UKPLC is the organisation to run this Q&A analysis.
+
+B. Behaviour Pattern Detection
+Which projects show patterns of multiple task completions on the same day following periods of inactivity? 
+ProjectID
+ProjectName
+NumberOfDaysWithMultipleCompletions
+45
+Afna
+1
+31
+Eifel Tower
+1
+36
+MS
+1
+95
+MS-1
+1
+28
+Test MultiSite
+1
+30
+TEST-MS-1
+1
+35
+TEST-MS-1
+1
+81
+TEST-PLAN-RAG
+1
+37
+Without-MS
+1
+The query identified 9 projects where multiple tasks were completed on the same day. For each project listed, such as 'Afna', 'Eifel Tower', and 'MS', there was exactly one specific day when more than one task was marked as finished.
+
+DD
+The Q&A reply has the business logic, but across the wrong projects. UKPLC is the organisation to run this Q&A analysis.
+
+Which project managers frequently update or complete tasks in bulk rather than progressively? 
+ProjectManagerID
+ProjectManagerName
+TasksUpdatedOrCompletedByPMNotOwner
+14
+Awasisi
+81
+The query identified one project manager, Awasisi, who has updated or completed 81 tasks that were not assigned to them. This suggests Awasisi frequently makes changes to tasks owned by others.
+DD
+The Q&A reply has the business logic, but across the wrong projects and PM. UKPLC is the organisation to run this Q&A analysis.
+
+What is the average delay of tasks completed in bulk versus those updated regularly? 
+ProjectName
+TotalCompleted
+TasksInProject
+TasksWithValid
+PlannedEndDate
+TasksWithValid
+ActualFinishDate
+TasksWithValidUpdatedDate
+TasksMeetingAllDateCriteriaForDelayAndCategory
+Afna
+2
+0
+2
+0
+0
+As
+3
+2
+0
+0
+0
+Duration-Test
+3
+0
+0
+0
+0
+Eifel Tower
+3
+0
+3
+0
+0
+MS
+11
+5
+11
+0
+0
+MS-1
+10
+4
+10
+0
+0
+MS-Mahmood-Project-1
+24
+15
+0
+0
+0
+Project Health
+9
+4
+8
+0
+0
+sdfgsd
+1
+0
+1
+0
+0
+Test MultiSite
+4
+1
+4
+0
+0
+Test Multisite-1
+3
+2
+3
+0
+0
+Test-100-Sites
+17
+10
+0
+0
+0
+TEST-COVID-19
+3
+2
+0
+0
+0
+Test-Import
+3
+0
+0
+0
+0
+TEST-MS-1
+60
+9
+57
+0
+0
+Test-NaqashWork
+3
+0
+0
+0
+0
+TEST-PLAN-RAG
+4
+2
+4
+0
+0
+Without-MS
+12
+6
+12
+0
+0
+
+The query results show a breakdown of completed tasks for 18 projects, indicating how many have a planned end date, an actual finish date, or an updated date recorded.
+
+However, for all completed tasks across these projects, the `UpdatedDate` field is consistently missing (showing 0 for `TasksWithValidUpdatedDate`). Because this crucial date is not available, the query cannot distinguish between tasks completed in bulk versus those updated regularly, nor can it calculate an average delay for either category.
+
+The data does show that many projects have completed tasks with actual finish dates, but without the `UpdatedDate`, the original question about update frequency and delay cannot be answered.
+DD
+The Q&A reply has the business logic, but across the wrong projects. UKPLC is the organisation to run this Q&A analysis.
+
+C. Governance Maturity Indicators
+Which projects demonstrate consistent task updates and timely RAID logging? 
+ProjectID
+ProjectName
+TotalTasks
+TasksUpdated
+Last90Days
+TaskUpdateRatio
+TotalRisks
+RisksLoggedOrUpdatedLast90Days
+RiskLoggingRatio
+45
+Afna
+12
+0
+0E-13
+1
+0
+0E-13
+87
+As
+4014
+0
+0E-13
+0
+0
+0E-13
+107
+dd
+53
+0
+0E-13
+0
+0
+0E-13
+100
+ddd
+12
+0
+0E-13
+0
+0
+0E-13
+57
+Duration-Test
+24
+0
+0E-13
+0
+0
+0E-13
+31
+Eifel Tower
+14
+0
+0E-13
+0
+0
+0E-13
+94
+mm
+14
+0
+0E-13
+0
+0
+0E-13
+36
+MS
+34
+0
+0E-13
+0
+0
+0E-13
+93
+MS
+14
+0
+0E-13
+0
+0
+0E-13
+95
+MS-1
+28
+0
+0E-13
+0
+0
+0E-13
+53
+MS-Mahmood-Project-1
+24
+0
+0E-13
+0
+0
+0E-13
+29
+NaqashMultisiteTest
+14
+0
+0E-13
+0
+0
+0E-13
+27
+NaqashTestMultisite
+3
+0
+0E-13
+0
+0
+0E-13
+76
+Not Multisite
+12
+0
+0E-13
+0
+0
+0E-13
+13
+Project Health
+12
+0
+0E-13
+1
+0
+0E-13
+47
+sdfgsd
+12
+0
+0E-13
+0
+0
+0E-13
+56
+Test Categories
+14
+0
+0E-13
+0
+0
+0E-13
+11
+Test Changes
+18
+0
+0E-13
+1
+0
+0E-13
+28
+Test MultiSite
+69
+0
+0E-13
+0
+0
+0E-13
+102
+Test Multisite Proce
+8
+0
+0E-13
+1
+0
+0E-13
+26
+Test Multisite-1
+40
+0
+0E-13
+1
+0
+0E-13
+12
+Test Potrfolio
+12
+0
+0E-13
+0
+0
+0E-13
+46
+TEST PROJ
+12
+0
+0E-13
+0
+0
+0E-13
+260
+Test RAID Import
+6
+0
+0E-13
+2
+0
+0E-13
+241
+Test the Template do
+48
+0
+0E-13
+0
+0
+0E-13
+64
+Test-100-Sites
+715
+0
+0E-13
+2
+0
+0E-13
+73
+TEST-COVID-19
+14
+0
+0E-13
+0
+0
+0E-13
+61
+Test-Import
+24
+0
+0E-13
+0
+0
+0E-13
+30
+TEST-MS-1
+54
+0
+0E-13
+0
+0
+0E-13
+35
+TEST-MS-1
+40
+0
+0E-13
+1
+0
+0E-13
+62
+Test-NaqashWork
+1124
+0
+0E-13
+0
+0
+0E-13
+81
+TEST-PLAN-RAG
+84
+0
+0E-13
+0
+0
+0E-13
+37
+Without-MS
+12
+0
+0E-13
+0
+0
+0E-13
+
+
+The query returned 33 projects, but none of them show recent activity based on the criteria.
+
+Specifically, for all projects listed, no tasks have been updated and no risks have been logged or updated within the last 90 days. This means there are no projects demonstrating consistent task updates or timely RAID logging in this dataset.
+DD
+The Q&A reply has the business logic, but across the wrong projects and PM. UKPLC is the organisation to run this Q&A analysis.
+
+Which project managers show proactive behaviour through early risk identification? 
+Org-9:The query identified one project manager, Awasisi, who has 6 open risks recorded. This suggests Awasisi is actively identifying potential issues within their projects. No other project managers were found with open risks in the system.
+
+Org1- The query found one project manager, David Douglas, who manages 4 projects and has identified a total of 16 risks. However, the average time from a project's start date to when a risk was raised could not be calculated for David Douglas. Therefore, based on this data, we cannot assess his proactive behavior in identifying risks early.
+DD
+The Q&A reply has the business logic, but across the wrong projects and PM. UKPLC is the organisation to run this Q&A analysis.
+
+
+Which projects show reactive behaviour, where issues occur without prior risks being logged? 
+The query identified 6 projects that currently have no risks logged. These projects are "Data Comms Roll-out", "FOS1", "GFOS 3", "GFOS 3.1", "Goodwood", and "Multisite Project".
+
+It's important to note that the system could not check for actual "issues" occurring in these projects because the relevant data table for issues was not available. Therefore, this result only shows projects without any recorded risks.
+
+Overall, your organization has 10 projects, with 4 of them having risks logged and the remaining 6 having no risks logged.
+
+DD
+The Q&A reply has the business logic, but across the wrong projects. UKPLC is the organisation to run this Q&A analysis.
+
+D. Contextual Interpretation (Very Important)
+For delayed tasks without RAID, what are the most likely governance or behavioural causes? 
+The results show over 2,000 delayed tasks across various projects that do not have a formal RAID entry (Risk, Assumption, Issue, or Dependency) associated with them. A significant number of these tasks, including many high-priority ones, also lack an assigned owner. This suggests a governance gap where potential blockers are not being formally tracked, and tasks are not clearly assigned, leading to delays. Project Managers like 'Awasisi' and '1Mtester123' oversee many projects exhibiting these patterns.
+DD
+The Q&A reply has the business logic, but across the wrong projects. UKPLC is the organisation to run this Q&A analysis.
+
+Are there patterns suggesting poor communication or lack of reporting discipline in certain projects? 
+Yes, the results show clear patterns suggesting a lack of reporting discipline and potentially poor communication across many projects.
+
+Specifically, a significant number of projects have not been updated in several years, with `ProjectLastUpdatedDate` values from 2020 or 2021. Two projects, "As" (`ProjectID` 87) and "Test-NaqashWork" (`ProjectID` 62), have no recorded update date at all, indicating a complete lack of recent reporting.
+
+Many projects also show a high number of incomplete tasks (e.g., "As" with over 4,000 tasks and "Test-NaqashWork" with over 1,100 tasks), often combined with these very old or missing update dates. This suggests that progress is not being tracked or communicated effectively, even for projects marked as "Red" (Rag=3), which indicates critical issues.
+DD
+The Q&A reply has the business logic, but across the wrong projects. This type of reply would suggest widespread none compliance of the application. UKPLC is the organisation to run this Q&A analysis.
+
+
+Which projects indicate strong governance discipline despite encountering risks or issues? 
+The query identified 26 projects that have either open risks or incomplete tasks. However, all of these projects are currently classified with a "Red" status, indicating they are delayed or critical. This means that none of the projects returned demonstrate strong governance discipline, as they are all in a critical state despite having outstanding issues. Many also show planned completion dates from the past, with predicted completion dates extending far into the future.
+DD
+The Q&A reply has the business logic, but across the wrong projects. 
+Projects run by some project managers (chancellor and Lawrence Boythorne), in UKPLC, have a high governance and compliance record. 
+
+Comparative Insight
+Compare project managers based on: 
+% of delayed tasks with RAID 
+ProjectManagerName
+ProjectManagerID
+TotalDelayedTasks
+DelayedTasksWithRAID
+PercentageDelayed
+TasksWithRAID
+Awasisi
+14
+2012
+3
+0.1491053677932
+1Mtester123
+35
+99
+0
+0E-13
+abc
+24
+4
+0
+0E-13
+testnga
+26
+17
+0
+0E-13
+
+This report compares project managers based on the percentage of their delayed tasks that have associated RAID items (Risks, Issues, Assumptions, Dependencies).
+
+Project Manager Awasisi has over 2,000 delayed tasks, but only 4 of these (less than 1%) have RAID items recorded. The other three project managers listed also have delayed tasks, but none of these tasks have any associated RAID items. Overall, the data suggests that RAID items are rarely being recorded for delayed tasks across these project managers.
+DD
+The Q&A reply has the business logic, but across the wrong project managers. The four project managers in UKPLC are the scope for this Q&A.
+
+frequency of bulk updates 
+The query found one project manager, Awasisi, who has made 24 updates across projects, phases, tasks, and risks. No other project managers with updates were returned in this result.
+DD
+The Q&A reply has the business logic, but across the wrong project managers. The four project managers in UKPLC are the scope for this Q&A.
+
+timeliness of task completion 
+project_manager_name
+total_completed_tasks
+late_tasks_count
+percentage_late_tasks
+testnga
+6
+1
+16.66666666666666
+Awasisi
+154
+14
+9.09090909090909
+1Mtester123
+3
+0
+0E-14
+
+This report compares project managers based on the timeliness of tasks completed in their projects.
+
+'testnga' has the highest percentage of late tasks, with 1 out of 6 completed tasks (16.67%) finishing after their planned end date. 'Awasisi' completed 154 tasks, with 14 of them (9.09%) being late. '1Mtester123' completed 3 tasks, all of which were on time.
+DD
+The Q&A reply has the business logic, but across the wrong project managers. The four project managers in UKPLC are the scope for this Q&A.
+
+Which project managers demonstrate the most consistent and transparent project governance behaviour?
+
+PM
+UserIDPMNameNumberOf
+PMAverageRagStatusTotal
+CompletedTasksTotalTasksOverallTask
+CompletionPercentageTotalOpenRisksTotalOpenIssuesTotalOpenDependenciesTotalOpenAssumptionsTotalOpenRaidItems14Awasisi272.88888815452502.933333333330065321626testnga33.0000006956.315789473680000000351Mtester12323.000000311770.25488530161000000024abc13.0000000120E-1300000Awasisi manages the most projects (27) and shows the best average project health, with an average RAG status of 2.89 (indicating projects are generally at risk but not critically delayed). They also report 16 open risks, issues, dependencies, and assumptions across their projects, suggesting transparency in logging potential problems.
+
+In comparison, other project managers have an average RAG status of 3.00 (Red), indicating their projects are typically delayed or critical. While these managers report no open risks or issues, this could mean either their projects have no such items or they are not being logged as comprehensively.
+DD
+The Q&A reply has the business logic, but across the wrong project managers. The four project managers in UKPLC are the scope for this Q&A.
+
+The aim is to understand the quality of Project Manager and Project Team behaviour, as a form of Contextual Governance Intelligence.
+
+
+
+
+
+
+
+
+ PAGE   \* MERGEFORMAT 2
+
+
+
+

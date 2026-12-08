@@ -1,0 +1,167 @@
+5. Governance interrogation Framework Questions 30.03.2026
+These questions are part of a governance interrogation framework, to that differentiates EZPS from other project management applications leveraging AI chatbots.
+ 1. Key Principle 
+Some questions risk:
+being too open-ended 
+returning unbounded lists 
+or being ambiguous for an AI model 
+So, I’ve applied 3 rules:
+Add filters (time, severity, phase, status) 
+Add aggregation before detail (count → then drill down) 
+Make intent explicit – the why you’re asking
+Q1–12 Portfolio Governance 
+Which inflight projects are currently at risk of delay, based on overdue tasks, active issues, or high risks? 
+Which projects have milestones forecast to slip within the next 7 days? 
+How many unresolved issues exist per project, and which projects have the highest count? 
+Which projects contain high or critical risks that could impact delivery timelines? 
+Which projects have dependencies on other projects that are currently delayed? (retain for future readiness) 
+Across all inflight projects, which project phase (open or closed) has the highest concentration of risks and issues? 
+Across all inflight projects, which open project phase has the highest concentration of risks and issues? 
+What is the total contractual or forecast revenue associated with projects currently in that phase? 
+Across all inflight projects, which project phase (open or closed) has the highest number of delayed tasks or milestones? 
+For projects identified as delayed, which project managers are responsible, and how many delayed projects does each manage? 
+Which project managers consistently have projects in red or amber phase status, and in which phases? 
+Which customers or suppliers are most frequently associated with delayed or at-risk projects? 
+These last three questions 10-12 unlock cross-project behavioural intelligence
+Q13–22 Project Health 
+What is the current health status of Project X, and what are the primary contributing factors (tasks, risks, issues)? 
+Which milestones within Project X are at risk of delay, and why? 
+Which milestones in Project X are contractual, and what is their associated financial value? 
+Which project phase is Project X currently in, and what is its status (RAG)? 
+Which tasks in Project X are overdue, and how many days overdue are they? 
+Which active issues are currently impacting Project X delivery, and what is their severity? 
+Which risks could impact completion of the current project phase? 
+Are any identified risks likely to delay the overall project completion date? 
+How has Project X’s phase status changed over time (phase DNA pattern)? 
+Which assumptions in Project X have not yet been validated and could introduce risk? 
+These last three questions 20-23 directly support our telemetry vision
+Q23–32 Milestone Governance 
+Is Milestone X forecast to be delivered on time? If not, why? 
+Which tasks must be completed to achieve Milestone X? 
+Which tasks are currently blocking Milestone X? 
+Which risks could impact Milestone X delivery? 
+Which dependencies could delay Milestone X? 
+Are there any unassigned milestones within Project X? 
+Are there any missed milestones within Project X? 
+For missed milestones, what is the total value of contractual payment milestones? 
+Which milestone types (e.g. contractual, regulatory) are most frequently delayed across projects? 
+What is the total value of at-risk contractual milestones across the portfolio? 
+The last three questions 30-32 brings in cashflow intelligence 
+Q33–36 Task Execution Intelligence 
+Improved flow (hierarchical)
+How many tasks are currently overdue across all projects? 
+Which project managers have overdue tasks, and how many per project manager? 
+Which projects have the highest number of overdue tasks? 
+For Project X, which tasks are blocking other tasks? 
+Who owns the tasks that are delaying Project X delivery? 
+Which tasks have dependencies that are not yet completed? 
+Which tasks have active issues logged against them? 
+Which tasks are linked to milestones? 
+Of those tasks, which are linked to contractual payment milestones? 
+What is the total value of payments at risk due to delayed tasks? 
+Which tasks repeatedly become overdue across multiple projects (pattern detection)? 
+Which contractors or teams are most frequently associated with delayed tasks? 
+This last question 44, is behaviour plus supplier intelligence
+Q45-52 Root Cause Governance (Refined + Expanded)
+These questions are highly important, aimed at being more “AI-reasonable”.
+Why is Project X delayed? Identify primary root causes across tasks, issues, risks, and dependencies. 
+What is the root cause of Milestone X delay? 
+Which risks have materialised into active issues? 
+Which dependencies are currently threatening project delivery? 
+What actions should be prioritised to bring Project X back on schedule? 
+Were early warning signals present before the delay occurred? If so, what were they? 
+Which assumptions contributed to current issues or delays? 
+Which phase did the root cause of delay originate in? 
+The last three questions 50-52 are a next-level test of true reasoning for AI maturity.
+Please note:
+The model should prioritise aggregated answers before listing details, and clearly identify data sources (tasks, risks, issues, dependencies) used in reasoning.
+End of key project task and RAID related test questions:
+Additional Questions:
+1. Time-Based Intelligence (valuable for telemetry)
+These test how things evolve, not just current state.
+Examples you might consider:
+How has the risk profile of Project X changed over time? 
+Which projects have improving vs deteriorating health trends? 
+How long do issues typically remain unresolved per project manager? 
+These questions feed directly into our behavioural telemetry vision
+2. Prediction / Forward-Looking
+This is where AI becomes genuinely useful.
+Which projects are most likely to become delayed based on current patterns? 
+Which milestones are most at risk even if not yet flagged? 
+Which dependencies are most likely to fail based on past behaviour? 
+3. Comparative Project Manager Performance
+You’ve started this — you can go further.
+Which project managers resolve issues fastest? 
+Which project managers identify risks earliest in the lifecycle? 
+Which PMs have the lowest rate of risk → issue conversion? 
+This becomes our PM behavioural profiling
+4. Assumption Intelligence 
+Most systems ignore this, but we shouldn’t.
+Which assumptions remain unvalidated across the portfolio? 
+Which assumptions most frequently become issues? 
+Which phase generates the most incorrect assumptions? 
+5. Governance Effectiveness
+These questions test our process, not just delivery.
+How often do projects arrive at the close quality gate task with unresolved risks/issues? 
+Which phases show the highest rework after gate sign-off? 
+Are governance controls preventing or just detecting failure? 
+A complete interrogation model of project delivery behaviour
+Not just:
+“what is late?” 
+But:
+why it became late 
+who tends to cause or prevent it 
+when the signal first appeared 
+What we are doing, is building an AI capability into a genuine governance intelligence platform to achieve the following: - 
+The most valuable questions in our set, are the ones that:
+link cause → effect 
+track change over time 
+expose human behaviour (PM decisions) 
+That is where our real differentiation resides.
+Further Contextual Governance Intelligence Framework Questions.
+Absence of RAID is not always a problem — it becomes a signal only in context.
+You’re defining contextual governance intelligence, not rule-based alerts.
+Our application, EZPS is structured in a way to provide pattern recognition, even when data is missing. 
+Valid Scenarios
+Scenario
+Interpretation
+On-time task, no RAID
+✔ - Normal (no issues occurred)
+On-time task, with RAID
+✔ - Good governance (risks managed)
+Late task, with RAID
+✔ - Managed delay (visible, explainable)
+Late task, no RAID
+X - Governance failure signal
+
+We are not just analysing tasks; we are identifying behavioural patterns over time:
+Key Signals
+Late + no RAID → lack of transparency 
+Bulk task closure → retrospective admin behaviour 
+No risks before issues → reactive PM style 
+No dependencies tracked → weak planning 
+Gaps in updates → disengagement or overload 
+
+A. Context-Aware RAID Validation
+Which tasks were completed late without any associated RAID entries explaining the delay? 
+Which projects contain delayed tasks where no risks or issues were recorded beforehand? 
+Which project managers have the highest number of unexplained delays (late tasks without RAID)? 
+B. Behaviour Pattern Detection
+Which projects show patterns of multiple task completions on the same day following periods of inactivity? 
+Which project managers frequently update or complete tasks in bulk rather than progressively? 
+What is the average delay of tasks completed in bulk versus those updated regularly? 
+C. Governance Maturity Indicators
+Which projects demonstrate consistent task updates and timely RAID logging? 
+Which project managers show proactive behaviour through early risk identification? 
+Which projects show reactive behaviour, where issues occur without prior risks being logged? 
+D. Contextual Interpretation (Very Important)
+For delayed tasks without RAID, what are the most likely governance or behavioural causes? 
+Are there patterns suggesting poor communication or lack of reporting discipline in certain projects? 
+Which projects indicate strong governance discipline despite encountering risks or issues? 
+Comparative Insight
+Compare project managers based on: 
+% of delayed tasks with RAID 
+frequency of bulk updates 
+timeliness of task completion 
+Which project managers demonstrate the most consistent and transparent project governance behaviour?
+The aim is to understand the quality of Project Manager and Project Team behaviour, as a form of Contextual Governance Intelligence.

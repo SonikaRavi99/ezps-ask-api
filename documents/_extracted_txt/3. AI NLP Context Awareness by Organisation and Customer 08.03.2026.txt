@@ -1,0 +1,56 @@
+3. AI NLP Context Awareness by Organisation and Customer 08.03.2026
+As our application EZPS is a SaaS model, one to many, it is critical that any use of AI NLP, does not breach organisations, customers within organisations and fall foul of data privacy. Ou Architect is aware of this business rule logic and will check for such issue before injecting any AI code, as our application uses two-way inscription which needs to be maintained by any UI inter action.
+Absolutely — this is an important point, and it’s good you’re thinking about it now. You’re essentially talking about multi-tenancy and contextual isolation in a SaaS environment, which is critical for both data privacy and system integrity.
+Here’s a structured way to think about what the intern needs to do:
+
+1. Context Awareness by Organisation and Customer
+Since EZPS is SaaS and multi-tenant:
+Every query the AI receives must be scoped to the user’s organisation and customer context.
+The AI should never traverse data outside of the logged-in user’s permitted context. For example:
+If a user from Org A logs in, the AI should not access Org B’s projects or RAIDs.
+Within Org A, the AI can traverse multiple projects, phases, tasks, and RAIDs only for permitted customers.
+Practical intern tasks:
+Ensure query generation code includes filters for Organisation ID and Customer ID at every level of traversal (Portfolio → Project → Phase → Task → RAID → Milestone).
+Test with dummy users from different organisations to confirm isolation works.
+
+2. Data Privacy and Governance Mitigation
+Even though this is a test environment, the same principles should be enforced as in production:
+Role-based access control (RBAC):
+Ensure the AI respects the roles from your User / Role table.
+For example, PMs may see all tasks in their org, team members only their tasks.
+Minimise AI memory of sensitive info:
+The AI should not cache or log sensitive project data outside the relational database.
+Any NLP preprocessing should happen in memory or in controlled, encrypted temporary storage.
+Segregate training/testing data:
+If using the AI to train on historical project or RAID data, ensure it’s anonymised or synthetic if it includes real customer information.
+Audit logging:
+Keep time-stamped logs of AI queries and results, including user context. This supports compliance and traceability.
+
+3. System Operation Considerations
+Any NLP-to-SQL engine must have deterministic, validated SQL generation:
+Avoid dynamically constructing queries without context checks.
+Ensure queries are never executed with admin privileges; always use context-restricted DB accounts.
+For multi-tenancy:
+Make sure schema design or query filtering enforces tenant boundaries.
+Even a small bug could expose data across organisations if the AI misinterprets a query.
+
+4. Intern Actionable Checklist
+Task
+Purpose
+Add Organisation ID and Customer ID filters to every AI SQL traversal
+Enforce tenant isolation
+Test queries with multiple tenants
+Verify no data leakage
+Respect User / Role permissions in query planning
+Ensure RBAC compliance
+Use anonymised or synthetic data for AI training/testing
+Reduce privacy risk
+Log AI interactions
+Provide audit trail and debug support
+Review queries with architect
+Validate multi-tenancy safeguards
+
+✅ Key Takeaway
+The student intern’s model must always operate under contextual constraints — the AI cannot assume all data is fair game.
+ Even if it “knows” the governance logic (Portfolio → Project → Phase → Task → RAID → Milestone), every traversal must be filtered by organisation, customer, and role.
+

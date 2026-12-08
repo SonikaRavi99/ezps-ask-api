@@ -1,0 +1,6324 @@
+5.b EZPS Business Intelligence Questions 05.10.2026
+
+The key distinction is that most BI tools and project applications stop at:
+"What happened?"
+Whereas what you are building is:
+"What happened, why did it happen, who contributed to it, what pattern exists, and what is likely to happen next?"
+That is a much more valuable proposition.
+One observation before the questions:
+Separate the future AI outputs into three categories:
+Narrative Insight 
+Natural language answer. 
+"Supplier ABC accounts for 42% of all delivery delays." 
+Evidence Table 
+Small supporting table. 
+Top 10 suppliers by delay. 
+Top 10 PMs by unexplained delays. 
+Confidence / Prediction 
+"82% probability of milestone slippage." 
+This gives users:
+the answer 
+the evidence 
+the probability 
+all in one interaction.
+ SHAPE  \* MERGEFORMAT 
+1. Pareto Analysis (80/20)
+Purpose
+Identify the few causes creating most of the impact.
+10 Questions
+
+Which 20% of project managers generate 80% of delayed tasks? 
+ProjectManager
+ID
+ProjectManager
+Name
+Delayed
+TaskCount
+Percentage
+OfTotalTasks
+Cumulative
+PercentageOfTasks
+Cumulative
+PercentageOfManagers
+407
+Father Cruncher
+4
+40.00
+40.00
+25.00
+The project manager with the most delayed tasks is Father Cruncher, who has 4 delayed tasks. This represents 40% of all delayed tasks across the organization. This manager falls within the top group identified by the query.epl 
+
+DD
+This reply is correct at the time of query.
+
+	
+project_manager_name
+total_tasks_assigned
+active_tasks_count
+tasks_with_past_end_date_count
+strictly_overdue_tasks_count
+Father Cruncher
+3507
+2
+3507
+2
+Jerry Cruncher
+3621
+0
+3621
+0
+Lawrence Boythorne
+3454
+0
+3446
+0
+Chancellor
+3239
+0
+3239
+0
+Exploratory answer (not a certified EZPS metric). The query identified Father Cruncher as the project manager with the most strictly overdue tasks, totaling 2. These are tasks that have started, are not yet completed, and whose planned end date has passed. In this result set, Father Cruncher accounts for all 100% of the 2 strictly overdue tasks found. The other project managers listed, Jerry Cruncher, Lawrence Boythorne, and Chancellor, currently have no strictly overdue tasks. This is an exploratory finding and not a certified metric.
+
+DD
+The reply looks correct at the time of query. If the table and the text is the reply to the query, my initial thought is that users asking such a question, are likely to be time pressured, and will want a concise answer. They may well follow up for more relatable insight which the Agen/LLM can then offer if asked.
+
+
+Which 20% of projects generate 80% of all project issues? 
+Lawrence Boythorne - The query identified two live projects that account for all open issues.
+
+The projects are "Mutley 6k" and "Hern Bay 25k", each with 1 open issue. Together, these two projects represent 100% of all open issues across your portfolio.
+
+Jerry Cruncher The project "Hern Bay 25k" is the only project identified that contributes to the first 80% of all open issues. This project has 1 open issue, which accounts for 50% of all open issues across your live projects. It also represents 50% of all projects that currently have open issues.
+DD
+This reply is correct at the time of query. What would be interesting, is to ask the same query again, to see if the answer is the same? The reason is to test for reply to variation or hallucination.
+
+	
+ProjectID
+ProjectName
+open_issue_count
+cumulative_open_issue_count
+cumulative_issue_percentage
+project_rank
+cumulative_project_percentage
+total_open_issues_in_org
+total_live_projects_in_org
+607
+Barnstable 30k
+0
+0
+null
+1
+33.3333333333333333
+0
+3
+610
+Hern Bay 25k
+0
+0
+null
+2
+66.6666666666666666
+0
+3
+613
+Royston 5k
+0
+0
+null
+3
+100.0000000000000000
+0
+3
+Exploratory answer (not a certified EZPS metric). The query found no open issues across any of your 3 live projects.
+
+This means there are no projects contributing to 80% of issues, as no issues were found at all.
+
+considered. "Mutley 6k" accounts for 50% of all open issues found, which does not meet the 80% threshold.
+
+DD
+The reply looks correct at the time of query. If the table and the text is the reply to the query, my initial thought is that the table does not need to be presented and can be held back as the Logic to the query and only offered, or presented if asked for by the user.
+
+
+
+Which project phase contributes to the majority of project delays? 
+The "Plan" phase has the highest number of delayed tasks, with 5 tasks currently behind schedule across active projects. This indicates that the planning stage is contributing most to project delays.
+DD
+This reply is correct at the time of query. This would be very important information across projects. Would further analysis be possible, simply by asking the question, “Why?”.
+ 
+project_phase_name
+total_delayed_tasks
+Build
+1
+Initiate
+0
+Plan
+0
+Design
+0
+Handover
+0
+Close
+0
+Exploratory answer (not a certified EZPS metric). The "Build" phase currently has the most delayed tasks, with 1 task that has started but is not yet complete and whose planned end date has passed. All other project phases (Initiate, Plan, Design, Handover, Close) currently show no delayed tasks.
+
+This analysis is based on current live project data and provides an exploratory view of delays by phase.
+
+Although the reply is correct, I could have asked a more precise question here, such as:  
+
+“Of the open projects, which phase contributes to the majority of task delays?”
+“Of the closed projects in the project archive, which of the six phase contributes to the majority of task delays?”
+
+
+
+Which task types generate the highest number of risks? 
+The task type identified as "1" currently has the highest number of open risks, with a total of 2 risks associated with it. This count is based on active projects within your organization.
+DD
+This reply is correct at the time of query, however, perhaps this question is too open, or not detailed enough. Apart from the very first task to start a project, task 1 is the first task after each quality gate. If the last task in each project phase, or the previous project gate closure is late, task one will be delayed. 
+
+Task_name
+task_type_id
+PhaseName
+open_risk_count
+Close Project
+1
+Close
+1
+Handover to Service Desk
+1
+Handover
+1
+Test Plan
+1
+Design
+1
+Trial Rod & Rope
+1
+Build
+1
+Wayeleave & Permitting
+1
+Plan
+1
+Exploratory answer (not a certified EZPS metric). The query found 5 different tasks, each currently linked to one open risk.
+
+These tasks include "Close Project" in the Close phase, "Handover to Service Desk" in the Handover phase, "Test Plan" in the Design phase, "Trial Rod & Rope" in the Build phase, and "Wayeleave & Permitting" in the Plan phase. All of these tasks are associated with task type ID 1, but the name for this task type was not resolved in this query.
+
+Since all tasks have an equal count of one open risk, no single task type or task name stands out as generating the highest number of risks based on these results.
+
+DD
+The reply looks correct at the time of query. Again, I could have asked a more precise question, such as:   “Which task description accounts for the greatest number of delays across all live projects?” Only one task should be in the reply, unless more than one task has the same number of delays (delays can be by association of later calendar date, or by the number of days delayed past the task due completion date).
+ If the table and the text is the reply to the query, the table does not need to be presented and can be held back as the Logic to the query and only offered or presented if asked for by the user.
+
+
+
+Which suppliers account for the majority of delivery delays? 
+The projects with no assigned supplier currently have the most delivery delays, with 10 overdue tasks. No other suppliers were found to have overdue tasks in the live project portfolio.
+DD
+This reply is correct at the time of query. There are no tasks assigned to suppliers. 
+SupplierID
+SupplierName
+total_delivery_delays
+101
+Split Fibre
+4
+39
+Optical Illusion
+2
+104
+Press Gang
+2
+37
+Trust One
+1
+102
+Bust One
+1
+103
+Blind Faith
+1
+Exploratory answer (not a certified EZPS metric). Split Fibre accounts for the most delivery delays with 4 instances. Optical Illusion and Press Gang each have 2 delayed deliveries. Three other suppliers, Trust One, Bust One, and Blind Faith, each have 1 delayed delivery. These delays are identified when the actual delivery date for a project cost item was later than its planned delivery date. Please note this metric is exploratory and not from a certified performance indicator.
+
+DD
+The reply looks correct at the time of query. If the table and the text is the reply to the query, my initial thought is that users asking such a question, are likely to be time pressured, and will want a concise answer. They may well follow up for more relatable insight which the Agen/LLM can then offer if asked.
+
+
+
+Which suppliers account for the majority of cost overruns? 
+The query found no suppliers with projects that have recorded cost overruns for your organization. This means that, based on the available budget data, no projects currently show actual spend exceeding their budget.
+
+
+DD
+My error that this question requires clarity, because the question could relate to live projects, or historical projects over a particular time period. 
+
+For example,1. “Which supplier accounts for the majority of cost overruns for all live projects over the last month? (30 days?), (quarter, six months or year?). 2. “Which supplier accounts for the majority of cost overruns for all closed projects over the last month? (30 days?), (quarter, six months or year?).   
+
+
+SupplierID
+SupplierName
+total_cost_overrun_amount
+projects_with_overrun_count
+104
+Press Gang
+10250.00
+6
+101
+Split Fibre
+7100.00
+7
+40
+Quarry Men
+6100.00
+2
+102
+Bust One
+4000.00
+5
+103
+Blind Faith
+2000.00
+5
+41
+Chamber Force
+2000.00
+1
+118
+Plant 1
+1000.00
+1
+36
+One Hire
+900.00
+2
+39
+Optical Illusion
+800.00
+1
+37
+Trust One
+750.00
+3
+114
+Hot Fibre
+700.00
+2
+34
+MCS Cabling
+551.00
+3
+116
+Fixed IT
+500.00
+1
+38
+Terminal One
+300.00
+2
+35
+Fibre Light
+50.00
+1
+Exploratory answer (not a certified EZPS metric). The supplier with the highest total cost overruns is **Press Gang**, with overruns totaling 10,250.00 across 6 projects.
+
+Following them are Split Fibre, with 7,100.00 in overruns across 7 projects, and Quarry Men, with 6,100.00 across 2 projects. This analysis is based on current project cost data and is an exploratory finding.
+
+DD
+This reply is correct at the time of query. There only needs to be one supplier named, the total figure and number of projects affected.. 
+If the table and the text is the reply to the query, the table does not need to be presented and can be held back as the Logic to the query and only offered or presented if asked for by the user.
+
+  
+Which project managers generate the highest proportion of unexplained delays (late tasks with no RAID)? 
+project_manager_name
+total_late_tasks
+late_tasks_with_no_raid
+Chancellor
+1
+1
+Lawrence Boythorne
+2
+2
+Father Cruncher
+4
+3
+Jerry Cruncher
+3
+2
+
+The project managers with the highest proportion of unexplained delays are Chancellor and Lawrence Boythorne.
+
+Both Chancellor and Lawrence Boythorne have 100% of their late tasks without any associated open Risks, Issues, or Dependencies (RAID items). Chancellor has 1 late task, and Lawrence Boythorne has 2 late tasks, all of which are unexplained. Father Cruncher also has a high proportion, with 3 out of 4 late tasks lacking RAID items.
+DD
+I am a little confused with this reply. Given the information above, and knowing the project managers history, I would expect Father Cruncher to be the PM with the most unexplained delays. In terms of late tasks, how are you or the AI defining late tasks? Are late tasks, Amber or Red or both? 
+
+project_manager_name
+unexplained_delay_tasks_count
+total_overdue_tasks_count
+proportion_unexplained_delays_percent
+Father Cruncher
+1
+1
+100.00
+The project manager with the highest number of unexplained delays is Father Cruncher, with 1 such task.
+
+This means Father Cruncher has one task that is currently late and incomplete, but has no open risks, issues, or dependencies linked to it. This single task represents 100% of their total overdue tasks.
+
+DD
+My error that this question requires clarity, because the question could relate to live projects, or historical projects over a particular time period.
+For example: Which project manager generated the highest proportion of unexplained task delays and no RAIDs attached in current live projects?
+ 
+Which project manager generated the highest proportion of unexplained task delays and no RAIDs attached in the closed projects archive?
+
+
+
+Which milestone types account for most missed milestones? 
+The milestone type with the most missed milestones is type "1", with a total of 34 missed milestones.
+DD
+This reply is not correct at the time of query. Milestone type refers to one of the following:- 
+Contractual Payment
+Customer Satisfaction
+Project Progress
+Regulatory Approval
+Certification
+Other
+“
+If most of the missed Milestone types were “Contractual Payments”, that could have serious implications for a company.
+
+At the moment, I think you have the AI query searching the Milestone Name (DB column), and is an incorrect query criteria. 
+
+milestone_type_name
+milestone_type_id
+missed_milestone_count
+Contractual Payment
+1
+3
+Exploratory answer (not a certified EZPS metric). The "Contractual Payment" milestone type accounts for the most missed milestones, with 3 instances.
+
+A milestone is considered missed if its planned date is in the past and it still has incomplete tasks, or if its linked tasks were completed after the planned milestone date. This query found no other milestone types with missed milestones under these criteria.
+
+DD
+This reply is correct at the time of query. No need for the table. Just the Milestone type: Contractual payment, and the number of missed milestones count 3 instances. The user might ask more related questions, such as any financial figure associated with the missed milestones. 
+
+
+Which project phases generate the highest number of quality gate delays? 
+PhaseName
+quality_gate_delay_count
+Initiate
+5
+The "Initiate" phase currently has the highest number of quality gate delays, with 5 such delays recorded across your live projects.
+DD
+This reply is correct at the time of query. It would be interesting to ask the same question of all closed projects, which might give the same answer. And of course, 
+
+haseName
+quality_gate_delay_count
+Initiate
+3
+Design
+2
+Plan
+2
+Build
+1
+Handover
+1
+The 'Initiate' phase currently has the highest number of quality gate delays, with 3 instances. The 'Design' and 'Plan' phases each show 2 quality gate delays. The 'Build' and 'Handover' phases each have 1 quality gate delay.
+
+
+DD
+Although correct at the time, my error as this question requires a little more clarity, because the question could relate to live projects, or historical projects over a particular time period.
+“Of the current live projects, which phase accounts for the most quality gate closure delays?”
+
+Which project phases generate the least number of quality gate delays in archive projects?”
+PhaseName
+quality_gate_delay_count
+Design
+1
+In archived projects, the "Design" phase had one quality gate delay.
+
+The query only returned phases that experienced at least one delay. Therefore, other project phases might have had zero quality gate delays and were not included in this result.
+
+DD
+That reply is fine and the reason why.
+
+
+“Which project phases generate the least number of quality gate delays?” 
+PhaseName
+quality_gate_delay_count
+Initiate
+3
+Design
+2
+Plan
+2
+Build
+1
+Handover
+1
+The "Build" and "Handover" phases generated the least number of quality gate delays, with 1 delay each. The "Design" and "Plan" phases each had 2 delays, while the "Initiate" phase had 3 delays.
+
+It's important to note that this list only includes phases that had at least one delay; other phases might have had zero delays and would not appear in these results.
+
+DD
+The phase “Initiate” and the number of QG delays “3” would be enough for the reply.
+
+
+Which project types generate the majority of project profitability variance? 
+ProjectTypeID
+total_profitability_variance_magnitude
+431
+1993600.00
+POST /api/summarize (last ask)
+Plain-language summary
+Project Type ID 431 accounts for the largest share of profitability variance among your live projects, with a total variance magnitude of 1,993,600.
+DD
+This reply is not correct. The figure above relates to the sum of all live projects. Perhaps my question could be more specific, such as,
+
+ “Which live project currently has the most profit margin?”
+
+ProjectTypeID
+total_profitability_variance
+projects_with_measurable_variance
+total_projects_in_type
+431
+0.00
+0
+256
+Exploratory answer (not a certified EZPS metric). The query did not identify any project types with measurable profitability variance.
+
+For Project Type ID 431, which includes 256 projects, the actual budget spend data is not yet recorded. This means profitability variance cannot be calculated for these projects at this time. This metric is exploratory and not a certified financial measure.
+
+DD
+All projects have a project cost module, which sum-totals actual projects line-item costs (including variation), that can be deducted from the project revenue to work out the profit margin of a project. The project finance module might or might not be used during the project life cycle. The AI could reply only on projects that have used the project cost module. 
+
+2. Control Charts (Behaviour Over Time)
+Purpose
+Detect stable, improving or deteriorating performance.
+10 Questions
+Which project managers show improving on-time task completion trends?
+ProjectManagerName
+CurrentPeriod
+OnTimeTasks
+CurrentPeriod
+TotalTasks
+CurrentPeriod
+OnTimeRate
+PreviousPeriod
+OnTimeRate
+TrendStatus
+Lawrence Boythorne
+24
+24
+1.0000000000000
+0E-13
+New Data (Current Period Only)
+Chancellor
+23
+23
+1.0000000000000
+0E-13
+New Data (Current Period Only)
+Jerry Cruncher
+26
+31
+0.8387096774193
+0E-13
+New Data (Current Period Only)
+Father Cruncher
+28
+42
+0.6666666666666
+0E-13
+New Data (Current Period Only)
+Based on the data, no project managers show an improving trend in on-time task completion.
+
+The query compared task completion rates over the last three months against the three months prior. For the four project managers listed—Lawrence Boythorne, Chancellor, Jerry Cruncher, and Father Cruncher—the data indicates "New Data (Current Period Only)". This means they completed tasks in the most recent three-month period but had no completed tasks in the previous three-month period, so a trend cannot be established.
+
+DD
+Interesting reply. I think current period total tasks, and on time tasks is a good measure over three months. However, another measure or query could be based on project phases, for example, look up the last 10 projects for each project manager, and review their on-time task performance for the same phases as their current live project phase status, for a comparison. I am not 100% sure how this could be presented, which you might have a way to articulate this for the application model to present.  
+
+
+project_manager_namecurrent_period_startcurrent_period_endcurrent_period_total_taskscurrent_period_on_time_taskscurrent_period_on_time_rate_percentprevious_period_startprevious_period_endprevious_period_total_tasksprevious_period_on_time_tasksprevious_period_on_time_rate_percentcalendar_trend_descriptionactive_live_phase_namehistorical_phase_total_taskshistorical_phase_on_time_taskshistorical_phase_on_time_rate_percentvs_own_phase_history_descriptionFather Cruncher2026-07-012026-09-3000null2026-04-012026-06-301029189.22DeterioratingBuild1009999.00Below historyLawrence Boythorne2026-07-012026-09-3000null2026-04-012026-06-30968487.50DeterioratingBuild1009898.00Below historyChancellor2026-07-012026-09-3000null2026-04-012026-06-30847386.90Deterioratingnull00nullNo active live phase identifiedJerry Cruncher2026-07-012026-09-3000null2026-04-012026-06-3013011286.15DeterioratingBuild1008282.00Below historyExploratory answer (not a certified EZPS metric). No project managers show an improving on-time task completion trend for the current period (July to September 2026). This is because no tasks were completed by any project manager during this timeframe, which prevents measuring an improvement.
+
+All managers listed show a 'Deteriorating' trend compared to the previous period (April to June 2026). For instance, Father Cruncher had an 89.22% on-time rate in the previous period, Lawrence Boythorne had 87.50%, Jerry Cruncher 86.15%, and Chancellor 86.90%. All of these managers are currently performing below their own historical on-time rates for their active project phases.
+
+DD 
+I think the reply “All managers have a 'Deteriorating' trend compared to the previous period (April to June 2026, is the important part to this reply. No need for the table. But the user could prompt for further analysis, of one or more project manager, such as the on-time rate over a certain time period, as you have mentioned in the last paragraph.
+
+
+Which project managers show deteriorating delivery performance? 
+project_manager_name
+managed_
+project_count
+total_overdue_
+tasks
+total_threat_t
+o_project_tasks
+total_open_issues
+total_open_risks
+Father Cruncher
+3
+4
+4
+1
+1
+Jerry Cruncher
+3
+3
+3
+1
+1
+Lawrence Boythorne
+2
+2
+2
+0
+0
+Chancellor
+2
+1
+1
+0
+0
+The query identifies project managers with the most indicators of potential delivery issues.
+
+Father Cruncher manages 3 projects and has the highest number of overdue tasks (4) and tasks threatening projects (4), along with 1 open issue and 1 open risk. Jerry Cruncher also manages 3 projects and has 3 overdue tasks, 3 tasks threatening projects, 1 open issue, and 1 open risk. Other project managers show fewer such indicators of potential performance issues.
+DD
+This reply is as expected.
+
+Project_manager_namecurrent_period_on_time_taskscurrent_period_total_taskscurrent_period_on_time_rateprevious_period_total_tasksprevious_period_on_time_ratecalendar_trend_labelcurrent_live_phasehistorical_projects_comparedhist_on_time_taskshist_total_taskshist_phase_on_time_ratecurrent_phase_on_time_ratevs_own_phase_historyFather Cruncher00null1020.8922No current-period completed tasksInitiate10981260.77780.6923Below historyJerry Cruncher00null1300.8615No current-period completed tasksInitiate101131300.86920.8462Below historyLawrence Boythorne00null960.8750No current-period completed tasksInitiate101201300.92310.8462Below historyExploratory answer (not a certified EZPS metric). The query shows that a direct month-over-month trend for delivery performance cannot be determined for any project manager, as none completed tasks in the last three months.
+
+However, all three project managers listed—Father Cruncher, Jerry Cruncher, and Lawrence Boythorne—are currently performing "Below history" for their `Initiate` phase. This means their recent on-time task completion rate for this phase is lower than their historical average for the same phase. For example, Father Cruncher's current `Initiate` phase on-time rate is 69.23%, which is below his historical average of 77.78% for that phase.
+
+DD
+Again, I could have asked a better question. For example: “Of the open projects, which project manager has the most deteriorating performance?” 
+In the reply, I would expect one name and the percentage of on-time rating. The user could ask for further analysis which would come from your table, without presenting the table unless asked for. 
+
+
+
+Which suppliers show increasing delivery delays over time? 
+The query did not return any projects that were completed late by a supplier. This means there are no records of projects with an actual completion date later than their expected completion date for any supplier in the specified organization.
+DD
+In the Edit Project Cost screen, there is a “Add Project Cost” icon, for allowing the Project Manager to add project cost items using a simple data entry popup. Three of the data entry fields are “Supplier Name”, “Planned Delivery Date” and “Actual Delivery Date” calendar pop up selections. If the actual delivery date is later than the planned delivery date, by a 1 day or more, the supplier has delivered late. 
+
+Perhaps my question could be better, such as: - “which supplier has the most delivery delays over the past month? (week, 3 months or 6 months?).
+
+
+SupplierID
+SupplierName
+cost_line_count
+late_delivery_line_count
+101
+Split Fibre
+16
+4
+39
+Optical Illusion
+7
+2
+104
+Press Gang
+10
+2
+103
+Blind Faith
+7
+1
+102
+Bust One
+6
+1
+37
+Trust One
+9
+1
+
+DD
+Okay, you found the data, which is good.
+The reply can be just the supplier’s name, the number of cost line count, and the number of late delivery line count. The user might require more information about other suppliers mentioned in the table, but the table should only be presented if asked for, such as, “Can you list the five suppliers with the poorest delivery performance over the last 6 months?”
+
+Which suppliers show increasing defect rates over time? 
+The query found no suppliers with an increasing number of defects between the latest two months for which data was available
+DD
+In the same Edit Project Cost screen, there is an “Add Project Cost” icon, for allowing the Project Manager to add project cost items using a simple data entry popup. 
+
+There are three quality assurance check boxes… 
+
+Specification Met
+Defect Free
+Quantity Met
+
+If any of the quality assurance check boxes are unchecked, that is a quality or delivery issue. Another measure is a data entry for “Budget” and a data entry for “Actual cost” with an automated “Variance Against Budget” calculation field. Under budget is fine, over budget is a Negative. Suppliers that trend upwards on the negative variation can be a serious commercial issue for an organisation.
+
+More related questions around Suppliers and Project Cost data entry fields are valuable. 
+SupplierID
+SupplierName
+cost_line_count
+qa_failure_line_count
+34
+MCS Cabling
+10
+10
+101
+Split Fibre
+16
+9
+120
+Top Team
+10
+8
+35
+Fibre Light
+12
+7
+41
+Chamber Force
+6
+6
+39
+Optical Illusion
+7
+6
+104
+Press Gang
+10
+6
+40
+Quarry Men
+10
+6
+38
+Terminal One
+6
+6
+37
+Trust One
+9
+6
+103
+Blind Faith
+7
+5
+102
+Bust One
+6
+5
+119
+CW Plant
+4
+4
+114
+Hot Fibre
+12
+4
+117
+Broken Arrow
+3
+3
+118
+Plant 1
+5
+3
+1152 Light Fibre 
+2
+2
+36
+One Hire
+4
+2
+116
+Fixed IT
+4
+1
+121
+Pressed Gang
+1
+1
+This query shows the total number of quality assurance (QA) failures for each supplier, not how their defect rates are changing over time. A QA failure means that either the product specification was not met, it was not defect-free, or the correct quantity was not delivered.
+
+Based on the current data:
+*   **MCS Cabling** has the highest number of QA failures with 10 failures across 10 cost lines.
+*   **Split Fibre** follows with 9 failures out of 16 cost lines.
+*   **Top Team** recorded 8 failures from 10 cost lines.
+
+In total, 20 suppliers were identified with QA failures. To determine if defect rates are *increasing over time*, we would need to compare failure rates across different time periods.
+
+DD
+Again, good to see the model found the data and it’s quite a lot. My question could have been better, such as: 
+“Which supplier shows increasing defects over the last 6 months?”
+The reply can be just the supplier’s name, the number of cost line count, and the number of QA failure line count. The user might require more information about other suppliers mentioned in the table, but the table should only be presented if asked for, such as, “Can you list the five suppliers with the poorest QA performance over the last 6 months?”
+
+
+
+Which customers have projects that are becoming increasingly profitable? 
+CustomerName
+ProjectID
+ProjectName
+RevenueEx
+VAT
+ProjectBudget
+ExVAT
+Predicted
+BudgetSpend
+ActulBudget
+Spend
+total_milestone
+_revenue
+Devon
+607
+Barnstable 30k
+487000.00
+389000.00
+null
+null
+487000.00
+Devon
+606
+Clovelly 15k
+270000.00
+216000.00
+null
+null
+270000.00
+Devon
+605
+Mutley 6k
+112000.00
+89600.00
+null
+null
+112000.00
+Herts BB
+603
+Batford 10k
+156000.00
+121000.00
+null
+null
+156000.00
+Herts BB
+604
+St. Albans 16k
+243000.00
+191000.00
+null
+null
+243000.00
+IoW Fibre
+601
+Alum Bay 19k
+389000.00
+294000.00
+null
+null
+389000.00
+IoW Fibre
+602
+Cowes 8k
+155000.00
+114000.00
+null
+null
+155000.00
+Kent Fibre
+609
+Ashford 12k
+216000.00
+170000.00
+null
+null
+216000.00
+Kent Fibre
+608
+Hawley 6k
+111000.00
+89000.00
+null
+null
+111000.00
+Kent Fibre
+610
+Hern Bay 25k
+405000.00
+320000.00
+null
+null
+0.00
+The query returned details for 10 live projects across customers like Devon, Herts BB, IoW Fibre, and Kent Fibre, showing their planned revenue and budget. For example, Devon's 'Barnstable 30k' project has a planned revenue of £487,000 and a planned budget of £389,000. However, the results do not include actual or predicted budget spend, nor any time-series data. Therefore, based on the information provided, it is not possible to determine which projects are becoming increasingly profitable.
+
+
+DD
+At the time of this query, the live projects were not at the purchase order phase (Build), of the projects lifecycle, so the reply is not incorrect. No budget has been allocated at the time, therefore profit margin could not be measured. 
+
+exploratory answer (not a certified EZPS metric). The query did not return any projects that matched the criteria.
+
+The system notes that determining if a project is "increasingly profitable" requires historical spending data, which is not available in this query. This result means no projects had current measurable actual profit margins under the applied filters.
+
+DD
+Agreed. Not a good question from me. A better question would be: 
+“Which of the current open projects is expected to be the most profitable?” 
+If there are no current open projects, the reply should be: 
+“Currently there are no open projects”. 
+If several projects are open (at various stages of the project life cycle), the query should review each open project revenue, against their planned budget to calculate which project should be the most profitable. The name of the project and profit margin should be in the reply. 
+
+
+Which customers have projects becoming less profitable? 
+The query did not find any customers with unprofitable projects. This means that for all active, non-archived projects, the calculated profitability (Revenue excluding VAT minus predicted or actual budget spend) is not currently negative.
+
+DD
+Again, at the time of this query, the live projects were not at the purchase order phase (Build), of the projects lifecycle, so the reply is not incorrect. No budget has been allocated at the time, therefore profit margin could not be measured. 
+
+Exploratory answer (not a certified EZPS metric). The query returned no projects that matched the criteria. This means no projects with recorded actual budget spend were found to be unprofitable or less profitable under the current filters.
+DD
+A better question would be: Which of the current open projects is expected to be the least profitable?” 
+If there are no current open projects, the reply should be: 
+“Currently there are no open projects”. 
+If several projects are in-flight, the query should review each open project revenue, against their planned budget to calculate which project is expected be the least profitable. The name of the project and profit margin should be the reply. 
+
+
+Which project phases show increasing schedule slippage trends? 
+ProjectIDProjectNamePhaseIDPhaseNamePhaseOrderPhaseStatusIsPhase
+ActivePhaseQG
+FinishDateoverdue_
+task_countthreat_to_
+project_task_countis_phase_qg_past_due608Hawley 6k13674Plan21truenull220601Alum Bay 19k13631Initiate11truenull110609Ashford 12k13680Plan21truenull110607Barnstable 30k13667Initiate11truenull110606Clovelly 15k13662Plan21truenull110602Cowes 8k13638Plan21truenull110610Hern Bay 25k13685Initiate11truenull110605Mutley 6k13655Initiate11truenull110604St. Albans 16k13649Initiate11truenull110609Ashford 12k13679Initiate11true2026-03-29001603Batford 10k13643Initiate11true2026-03-29001606Clovelly 15k13661Initiate11true2026-03-29001602Cowes 8k13637Initiate11true2026-03-29001608Hawley 6k13673Initiate11true2026-03-29001
+The query identified 14 project phases that currently show signs of schedule slippage.
+
+Nine of these phases have overdue tasks. For instance, the 'Plan' phase of the 'Hawley 6k' project has 2 overdue tasks, and eight other phases (such as the 'Initiate' phase of 'Alum Bay 19k' and the 'Plan' phase of 'Ashford 12k') each have 1 overdue task. 
+
+Additionally, five 'Initiate' phases (including those for 'Ashford 12k', 'Batford 10k', and 'Hawley 6k') are marked as having their Quality Gate finish date past due. For these phases, the listed `PhaseQGFinishDate` is in March 2026, and they currently have no overdue tasks. This information indicates current slippage, rather than a trend of increasing slippage over time.
+
+DD
+Although this query reply is correct, I could be more specific with the question, such as: “Of all the live projects, which project shows the Most slippage trend?”
+
+
+PhaseName
+completion_month
+total_completed_tasks
+late_completed_tasks
+current_month_late_rate_percent
+prior_month_late_rate_percent
+late_rate_increase_percent
+Initiate
+2026-06
+6
+2
+33.33
+0.00
+33.33
+Build
+2026-06
+4
+1
+25.00
+10.00
+15.00
+Initiate
+2026-04
+11
+3
+27.27
+20.00
+7.27
+Exploratory answer (not a certified EZPS metric). The 'Initiate' phase shows the most significant increase in schedule slippage, with its late task completion rate jumping by 33.33 percentage points to 33.33% in June 2026. The 'Build' phase also saw an increase, with its late task completion rate rising by 15 percentage points to 25% in June 2026. Another instance of increasing slippage was observed in the 'Initiate' phase in April 2026, where the late task completion rate increased by 7.27 percentage points to 27.27%. This analysis is exploratory and not based on a certified metric.
+
+DD
+Although the answer is correct, with a lot of information, I could have asked a better question, such as:  “Which project phase has the most increasing schedule slippage trends over the last six months?” 
+I would expect one phase to be in the reply, the Initiate Phase, total completed tasks, and the number of late completed tasks. The user might ask for more information, or even ask for a table for the top three phases of slippage. 
+
+Which project managers exhibit unusually high-performance variation between projects? 
+project_manager_name
+number_of_projects_managed
+average_project_rag
+rag_performance_std_dev
+Father Cruncher
+3
+3.00
+0
+Jerry Cruncher
+3
+3.00
+0
+Lawrence Boythorne
+2
+3.00
+0
+Chancellor
+2
+3.00
+0
+The query looked for project managers whose projects show significant variation in their performance (Rag status).
+
+However, the results indicate that all project managers listed have a standard deviation of 0.0 for their projects' Rag statuses. This means there is no variation in the Rag status across the projects managed by each individual. For example, Father Cruncher manages 3 projects, all of which are currently marked with a Rag status of 3 (Red, indicating delayed or critical).
+
+Therefore, based on the current data, no project managers exhibit high performance variation between their projects.
+
+DD
+This reply is correct at the time of query.
+
+project_manager_name
+projects_with_measurable_on_time_performance
+overall_on_time_percentage
+on_time_performance_std_dev
+Lawrence Boythorne
+1
+100.00
+null
+Jerry Cruncher
+0
+null
+null
+Father Cruncher
+0
+null
+null
+Chancellor
+0
+null
+null
+
+Exploratory answer (not a certified EZPS metric). The query did not identify any project managers with measurable performance variation between projects.
+
+For Lawrence Boythorne, only one project had a recorded on-time completion, making it impossible to calculate variation. The other project managers listed had no projects with measurable on-time performance.
+
+This means there isn't enough data in the current results to determine which managers exhibit unusually high performance variation.
+
+DD
+Although correct, I could have asked a better question, such as, “Which project manager exhibits the highest performance variation between projects over the last 12 months?” 
+I would expect the reply to name one project manager, the number of projects managed (open and closed), and the average project rag. 
+
+
+Which teams show the most stable delivery performance? 
+project_manager_name
+total_inflight_
+projects_managed
+total_overdue_tasks
+total_open_issues
+total_open_risks
+Chancellor
+2
+1
+0
+0
+Lawrence Boythorne
+2
+2
+0
+0
+Jerry Cruncher
+3
+3
+1
+1
+Father Cruncher
+3
+4
+1
+1
+Based on current live projects, Chancellor shows the most stable delivery performance. This project manager oversees 2 inflight projects, with only 1 overdue task, and no open issues or risks.
+
+DD
+As expected, this reply is correct at the time of query.
+project_manager_name
+total_completed_tasks
+on_time_completed_tasks
+late_completed_tasks
+on_time_completion_rate_percent
+Chancellor
+3239
+3174
+65
+97.99
+Lawrence Boythorne
+3409
+3318
+91
+97.33
+Father Cruncher
+3446
+3138
+308
+91.06
+Jerry Cruncher
+3616
+3265
+351
+90.29
+Exploratory answer (not a certified EZPS metric). Chancellor's team shows the most stable delivery performance, completing 97.99% of their 3,239 tasks on time. Lawrence Boythorne's team is also performing well, with a 97.33% on-time completion rate across 3,409 tasks. This analysis is based on completed tasks and is an exploratory metric.
+
+DD
+This is a very good reply, in terms of data. There is no need for a table listing all the project managers, unless the user asks. I would expect the reply to name the project manager, the total completed tasks, on time completed tasks, the number of late tasks, and an on-time completion percentage rate. 
+
+
+Which suppliers consistently perform within agreed delivery tolerances? 
+No suppliers could be evaluated for their delivery performance. The query found no completed projects for Organization ID 87 that had both an assigned supplier and a valid expected completion date.
+
+DD
+Again, at the time of this query, the live projects were not at the purchase order phase (Build), of the projects lifecycle, so the reply is not incorrect. No project costs were allocated to suppliers, therefore supplier delivery could not be queried, as mentioned in: - 2. Control Chart Behaviours over time Query 3. 
+
+SupplierID
+SupplierName
+total_cost_lines
+on_time_delivery_count
+qa_all_met_count
+within_budget_count
+on_time_delivery_percent
+qa_all_met_percent
+within_budget_percent
+116
+Fixed IT
+4
+3
+3
+3
+75.00
+75.00
+75.00
+114
+Hot Fibre
+12
+9
+8
+10
+75.00
+66.67
+83.33
+36
+One Hire
+4
+3
+2
+2
+75.00
+50.00
+50.00
+40
+Quarry Men
+10
+5
+4
+8
+50.00
+40.00
+80.00
+35
+Fibre Light
+12
+5
+5
+11
+41.67
+41.67
+91.67
+118
+Plant 1
+5
+2
+2
+4
+40.00
+40.00
+80.00
+104
+Press Gang
+10
+4
+4
+4
+40.00
+40.00
+40.00
+103
+Blind Faith
+7
+2
+2
+2
+28.57
+28.57
+28.57
+101
+Split Fibre
+16
+4
+7
+4
+25.00
+43.75
+25.00
+37
+Trust One
+9
+2
+3
+6
+22.22
+33.33
+66.67
+120
+Top Team
+10
+2
+2
+10
+20.00
+20.00
+100.00
+102
+Bust One
+6
+1
+1
+1
+16.67
+16.67
+16.67
+39
+Optical Illusion
+7
+0
+1
+6
+0.00
+14.29
+85.71
+1152 Light Fibre 
+2
+0
+0
+2
+0.00
+0.00
+100.00
+117
+Broken Arrow
+3
+0
+0
+3
+0.00
+0.00
+100.00
+119
+CW Plant
+4
+0
+0
+4
+0.00
+0.00
+100.00
+121
+Pressed Gang
+1
+0
+0
+1
+0.00
+0.00
+100.00
+41
+Chamber Force
+6
+0
+0
+5
+0.00
+0.00
+83.33
+38
+Terminal One
+6
+0
+0
+4
+0.00
+0.00
+66.67
+34
+MCS Cabling
+10
+0
+0
+5
+0.00
+0.00
+50.00
+Exploratory answer (not a certified EZPS metric). Based on the delivery records, **Fixed IT** is the top performer, delivering 75% of its items on time, meeting all quality specifications for 75% of items, and staying within budget for 75% of its 4 recorded cost lines.
+
+**Hot Fibre** also achieved 75% on-time delivery across 12 cost lines, with 67% meeting all quality checks and 83% within budget. **One Hire** similarly delivered 75% on time, but with lower quality (50%) and budget adherence (50%) for its 4 cost lines.
+
+These figures reflect an exploratory analysis of delivery, quality, and budget adherence, not a certified performance metric.
+DD
+This is a very good reply, in terms of data. However, I could have asked a better question, such as:
+“Over the past 12 months, which supplier has provided the most cost items with the best QA record?”
+
+There is no need for a table listing all the project managers, unless the user asks. I would expect the reply to name the supplier, the total number of cost lines, on time delivery count, QA all met count, within budget count, and a QA all met percentage rate. The user might ask for more analysis information, about other suppliers, which would come from the table in the background, unless a table is ask for as part of the prompt and reply.
+
+
+ SHAPE  \* MERGEFORMAT 
+3. Root Cause Analysis
+Purpose
+Move beyond symptoms and identify underlying causes.
+The power of EZPS is that it contains timestamps, ownership, RAID and milestone data.
+Example 1:
+Milestone Missed ↓ Task Delayed ↓ No RAID Logged ↓ No Updates For 28 Days ↓ Bulk Task Closure ↓ Likely Governance Breakdown
+Example 2:
+Project Margin Reduced ↓ Supplier Cost Overrun ↓ Late Purchase Order ↓ Task Delay ↓ Planning Phase Slippage ↓ Resource Availability Issue
+Notice neither example requires AI to invent causes.
+The AI follows evidence.
+
+10 Questions
+Why was Project delayed? 
+ProjectID
+ProjectName
+ProjectManager
+Name
+ProjectRag
+Status
+ProjectPlanned
+StartDate
+ProjectPlanned
+CompletionDate
+ProjectExpected
+CompletionDate
+ProjectPredicted
+CompletionDate
+ProjectActual
+CompletionDate
+605
+Mutley 6k
+Jerry Cruncher
+3
+20.03.2026
+12.06.2026
+07.08.2026
+11.06.2026
+null
+
+
+Overdue
+TaskCount
+
+1
+DelayedAmberTaskCount
+ThreatToProjectTaskCount
+OpenIssueCount
+OpenRiskCount
+OpenDependencyCount.   Project Threshold
+OpenAssumptionCount
+MissedMile
+stoneCount
+AtRisk
+PhaseCount
+1
+1
+1
+1
+0                                             1
+0
+4
+0
+
+
+Mutley 6k is currently delayed, reflected by its Red RAG status. Its expected completion date of August 7, 2026, is nearly two months later than the planned June 12, 2026. Contributing factors include one overdue task, one task explicitly marked as delayed, and another task posing a threat to the project. The project also has one open issue, one open risk, and has missed four milestones.
+
+DD
+At the time of the model test, most of the information above is correct. The information that is not correct, is the statement that the project has missed 4 Milestones. Could it be that 4 assigned Milestones were open, had yet to be met, due to tasks in following phases that had yet to start?  The project is now complete, with only 1 Milestone missed (MSTN1 01.04.2026, the other 5 Milestones (MSTN 2-6), were met on time.
+
+Exploratory answer (not a certified EZPS metric). Two projects are identified as delayed because their expected completion dates have passed without being marked complete.
+
+Project 'Hern Bay 25k', managed by Father Cruncher, is flagged as delayed and has an overall 'Green' status (though RAG code 3 typically indicates 'Red' in standard EZPS governance). This project has one task that is overdue and one task that is threatening the project.
+
+Project 'Barnstable 30k', managed by Jerry Cruncher, is also flagged as delayed and has an overall 'Green' status (RAG code 3). However, no overdue or threatening tasks were found for this project.
+
+DD
+At the time of the model test, the reply is correct. My question/query could have been a little clearer and been specific to one project. For example: “Why is project Hern Bay 25k delayed?” The answer is correct.
+
+
+What was the root cause of Milestone X being missed? 
+
+a) All Invoices Closed
+
+ProjectID
+ProjectName
+MilestoneID
+MilestoneName
+ParsedMilestoneDate
+MilestoneStatus
+258
+Brook End 8k
+10466
+All Invoices Closed
+2023-06-01
+Missed
+251
+Gibraltar 5k
+10458
+All Invoices Closed
+2023-05-10
+Missed
+255
+Mentmore 4k
+10454
+All Invoices Closed
+2023-06-02
+Missed
+252
+Oakley 5k
+10445
+All Invoices Closed
+2023-05-31
+Missed
+250
+Upton 3k
+10439
+All Invoices Closed
+2023-05-17
+Missed
+253
+Woodend 4k
+10462
+All Invoices Closed
+2023-05-31
+Missed
+248
+Wootton 6k
+10431
+All Invoices Closed
+2023-06-14
+Missed
+The "All Invoices Closed" milestone was missed for seven projects: Brook End 8k, Gibraltar 5k, Mentmore 4k, Oakley 5k, Upton 3k, Woodend 4k, and Wootton 6k.
+ 
+However, the query did not find any specific overdue tasks, open issues, risks, dependencies, or assumptions linked to these missed milestones. Therefore, based on this data, we cannot identify a root cause for the milestone being missed.
+
+b) MSTN 6
+The query did not return any milestone specifically named "MSTN 6" among the missed milestones. Therefore, a root cause for "MSTN 6" cannot be determined from these results.
+
+However, the query identified 36 other milestones across nine live projects that have been missed (not customer accepted and past their planned date). For most of these, there are no associated overdue tasks, open issues, risks, dependencies, or assumptions listed. A few missed milestones, such as MSTN1 for 'Barnstable 30k' and 'St. Albans 16k', show one overdue task, while MSTN1 for 'Mutley 6k' has one open issue and one open risk.
+
+DD
+My original question is too open and not specific enough, which is why your model has closed projects (Brook End 8k, Gibraltar 5k, Mentmore 4k, Oakley 5k, Upton 3k, Woodend 4k, and Wootton 6k), in the reply.
+
+My question should be as follows: List any open inflight projects that have milestones missed, with the root cause for each missed Milestone, if known?
+
+
+ProjectIDProjectNameMilestoneIDMilestoneNamemilestone_dateincomplete_linked_taskslast_task_finish_dateTaskIDTaskNameIssueDescriptionrisk_descriptiondependency_descriptionassumption_description607Barnstable 30k11317MSTN102.04.2026003.04.2026nullnullnullnullnullnull607Barnstable 30k11319MSTN324.04.2026028.04.2026nullnullnullnullnullnull607Barnstable 30k11323MSTN717.07.20261null65268Close Invoice PaymentsnullnullnullnullExploratory answer (not a certified EZPS metric). The query identified three milestones on the "Barnstable 30k" project as missed. These milestones had planned dates of April 2nd, 2026, April 24th, 2026, and July 17th, 2026. For the query to classify them as 'missed', their planned dates must have been in the past at the time the query was executed.
+
+For the milestone planned for April 2nd, 2026, all tasks were completed, but the last task finished on April 3rd, 2026, after the milestone's planned date. Similarly, for the milestone planned for April 24th, 2026, the last task finished on April 28th, 2026. For the milestone planned for July 17th, 2026, one linked task, "Close Invoice Payments", remains incomplete.
+
+No specific open issues, risks, dependencies, or assumptions were found linked to the tasks for any of these missed milestones, meaning their root causes are not currently recorded in the RAID logs.
+
+DD
+A comprehensive reply, with plenty of information, but again, my question is too open, unless the user requires such a reply. The initial question was correct:  “What is the root cause of Milestone #X being late?” 
+ I would expect the reply, which is in your models reply to be as follows: 
+“For the milestone planned for April 2nd, 2026, all tasks were completed, but the last task finished on April 3rd, 2026, after the milestone's planned date.”
+No need to mention other milestones in the same project, or the table unless the user request such information.
+
+Which risks most frequently become issues? 
+The available data does not directly track which specific risks have converted into issues.
+
+However, the query shows that "Hern Bay 25k" and "Mutley 6k" are the live inflight projects with both open risks and open issues. Both projects currently have 1 open risk and 1 open issue. The other eight live inflight projects have no open risks or issues.
+
+DD
+At the time of the model test, this answer is correct and insightful information.
+
+Exploratory answer (not a certified EZPS metric). The database schema does not directly track which specific risks convert into issues, so we cannot identify which risks most frequently become issues.
+
+However, for your organization, there are currently 5 open risks and 6 open issues.
+
+DD
+Agreed. Based on our recorded data, this is not a good question for now.
+
+
+Which project phases generate the most downstream delays? 
+ProjectID
+ProjectName
+PhaseID
+PhaseName
+PhaseOrder
+overdue_task_count
+threat_to_project_task_count
+608
+Hawley 6k
+13674
+Plan
+2
+2
+2
+601
+Alum Bay 19k
+13631
+Initiate
+1
+1
+1
+609
+Ashford 12k
+13680
+Plan
+2
+1
+1
+607
+Barnstable 30k
+13667
+Initiate
+1
+1
+1
+606
+Clovelly 15k
+13662
+Plan
+2
+1
+1
+602
+Cowes 8k
+13638
+Plan
+2
+1
+1
+610
+Hern Bay 25k
+13685
+Initiate
+1
+1
+1
+605
+Mutley 6k
+13655
+Initiate
+1
+1
+1
+604
+St. Albans 16k
+13649
+Initiate
+1
+1
+1
+The 'Plan' phase of the 'Hawley 6k' project currently has the most delays, with 2 overdue tasks and 2 tasks threatening the project schedule.
+
+Several other projects also have phases with overdue tasks. For example, the 'Initiate' phase of 'Alum Bay 19k' and the 'Plan' phase of 'Ashford 12k' each have 1 overdue task and 1 task threatening their project schedules. In total, the query identified 9 project phases across different live projects that have overdue or threatening tasks.
+
+PhaseName
+projects_with_phase_delay
+Design
+3
+Initiate
+3
+Plan
+2
+Handover
+1
+Build
+1
+Exploratory answer (not a certified EZPS metric). The 'Design' and 'Initiate' phases are currently associated with the most project delays, each showing 3 projects where the phase's planned quality gate finish date has passed but the phase is either still active or was completed late. The 'Plan' phase has 2 such projects, while 'Handover' and 'Build' each have 1 project with a similar delay. This analysis combines both live and archived projects. Please note this is an exploratory metric and not a certified measure of direct causation.
+
+
+DD
+The reply above is correct at the time of the test, but as all live projects are at the early stage, my question could have been better and more precise as follows: 
+Q1. Of the live inflight projects, which project phase contains the most tasks delays?
+
+project_phase_name
+delayed_task_count
+Build
+1
+Exploratory answer (not a certified EZPS metric). Among your live, inflight projects, the "Build" phase currently has the most delayed tasks, with 1 such task.
+
+A delayed task is defined as a task that has started but is not yet completed, and its planned end date has already passed.
+
+
+DD
+The reply, naming the phase and the number of delays is correct as the time of the test.
+
+
+Q2. Of all archived projects, which project phase contains the most tasks delays?
+
+project_phase_name
+delayed_tasks_count
+Build
+329
+Handover
+131
+Initiate
+97
+Plan
+96
+Design
+74
+Close
+72
+Exploratory answer (not a certified EZPS metric). Among archived projects, the **Build** phase has the most task delays, with 329 tasks completed later than their planned end date. The **Handover** phase follows with 131 delayed tasks. This analysis focuses on tasks that were eventually completed, but not on schedule.
+
+
+DD
+Although there is much useful information is this reply, I would expect the reply to name the phase and the number of delayed tasks count. If the user wants to query more around this, the data would come from the table findings, or produce the table if requested.
+
+
+What causes most unexplained task delays? 
+CauseType
+CauseDescription
+NumberOfDelayedTasksAffected
+Issue: Traffic management requirement missed 
+1
+IssueRisk ownership unclear 
+1
+RiskHazard misidentification 
+1
+RiskKey risk omitted 
+1
+Currently, several different issues and risks are each linked to one delayed task. The top identified causes include an issue regarding "Traffic management requirement missed" and another issue about "Risk ownership unclear." Additionally, risks such as "Hazard misidentification" and "Key risk omitted" are also each linked to a single delayed task.
+
+phase_name
+task_name
+unexplained_delay_task_count
+Build
+Pull Sub-Duct
+1
+Exploratory answer (not a certified EZPS metric). The task 'Pull Sub-Duct' in the 'Build' phase is currently the only identified task with an unexplained delay. This means the task is late (it has started but not completed, and its planned end date has passed) and has no open risks, issues, or dependencies recorded against it. There is one such task identified by this query.
+
+DD
+The reply above is correct at the time of the test. I would say that there is not enough live projects, at various stages of inflight to give a common root cause analysis.
+
+One way would be to reframe the question as follows:
+Q1. Of the live inflight projects, what causes the most unexplained tasks delays?
+phase_name
+unexplained_delayed_tasks_count
+Build
+1
+Exploratory answer (not a certified EZPS metric). For live inflight projects, the "Build" phase currently has 1 task that is both delayed and unexplained. A delayed task is one that has started, is not yet complete, and its planned end date was in the past. "Unexplained" means there is no open risk, issue, or dependency linked to this particular task. This finding is exploratory and not from a certified metric.
+
+DD
+At the time of the test, the above reply is correct. I would expect the project and the task to be named, and no open RAIDs attached, in the reply. No need to define what a delayed task is. 
+
+Q2. Of all archived projects, what caused the most unexplained tasks delays?
+
+phase_name
+unexplained_delayed_tasks_count
+Build
+329
+Handover
+131
+Initiate
+97
+Plan
+96
+Design
+74
+Close
+72
+Exploratory answer (not a certified EZPS metric). For archived projects, the "Build" phase had the most unexplained task delays, with 329 such tasks. The "Handover" phase followed with 131 delays, and "Initiate" with 97.
+
+An "unexplained delayed task" refers to a task that was completed after its planned end date, but had no open risks, issues, or dependencies linked to it at the time of completion.
+
+DD
+I could have asked a better question here, such as:  
+“Of all archived projects, which phase had the most unexplained tasks delays?” The reply: 
+“The build phase, contains 329 unexplained delayed tasks” 
+The user might then ask a follow up question, such as: 
+“Which project manager is associated with the most unexplained delayed tasks in the build phase?” 
+
+
+What are the most common causes of missed contractual milestones? 
+There are 9 live projects with a total of 30 missed contractual milestones. However, the query did not identify any specific open Risks, Issues, Assumptions, or Dependencies directly linked as causes for these missed milestones.
+DD
+The reply above is correct at the time of the test, as Milestones are currently not connected to RAIDs, other than through a Task, which might have one or more open RAIDs preventing the task from being closed.
+The relationship would be, a Milestone connected to a Task. The Task has one or more open RAIDs, preventing the Task from closing on time, and therefore, the Milestone date would be missed. 
+
+
+Exploratory answer (not a certified EZPS metric). The most common reason identified for missed contractual milestones is the **absence of any open risks, issues, dependencies, or assumptions linked to the tasks associated with those milestones.**
+
+Specifically, for all 3 missed contractual milestones found across 1 live project, the system could not identify a documented cause within the RAID logs. This means that while these milestones were missed (their planned date is in the past, and they are either incomplete or completed late), no active RAID item was found to explain the delay.
+
+DD
+An interesting reply. The reply should be, “The related task due date was missed, and had no open risks, issues, or dependencies linked to it at the time of completion.”
+
+Which supplier-related events most frequently impact delivery? 
+The query found no open risks, issues, dependencies, or assumptions for any live projects associated with a supplier in your organization. This means there are currently no recorded supplier-related events impacting delivery.
+DD
+The reply above is correct at the time of the test, as suppliers are not tracked for being the cause of project delay, unless mentioned at Task level as an Issue (RAID), holding up the Task. 
+
+event_type
+event_count
+quantity_not_met_event_count
+97
+specification_not_met_event_count
+94
+defect_present_event_count
+93
+late_delivery_event_count
+11
+
+Exploratory answer (not a certified EZPS metric). The most frequent supplier-related event impacting delivery is when the agreed quantity of items is not met, occurring 97 times. This is closely followed by items not meeting specifications (94 times) and defects being present (93 times). Late deliveries were the least frequent of these events, recorded 11 times.
+
+Please note that this analysis is exploratory and not based on a certified metric.
+
+DD
+The model has found useful data, which might be the reason for a delay. As part of the supplier QA, there is an agreed expected delivery date. If the agree delivery date is missed, a project task in the build phase could be affected. However, we do not currently link the two up. We could in the future. Unless a supplier is mentioned in a RAID, or in the project managers notes, there is no way of connecting the supplier event to a project task.
+
+For now, the reply of quantity not met event count description, and the number would be fine. The user might then query further, in terms of related suppliers.
+
+
+What causes most project profitability reductions? 
+ProjectID
+ProjectName
+project_revenue
+_ex_vat
+project_budget
+_ex_vat
+actual_budget
+_spend
+planned_profit
+_margin
+actual_profit
+_margin
+open_issue
+_count
+open_risk_count
+overdue_task_count
+608
+Hawley 6k
+111000.00
+89000.00
+0.00
+22000.00
+111000.00
+0
+0
+2
+605
+Mutley 6k
+112000.00
+89600.00
+0.00
+22400.00
+112000.00
+1
+1
+1
+603
+Batford 10k
+156000.00
+121000.00
+0.00
+35000.00
+156000.00
+0
+0
+0
+602
+Cowes 8k
+155000.00
+114000.00
+0.00
+41000.00
+155000.00
+0
+0
+1
+609
+Ashford 12k
+216000.00
+170000.00
+0.00
+46000.00
+216000.00
+0
+0
+1
+604
+St. Albans 16k
+243000.00
+191000.00
+0.00
+52000.00
+243000.00
+0
+0
+1
+606
+Clovelly 15k
+270000.00
+216000.00
+0.00
+54000.00
+270000.00
+0
+0
+1
+610
+Hern Bay 25k
+405000.00
+320000.00
+0.00
+85000.00
+405000.00
+1
+1
+1
+601
+Alum Bay 19k
+389000.00
+294000.00
+0.00
+95000.00
+389000.00
+0
+0
+1
+607
+Barnstable 30k
+487000.00
+389000.00
+0.00
+98000.00
+487000.00
+0
+0
+1
+The provided data does not show any projects with recorded profitability reductions. For all projects listed, the actual budget spend is currently zero. This means the actual profit margin is equal to the project's total revenue, and no costs have been incurred to reduce it below the planned margin. Therefore, based on this data, we cannot identify what causes most project profitability reductions.
+
+DD
+The reply above is correct at the time of the test, as the live projects were too early in their lifecycle to enter any project planned and actual costs, to then calculate any project cost variables, in the project cost log. 
+
+cause_type
+number_of_overrun_cost_lines
+total_overrun_amount
+Supplier: QA Failure
+37
+31601.00
+Supplier: Late Delivery
+8
+4100.00
+Other / Unspecified Cost Overrun
+5
+2900.00
+Exploratory answer (not a certified EZPS metric). The biggest factor reducing project profitability is **Supplier Quality Assurance (QA) Failures**, which account for £31,601 in cost overruns across 37 different cost lines. This means suppliers are not meeting specifications, delivering defective goods, or providing incorrect quantities.
+
+Supplier Late Deliveries are the next largest cause, contributing £4,100 in overruns from 8 cost lines. Additionally, £2,900 in overruns from 5 cost lines are currently attributed to other, unspecified reasons.
+
+Please note, this analysis is exploratory and not based on a certified financial metric.
+
+DD
+Although there is much useful information in this reply, the information is in the database, by category, for example: 
+Cabling, Purchases, Plant Hire, Labour, Contingency. Select the category with the greatest number of overrun cost lines, and the total overrun amount. The user might have more queries around this analysis. 
+
+
+Which governance failures most commonly precede project delays? 
+open_risks_on_
+delayed_projects
+open_issues_on_
+delayed_projects
+open_dependencies_o
+n_delayed_projects
+open_assumptions_
+on_delayed_projects
+2
+2
+0
+0
+For projects currently experiencing delays, there are 2 open risks and 2 open issues. There are no open dependencies or assumptions recorded for these delayed projects.
+
+This suggests that open risks and open issues are equally common on projects that are currently delayed.
+DD
+The reply above is correct at the time of the test.
+
+failure_type
+count_of_occurrences
+Delayed Quality Gate
+9
+Exploratory answer (not a certified EZPS metric). The most common governance failure preceding project delays is **Delayed Quality Gates**, with 9 occurrences.
+
+This means that for 9 instances across your live projects, a quality gate was planned to finish by now but is still open. The query also looked for open risks, issues, dependencies, or assumptions linked to overdue tasks or delayed quality gates, but only found delayed quality gates as a significant factor.
+
+Please note that this analysis is exploratory and not based on a certified metric.
+
+DD
+At the time of the test, that reply regarded late Quality Gate Closure is correct. The user might make more queries around this, which would aske about RAIDs and tasks as mentioned in the reply.
+
+
+Which project manager behaviours correlate most strongly with successful delivery? 
+project_manager
+_nameproject_
+manager_idtotal_projects
+_managedinflight_
+projectsarchived_
+projectsavg_rag_
+inflightprojects_
+completed_on_timeprojects_
+completed_latetotal_open_
+issuestotal_open_
+riskstotal_overdue
+_taskstotal_threat_to_
+project_tasksLawrence Boythorne405632613.000000100022Chancellor446602583.000000000011Jerry Cruncher406673643.000000001133Father Cruncher407653623.000000007655The results suggest that project managers who successfully deliver projects on time tend to have fewer open issues and risks. Lawrence Boythorne is the only manager who has completed a project on time, and his projects currently have no open issues or risks. Chancellor also manages projects with no open issues or risks and the fewest overdue tasks. However, all inflight projects across these managers are currently rated Red, indicating significant delays or critical status. Jerry Cruncher and Father Cruncher, who have no projects completed on time, show higher numbers of open issues, risks, and overdue tasks.
+
+DD
+The reply above is as expected at the time of the test.
+
+project_
+manager_idproject_
+manager
+_nametotal_completed_
+projects_
+managedon_time_
+completion_
+rate_percenton_budget_
+completion_
+rate_percentoverall_qa_met_
+rate_percenttotal_inflight_
+projects_managedopen_risk_
+count_inflightopen_issue_
+count_inflightopen_dependency_
+count_inflightoverdue_task_
+count_inflightthreat_to_project_task
+_count_inflight405Lawrence Boythorne1120.890.0036.21100000406Jerry Cruncher960.000.0027.78100000407Father Cruncher880.000.0024.14100011446Chancellor860.000.0019.35000000
+Exploratory answer (not a certified EZPS metric). Based on the available data, Lawrence Boythorne shows the strongest correlation with successful delivery. He has completed 112 projects, with an impressive 89% delivered on time. While on-budget completion rates are 0% for all managers and overall quality assurance rates are generally low across the board, Lawrence currently manages one inflight project with no open risks, issues, dependencies, or overdue tasks. Jerry Cruncher also manages one inflight project with no current issues, but his completed project metrics do not show on-time or on-budget success. Father Cruncher has one inflight project with one overdue and one threat task.
+
+DD
+This reply is very informative. However, a performance table at this stage is not required, unless the query rests it. The reply can name the project manager, total completed projects, and on time completion rate as a percentage. 
+
+ SHAPE  \* MERGEFORMAT 
+4. FMEA (Failure Mode and Effects Analysis)
+Purpose
+Predict likely future failures before they occur.
+This is where your binary AI capability becomes very powerful.
+Instead of:
+"This might fail."
+The AI answers:
+"Based on historical evidence, this is likely / unlikely to fail."
+10 Questions
+Which active projects have the highest probability of missing their next milestone? 
+
+	
+ProjectIDProjectNamePlannedCompletion
+DateExpected
+CompletionDatePredicted
+CompletionDatenext_milestone
+_namenext_milestone
+_datemilestone_linked
+_overdue_tasksmilestone_linked
+_threat_taskstotal_overdue_
+taskstotal_threat_
+taskshigh_severity_
+risksopen_
+issues607Barnstable 30k20.07.202626.08.202615.07.2026MSTN52026-07-06111100604St. Albans 16k16.06.202608.09.202611.06.2026MSTN42026-06-03111100605Mutley 6k12.06.202607.08.202611.06.2026MSTN52026-06-03001101601Alum Bay 19k01.07.202604.09.202624.06.2026MSTN42026-06-16001100609Ashford 12k02.06.202627.08.202628.05.2026MSTN52026-05-28001100606Clovelly 15k08.06.202627.08.202604.06.2026MSTN52026-05-29001100602Cowes 8k09.06.202604.08.202603.06.2026MSTN62026-06-04001100603Batford 10k17.06.202607.08.202611.06.2026MSTN52026-06-03000000
+The projects with the highest probability of missing their next milestone are **Barnstable 30k** and **St. Albans 16k**.
+
+Both projects have one task linked to their upcoming milestone that is currently overdue, and one task linked to their upcoming milestone that is flagged as a threat. Barnstable 30k's next milestone, MSTN5, is due on July 6, 2026. St. Albans 16k's next milestone, MSTN4, is due on June 3, 2026.
+
+DD
+Interestingly, St. Albans 16k MSTN4 was completed on time, however MSTN3 was missed. Barnstable 30k MSTN5 was met, however MSTN1 and MSNT3 were missed.
+
+diagnostic_message
+active_projects_with_
+milestones_count
+total_open_
+milestones_count
+total_met_
+milestones_count
+total_missed_
+milestones_count
+No active projects currently have an "open" (future or pending) milestone to miss based on the defined criteria. Here is a summary of active projects with milestones:
+
+
+1
+0
+4
+3
+Exploratory answer (not a certified EZPS metric). Based on the current data, no active projects have an "open" (future or pending) milestone that could be missed.
+
+The query identified one active project with milestones in total. Of these, four milestones have already been met, and three have been missed. This analysis is exploratory and not based on a certified metric.
+
+DD
+As this is an analysis of prediction, the previous table (in green), holds the data evidence. Name the project, the milestone, the connected task (if any), and any open RAID attached to the task. The milestone, attached to a task with the most open RAIDs is most likely to be the milestone that will be missed. 
+
+
+Which active projects have the highest probability of delivery delay? 
+ProjectIDProjectNameProjectManagerNameProject
+RagStatusProjectStartDateProjectPlanned
+CompletionDateProjectExpected
+CompletionDateProjectPredicted
+CompletionDateoverdue_task
+_countthreat_to_
+project_task_countunresolved_
+issue_countopen_high_risk_count608Hawley 6kFather Cruncher319.03.202628.05.202619.06.202622.05.20262200610Hern Bay 25kFather Cruncher317.03.202607.08.202624.08.202605.08.20261110605Mutley 6kJerry Cruncher320.03.202612.06.202607.08.202611.06.20261110601Alum Bay 19kLawrence Boythorne320.03.202601.07.202604.09.202624.06.20261100609Ashford 12kFather Cruncher316.03.202602.06.202627.08.202628.05.20261100607Barnstable 30kJerry Cruncher316.03.202620.07.202626.08.202615.07.20261100606Clovelly 15kJerry Cruncher316.03.202608.06.202627.08.202604.06.20261100602Cowes 8kLawrence Boythorne320.03.202609.06.202604.08.202603.06.20261100604St. Albans 16kChancellor320.03.202616.06.202608.09.202611.06.20261100603Batford 10kChancellor320.03.202617.06.202607.08.202611.06.20260000
+The project with the highest probability of delivery delay is 'Hawley 6k', managed by Father Cruncher. This project has 2 tasks threatening its delivery and 2 overdue tasks. Its Project Rag Status is Red (3), indicating it is delayed or critical. While its Predicted Completion Date (22.05.2026) is earlier than its Planned Completion Date (28.05.2026), its Expected Completion Date (19.06.2026) is later than planned.
+
+Several other projects also show signs of delay, each having at least one task threatening delivery and one overdue task. These include 'Hern Bay 25k' and 'Mutley 6k', both of which also have one unresolved issue. All the projects listed are currently marked with a Red (3) Rag Status.
+
+DD
+The reply above is correct at the time of the model test. However, I could have given more context to the question, to help with the reply as follows:
+Q: Which active projects have the highest probability of delivery delay, and name which quality gate phase is causing the delay?
+
+ProjectID
+ProjectName
+overdue_task_count
+threat_to_project_task_count
+open_risk_count
+open_issue_count
+open_dependency_count
+open_assumption_count
+610
+Hern Bay 25k
+1
+1
+0
+0
+0
+0
+613
+Royston 5k
+0
+0
+0
+0
+0
+0
+607
+Barnstable 30k
+0
+0
+0
+0
+0
+0
+Exploratory answer (not a certified EZPS metric). The active project with the highest probability of delivery delay is **Hern Bay 25k**.
+
+This project has 1 overdue task, which is also flagged as a significant threat to the project's schedule. The other two projects listed, Royston 5k and Barnstable 30k, currently show no overdue tasks, threats, or open RAID items. Please note that this assessment is based on an exploratory analysis of task and RAID counts, not a certified semantic metric.
+
+
+DD
+The reply is correct at the time of the model test. The question could have been a little more specific. 
+“Which active projects have the highest probability of delivery delay, and name which quality gate phase is causing the delay?
+The reply would be: “Hern Bay 25k, the project phase named, and the total amount of open RAIDs.
+
+
+Which suppliers present the greatest risk to future project delivery and why? 
+The query did not return any projects with open risks linked to a supplier. This means there are no active, unarchived projects with a specified supplier that currently have recorded risks.
+
+DD
+The reply above is correct at the time of the test, as suppliers are not tracked for being the cause of project delay, unless mentioned at Task level as an Issue (RAID), holding up the Task. 
+
+
+SupplierID
+SupplierName
+total_cost_lines
+late_delivery_lines
+qa_failure_lines
+cost_overrun_lines
+late_delivery_rate
+qa_failure_rate
+cost_overrun_rate
+34
+MCS Cabling
+10
+0
+10
+4
+0.0000
+1.0000
+0.4000
+38
+Terminal One
+6
+0
+6
+2
+0.0000
+1.0000
+0.3333
+41
+Chamber Force
+6
+0
+6
+1
+0.0000
+1.0000
+0.1667
+119
+CW Plant
+4
+0
+4
+0
+0.0000
+1.0000
+0.0000
+117
+Broken Arrow
+3
+0
+3
+0
+0.0000
+1.0000
+0.0000
+1152 Light Fibre 
+2
+0
+2
+0
+0.0000
+1.0000
+0.0000
+121
+Pressed Gang
+1
+0
+1
+0
+0.0000
+1.0000
+0.0000
+39
+Optical Illusion
+7
+2
+6
+1
+0.2857
+0.8571
+0.1429
+102
+Bust One
+6
+1
+5
+5
+0.1667
+0.8333
+0.8333
+120
+Top Team
+10
+0
+8
+0
+0.0000
+0.8000
+0.0000
+103
+Blind Faith
+7
+1
+5
+5
+0.1429
+0.7143
+0.7143
+37
+Trust One
+9
+1
+6
+3
+0.1111
+0.6667
+0.3333
+104
+Press Gang
+10
+2
+6
+6
+0.2000
+0.6000
+0.6000
+40
+Quarry Men
+10
+0
+6
+2
+0.0000
+0.6000
+0.2000
+118
+Plant 1
+5
+0
+3
+1
+0.0000
+0.6000
+0.2000
+35
+Fibre Light
+12
+0
+7
+1
+0.0000
+0.5833
+0.0833
+101
+Split Fibre
+16
+4
+9
+12
+0.2500
+0.5625
+0.7500
+36
+One Hire
+4
+0
+2
+1
+0.0000
+0.5000
+0.2500
+114
+Hot Fibre
+12
+0
+4
+0
+0.0000
+0.3333
+0.0000
+116
+Fixed IT
+4
+0
+1
+0
+0.0000
+0.2500
+0.0000
+Exploratory answer (not a certified EZPS metric). MCS Cabling presents the greatest risk to future project delivery. This is primarily due to a 100% quality assurance failure rate across all 10 of their project cost lines, indicating consistent issues with specifications, defects, or quantity. Additionally, 40% of their cost lines experienced budget overruns. While they did not have any late deliveries, their significant quality and cost performance issues make them the highest risk.
+
+DD
+A very informative reply. No need for the table at this point unless requested by the query. The reply should name the supplier as follows:  “MCS Cabling presents the greatest risk to future project delivery. This is primarily due to a 100% quality assurance failure rate across all 10 of their project cost lines, indicating consistent issues with specifications, defects, or quantity. Additionally, 40% of their cost lines experienced budget overruns.” The user could make further queries which would pull more information about the same supplier or others from the table.
+
+
+Which project phases have the highest probability of schedule slippage? 
+ProjectID
+ProjectName
+PhaseID
+PhaseName
+PhaseStatus
+IsPhaseActive
+overdue_task_count
+threat_to_project_
+task_count
+608
+Hawley 6k
+13674
+Plan
+1
+true
+2
+2
+601
+Alum Bay 19k
+13631
+Initiate
+1
+true
+1
+1
+609
+Ashford 12k
+13680
+Plan
+1
+true
+1
+1
+607
+Barnstable 30k
+13667
+Initiate
+1
+true
+1
+1
+606
+Clovelly 15k
+13662
+Plan
+1
+true
+1
+1
+602
+Cowes 8k
+13638
+Plan
+1
+true
+1
+1
+610
+Hern Bay 25k
+13685
+Initiate
+1
+true
+1
+1
+605
+Mutley 6k
+13655
+Initiate
+1
+true
+1
+1
+604
+St. Albans 16k
+13649
+Initiate
+1
+true
+1
+1
+The "Plan" phase of the "Hawley 6k" project currently shows the highest probability of schedule slippage. This phase has 2 tasks that are overdue and 2 tasks that are threatening the project's schedule.
+
+Eight other project phases also have one overdue task and one task threatening their schedule. In total, the query identified 9 active project phases with tasks indicating potential schedule delays.
+
+DD
+The reply above is correct at the time of the test, as the live projects were too early in their lifecycle for a deeper analysis.
+
+ 
+The same question should be asked of projects in the Projects Archive, as they would provide a more accurate answer.
+
+
+phase_name
+total_projects_with_slippage
+Design
+3
+Initiate
+3
+Plan
+2
+Build
+1
+Handover
+1
+Close
+0
+Exploratory answer (not a certified EZPS metric). The "Design" and "Initiate" phases currently show the highest number of projects with schedule slippage, each with 3 projects.
+
+Following these are the "Plan" phase with 2 projects, and both "Build" and "Handover" phases with 1 project each experiencing slippage. The "Close" phase has no projects currently showing schedule slippage.
+
+Please note that this analysis is exploratory and not based on a certified metric.
+
+DD
+I could have asked a better question here. 
+Of the open projects, the reply would be: Hawley 6k. The Plan phase has 2 overdue tasks.
+The same question of all closed projects in the Projects Archive would provide a different answer, which is just as insightful, because it will inform the user on where the most project delivery constraint (project phase), are.
+
+
+
+
+Which open risks are most likely to become active issues? 
+ProjectID
+ProjectName
+RiskID
+RaidID
+RiskDescription
+Likelihood
+Impact
+RiskScore
+RiskOwner
+DateRaised
+610Hern Bay 25k2377R02377Key risk omitted 
+3
+3
+9
+Father Cruncher
+29.03.2026
+605Mutley 6k2374R02374Hazard misidentification 
+3
+3
+9
+Jerry Cruncher
+29.03.2026
+The query identified two open risks that are most likely to become active issues, both with a Likelihood score of 3 and a RiskScore of 9.
+
+These are "Key risk omitted" for the 'Hern Bay 25k' project, owned by Father Cruncher, and "Hazard misidentification" for the 'Mutley 6k' project, owned by Jerry Cruncher. Both risks were raised on 29.03.2026.
+
+DD
+The reply above is correct at the time of the test.
+
+Exploratory answer (not a certified EZPS metric). The query did not return any open risks that matched the criteria. This means there are no active risks recorded for your live projects (Organization ID 87) that could be assessed for their likelihood of becoming issues.
+
+Please note that this analysis is exploratory and not based on a certified metric for predicting issue conversion.
+
+DD
+The previous test reply would be fine, if a little too much information for now, unless the user query is for a table. The reply of: Project Hern Bay 25k owned by Father Cruncher and project Mutley 6k, owned by Jerry Cruncher both have active Issues, with Risk scores of 9.
+
+
+Which projects are most likely to exceed budget? 
+ProjectID
+ProjectName
+ProjectBudgetExVAT
+PredictedBudget
+Spend
+ActulBudget
+Spend
+predicted_overspend
+_amount
+actual_overspend
+_amount
+608
+Hawley 6k
+89000.00
+null
+null
+-89000.00
+-89000.00
+605
+Mutley 6k
+89600.00
+null
+null
+-89600.00
+-89600.00
+602
+Cowes 8k
+114000.00
+null
+null
+-114000.00
+-114000.00
+603
+Batford 10k
+121000.00
+null
+null
+-121000.00
+-121000.00
+609
+Ashford 12k
+170000.00
+null
+null
+-170000.00
+-170000.00
+604
+St. Albans 16k
+191000.00
+null
+null
+-191000.00
+-191000.00
+606
+Clovelly 15k
+216000.00
+null
+null
+-216000.00
+-216000.00
+601
+Alum Bay 19k
+294000.00
+null
+null
+-294000.00
+-294000.00
+610
+Hern Bay 25k
+320000.00
+null
+null
+-320000.00
+-320000.00
+607
+Barnstable 30k
+389000.00
+null
+null
+-389000.00
+-389000.00
+
+Based on the current data, no projects are predicted to exceed their budget. All projects listed show a negative predicted overspend, indicating that no budget spend has been recorded yet.
+
+The projects are ordered from the smallest negative overspend (meaning the smallest budget) to the largest negative overspend (meaning the largest budget). For example, 'Hawley 6k' has a budget of £89,000, while 'Barnstable 30k' has a budget of £389,000.
+
+ProjectIDProjectNameproject_planned_
+budget_ex_vatproject_predicted_
+spendproject_actual_
+spendtotal_cost_
+line_budgettotal_cost_
+line_actualpredicted_
+overrun_
+amountactual_overrun_
+project_levelactual_overrun_
+cost_lines_sumtotal_overrun_
+indicator613Royston 5k65000.00nullnull0.000.000.000.000.000.00610Hern Bay 25k320000.00nullnull0.000.000.000.000.000.00607Barnstable 30k389000.00nullnull0.000.000.000.000.000.00Exploratory answer (not a certified EZPS metric). Based on the current data, no projects are showing any predicted or actual budget overruns.
+
+The query looked for projects where predicted or actual spending exceeds the planned budget, but all projects returned have a zero overrun indicator. This is likely because there is no predicted or actual spend data recorded for these projects at this time.
+
+DD
+The reply above is correct at the time of the test, as projects were not far enough through their project lifecycle, the (Build Phase), to factor in project costs.
+The question could ave been better, such as:
+“Which live project is most likely to exceed budget?”
+The query needs to name the project, its budget, and the total variable cost overrun to date, even if project budget spend is still available.
+
+
+
+Which contractual milestones are most likely to be missed? 
+The contractual milestones most likely to be missed are:
+
+*   **Barnstable 30k - MSTN1** (Milestone Date: 2026-04-02): This milestone's date has passed and it has 1 overdue and 1 threatened linked task.
+*   **St. Albans 16k - MSTN1** (Milestone Date: 2026-04-03): This milestone's date has also passed and it has 1 overdue and 1 threatened linked task.
+
+Additionally, 34 other milestones have already passed their dates, but they do not currently show any overdue or threatened tasks, open issues, risks, or dependencies. In total, the query returned 47 contractual milestones with a revenue value.
+
+ProjectID
+ProjectName
+MilestoneID
+MilestoneName
+milestone_date
+RevenueValue
+milestone_timeframe
+linked_overdue_tasks_count
+open_issues_count
+open_risks_count
+607
+Barnstable 30k
+11317
+MSTN1
+2026-04-02
+48000.00
+Past (Potentially Missed)
+0
+0
+0
+607
+Barnstable 30k
+11318
+MSTN2
+2026-04-16
+96000.00
+Past (Potentially Missed)
+0
+0
+0
+607
+Barnstable 30k
+11319
+MSTN3
+2026-04-24
+48000.00
+Past (Potentially Missed)
+0
+0
+0
+607
+Barnstable 30k
+11320
+MSTN4
+2026-05-06
+55000.00
+Past (Potentially Missed)
+0
+0
+0
+607
+Barnstable 30k
+11321
+MSTN5
+2026-07-06
+48000.00
+Past (Potentially Missed)
+0
+0
+0
+607
+Barnstable 30k
+11322
+MSTN6
+2026-07-15
+96000.00
+Past (Potentially Missed)
+0
+0
+0
+607
+Barnstable 30k
+11323
+MSTN7
+2026-07-17
+96000.00
+Past (Potentially Missed)
+0
+0
+0
+Exploratory answer (not a certified EZPS metric). The query returned 7 contractual milestones for the 'Barnstable 30k' project. All of these milestones have planned dates in the past, indicating they are potentially missed.
+
+However, the query found no linked overdue tasks, open issues, or open risks for any of these milestones. Therefore, based on the current risk indicators, the query cannot identify which of these past milestones is 'most likely' to be missed, as none show active linked risks.
+
+
+DD
+The reply above for which Milestone would be missed, or late is correct regarding Barnstable 30k, MSTN1 is missed.
+
+Project St. Albans 16k, MSTN1 was met on the correct day.
+
+The other 34 Milestones that have passed their due date, can you confirm if they are in the live inflight projects (Portfolio), at the time of the model test, or Archived Projects?
+
+
+Exploratory answer (not a certified EZPS metric). The query did not return any contractual milestones that are currently projected to be missed.
+
+This means there are no future contractual milestones (those with a revenue value and a date in the future) that have linked overdue tasks, open issues, or open risks associated with them under the current filters.
+
+DD
+My question could have been more precise, as follows: 
+“Of any open project, which contractual Milestone is likely to be missed?”
+
+If there are no open projects, or there are open projects, with no Milestones allocated, it is okay for the model to reply with “No open projects have milestones allocated at this point”. 
+If milestones are allocated, the reply should contain the following: 
+Name of project
+The open task description (attached to the milestone)
+Total number of open RAIDs
+The milestone name if the milestone date is not past it’s due date ( a task completion date can be before a milestone date).    
+
+Which project managers currently have the highest delivery risk profile? 
+project_manager_id
+project_manager_name
+managed_project_count
+total_overdue_tasks
+total_threat_tasks
+total_open_issues
+total_high_risks
+407
+Father Cruncher
+3
+4
+4
+1
+0
+406
+Jerry Cruncher
+3
+3
+3
+1
+0
+405
+Lawrence Boythorne
+2
+2
+2
+0
+0
+446
+Chancellor
+2
+1
+1
+0
+0
+The project manager with the highest delivery risk profile is Father Cruncher.
+
+Father Cruncher manages 3 live projects, which collectively have 4 overdue tasks and 4 tasks identified as a threat to project delivery. These projects also have 1 open issue and no high-severity risks.
+
+DD
+The reply above is correct at the time of the test,and is expected due to the performance profiles of the 4 project managers.
+
+project_manager_name
+managed_project_count
+total_open_risk_score_across_projects
+total_open_risks
+total_open_issues
+total_overdue_tasks
+total_threat_to_project_tasks
+Father Cruncher
+1
+0
+0
+0
+1
+1
+Lawrence Boythorne
+1
+0
+0
+0
+0
+0
+Jerry Cruncher
+1
+0
+0
+0
+0
+0
+Exploratory answer (not a certified EZPS metric). Based on current data, Father Cruncher has the highest delivery risk profile.
+
+Father Cruncher manages one project with one overdue task and one task identified as a threat to the project. Overdue tasks are started, incomplete tasks whose planned end date has passed. Tasks identified as a threat are overdue tasks that have passed a project-specific threshold.
+
+Other project managers listed have no open risks, issues, or overdue/threat tasks. This analysis is exploratory and not based on a certified risk metric.
+
+DD
+The question could have been more precise, as the reply above covers too much information unless the user requires it or a table. 
+Two better questions. 
+Which project manager currently have the highest delivery risk profile? That question is for live projects. 
+The reply would name the project manager, the number of projects being run, the total number of overdue tasks, and total number of any open RAIDs. 
+
+Which project manager has the highest delivery risk profile for closed projects to date? 
+
+The reply would name the project manager, the number of projects, the total number of overdue tasks completion, and total number of attached RAIDs to those overdue tasks.
+
+
+
+
+Which customers present the highest probability of project change requests? 
+CustomerName
+total_open_issues
+total_open_risks
+total_open_
+dependencies
+total_open_
+assumptions
+total_overdue_
+tasks
+total_threat_to_
+project_tasks
+combined_change_
+request_indicator_score
+Kent Fibre
+1
+1
+0
+0
+4
+4
+10
+Devon
+1
+1
+0
+0
+3
+3
+8
+IoW Fibre
+0
+0
+0
+0
+2
+2
+4
+Herts BB
+0
+0
+0
+0
+1
+1
+2
+Kent Fibre projects show the highest likelihood of future change requests, with a combined indicator score of 10. This is due to 1 open issue, 1 open risk, 4 overdue tasks, and 4 tasks that are threatening the project. Devon follows with a score of 8, driven by 1 open issue, 1 open risk, and 3 overdue tasks. IoW Fibre and Herts BB have lower scores, primarily due to overdue tasks.
+
+DD
+The reply above is correct at the time of the test.
+
+Exploratory answer (not a certified EZPS metric). Based on the current data, we cannot identify which specific customers have the highest probability of project change requests.
+
+The query found no change plans (total, open, or closed) recorded for your organization. Additionally, the system does not currently link change plans directly to individual projects or customers, so even if there were change plans, we couldn't attribute them. Your organization currently has 8 customers and 3 active projects.
+
+DD
+This reply is not true. Each project has an optional Change Request Process life cycle, in the project side menu. More than one change request can be made at the same time, and at any point of the open project life cycle. Low mature organisations will not select the change request option check box found in “Maintain Project”, high level mature organisations will select the change request option. The project side menu contains the change control process and a change control log. The change request (CR), contains a CR ID, all key project commercials, including the Customer name, project ID number the change requested by (drop down selection name of change requester, any project team member), description of CR, reason for CR (free text box that can name the customer), Project Manager dropdown selection for CR approval before escalation to a stakeholder.
+
+The query can be one of two: 
+“Of the open or live projects, which customers present the highest probability of project change requests?” 
+
+The reply needs to review all open projects that have had a CR. In the reply, name the customer and their current number of Change Requests.
+
+
+“Of the closed projects, which customers has the highest number of project change requests?”
+
+The reply needs to review all closed projects that have had a CR. 
+In the reply, name the customer and the number of Change Requests.
+
+
+Which active projects have the highest probability of reduced profitability? 
+ProjectID
+ProjectName
+RevenueExVAT
+ProjectBudgetExVAT
+open_risk_count
+high_severity_risk_count
+open_issue_count
+610
+Hern Bay 25k
+405000.00
+320000.00
+1
+0
+1
+605
+Mutley 6k
+112000.00
+89600.00
+1
+0
+1
+601
+Alum Bay 19k
+389000.00
+294000.00
+0
+0
+0
+609
+Ashford 12k
+216000.00
+170000.00
+0
+0
+0
+607
+Barnstable 30k
+487000.00
+389000.00
+0
+0
+0
+603
+Batford 10k
+156000.00
+121000.00
+0
+0
+0
+606
+Clovelly 15k
+270000.00
+216000.00
+0
+0
+0
+602
+Cowes 8k
+155000.00
+114000.00
+0
+0
+0
+608
+Hawley 6k
+111000.00
+89000.00
+0
+0
+0
+604
+St. Albans 16k
+243000.00
+191000.00
+0
+0
+0
+The active projects with the highest probability of reduced profitability are **Hern Bay 25k** and **Mutley 6k**. Both projects currently have one open risk and one open issue.
+
+While neither project has any high-severity risks, they are the only ones among the active projects that show any open risks or issues. The remaining eight active projects have no open risks or issues reported.
+
+DD
+Because of the early stage of the live projects, it would be difficult to pick a project or list the projects in the correct order to answer this question. While the number of open RAIDs provide useful insight, this question is really about financial performance of a live project. All projects have a revenue figure, a planned budget and a profit margin, based on subtracting the planned budget from the revenue figure, which the application also provides a planned percentage profit margin. However, actual project spend throughout the project lifecycle, and therefore variables (plus or minus), will determine how much profit a project makes. These figures for each project are found in the project cost log. 
+
+It might help if I reframed the query questions as follows:
+
+Q1. Which active project has the highest probability of reduced profitability based on project cost variables?
+
+ProjectID
+ProjectName
+project_revenue_
+ex_vat
+project_budget_
+ex_vat
+planned_profit_
+ex_vat
+total_cost_variance_
+from_items
+total_actual_cost_
+from_items
+total_budget_
+from_items
+actual_vs_budget_
+spend_percent_of_items
+607
+Barnstable 30k
+487000.00
+389000.00
+98000.00
+0.00
+0.00
+0.00
+0.00
+610
+Hern Bay 25k
+405000.00
+320000.00
+85000.00
+0.00
+0.00
+0.00
+0.00
+613
+Royston 5k
+80000.00
+65000.00
+15000.00
+0.00
+0.00
+0.00
+0.00
+Exploratory answer (not a certified EZPS metric). The query aimed to identify active projects with potential profit reduction by looking at cost overruns from individual project cost items.
+
+However, for the projects returned, there are no actual costs or variances recorded from project cost items. This means the query cannot currently identify which projects have a higher probability of reduced profitability based on actual spending against budget for individual cost items.
+
+The projects "Barnstable 30k", "Hern Bay 25k", and "Royston 5k" all show their planned revenue, budget, and expected profit, but no cost item data is available to indicate any current or probable reduction in that planned profit. This answer is exploratory and not based on a certified metric.
+
+DD
+This reply is correct at the time of testing, as no project was at the build phase of procurement. 
+
+
+
+Q2. Which Archived project had the least profitability due to variable costs?
+
+ProjectID
+ProjectName
+project_revenue_ex_vat
+total_variable_costs
+calculated_profit
+250
+Upton 3k
+48322.00
+37250.00
+11072.00
+Exploratory answer (not a certified EZPS metric). The archived project with the least profitability due to variable costs is **Upton 3k**, with a calculated profit of £11,072. This profit is derived by subtracting its total variable costs (£37,250) from its revenue (£48,322). Please note that this profitability calculation is an exploratory metric and not a certified financial figure.
+
+DD
+The above reply is correct. The reply only needs to name the project, the project revenue, and the total variable cost.
+
+The model would not be able to answer Q1 due to no project costs at the time, but might be able to answer Q2.
+
+ SHAPE  \* MERGEFORMAT 
+5. Process Capability Analysis
+Purpose
+Measure repeatability and reliability.
+This is one of the most valuable tools for EZPS.
+10 Questions
+Which project managers consistently deliver tasks within planned timescales? 
+project_manager_name
+total_completed_tasks
+on_time_completed_tasks
+late_completed_tasks
+on_time_completion_percentage
+Lawrence Boythorne
+24
+24
+0
+100.0000000000000
+Chancellor
+23
+23
+0
+100.0000000000000
+Jerry Cruncher
+31
+26
+5
+83.8709677419354
+Father Cruncher
+42
+28
+14
+66.6666666666666
+Lawrence Boythorne and Chancellor have the best record for delivering tasks on time, both completing 100% of their tasks within planned timescales. Lawrence Boythorne completed 24 tasks, and Chancellor completed 23 tasks.
+
+Jerry Cruncher completed 83.87% of 31 tasks on time, while Father Cruncher completed 66.67% of 42 tasks on time.
+DD
+Very good. This reply was correct and expected due to the 4 project managers historical performance.
+
+project_manager_id
+project_manager_name
+total_completed_projects
+on_time_completed_projects
+on_time_completion_percentage
+405
+Lawrence Boythorne
+1
+1
+100.00
+
+Exploratory answer (not a certified EZPS metric). The query identified Lawrence Boythorne as a project manager with completed projects. He has successfully delivered 1 project, which was completed on or before its expected completion date, giving him a 100% on-time completion rate. This analysis is exploratory and not based on a certified metric.
+
+DD
+I think that I could have provided a more specific question, as follows:
+
+Q1. Of the current open projects, which project manager most consistently completes tasks within planned timescales?
+
+The reply should name the project manager, the number of tasks, and the percentage of tasks the number represents.
+
+Q2.  For all closed projects, which project manager most consistently completes tasks within planned timescales?
+
+The reply should name the project manager, the number of tasks, and the percentage of tasks the number represents.
+The user could ask more questions around this query, or ask for a table of data as you have presented. 
+
+
+An interesting query to ask is:
+Q2. In descending order, which project managers consistently delivered tasks within planned timescales, based on all live and archived projects? 
+project_manager_name
+total_completed_projects
+on_time_completed_projects
+on_time_completion_rate_percent
+Lawrence Boythorne
+1
+1
+100.00
+Exploratory answer (not a certified EZPS metric). Lawrence Boythorne has the highest on-time project completion rate, successfully delivering his 1 completed project on or before its expected completion date. This results in a 100% on-time completion rate across both live and archived projects. Please note that this metric is exploratory and not a certified performance indicator.
+
+
+Which project managers demonstrate the highest delivery reliability? 
+project_manager
+_name
+total_completed
+_projects
+on_time_
+completed_projects
+delayed_completed
+_projects
+total_measurable
+_projects
+on_time_delivery
+_percentage
+Lawrence Boythorne
+1
+1
+0
+1
+100.00000000000000
+
+Lawrence Boythorne demonstrates the highest delivery reliability. He has completed 1 project, and it was delivered on time, resulting in a 100% on-time delivery rate.
+
+DD
+The answer has the correct project manager, however, I am not sure if it is the way my question is worded, but the model should search all Active and Archived projects to answer this question, which should still be Lawrence Boythorne. 
+
+
+project_manager_id
+project_manager_name
+total_completed_projects
+projects_delivered_on_time
+on_time_delivery_rate_percent
+405
+Lawrence Boythorne
+1
+1
+100.00000000000000
+Exploratory answer (not a certified EZPS metric). Lawrence Boythorne demonstrates the highest delivery reliability, having completed 1 project, which was delivered on time. This gives him a 100% on-time delivery rate.
+
+This reliability is measured by comparing the project's actual completion date against its expected completion date. Please note this is an exploratory metric and not a certified performance indicator.
+
+DD
+Interesting answer. 
+The project manager with the most completed projects on time, is Lawrence Boythorne. I am not quite sure why the model is saying that he has completed only 1 project on time. He has completed 65 projects (in  the project archive), of which 30 are completed on time.
+
+
+Which suppliers consistently meet delivery commitments? 
+The query did not return any suppliers. This means that no suppliers had projects with both an expected and an actual completion date recorded within your organization (ID 87) that could be used to assess delivery commitments.
+
+DD
+At the time of the test, no live projects were at the Build Phase, for project delivery quality measurements. Having said that, there are many projects in the archive with supplier performance. It might be better if I reworded the question as follows:
+
+SupplierID
+SupplierName
+total_cost_line_items
+on_time_delivery_line_items
+qa_all_met_line_items
+within_budget_line_items
+114
+Hot Fibre
+12
+9
+8
+7
+35
+Fibre Light
+12
+5
+5
+11
+40
+Quarry Men
+10
+5
+4
+8
+101
+Split Fibre
+16
+4
+7
+4
+104
+Press Gang
+10
+4
+4
+4
+116
+Fixed IT
+4
+3
+3
+2
+36
+One Hire
+4
+3
+2
+2
+37
+Trust One
+9
+2
+3
+6
+103
+Blind Faith
+7
+2
+2
+2
+120
+Top Team
+10
+2
+2
+2
+118
+Plant 1
+5
+2
+2
+1
+102
+Bust One
+6
+1
+1
+1
+39
+Optical Illusion
+7
+0
+1
+6
+41
+Chamber Force
+6
+0
+0
+5
+34
+MCS Cabling
+10
+0
+0
+5
+38
+Terminal One
+6
+0
+0
+4
+1152 Light Fibre 
+2
+0
+0
+0
+117
+Broken Arrow
+3
+0
+0
+0
+119
+CW Plant
+4
+0
+0
+0
+121
+Pressed Gang
+1
+0
+0
+0
+
+Exploratory answer (not a certified EZPS metric). Based on the project cost data, **Hot Fibre** consistently meets delivery commitments, with 9 out of 12 line items delivered on time. They also perform well on quality, with 8 items meeting all QA specifications, and 7 items delivered within budget.
+
+Other suppliers like Fibre Light and Quarry Men also show good performance, but with fewer on-time deliveries. This analysis provides an exploratory view of supplier performance, as a certified metric is not yet available.
+
+DD
+The reply is a very good analysis. However, I could have asked a better question, such as: 
+Which supplier consistently met the most delivery commitments? 
+The reply, “Based on the project cost data, **Hot Fibre** consistently meets delivery commitments, with 9 out of 12 line items delivered on time. They also perform well on quality, with 8 items meeting all QA specifications, and 7 items delivered within budget.”
+If the user wants to query further details, such as the next best supplier, or the next five suppliers, your model would have that information.
+
+
+Q1. Based on active projects, which supplier consistently meets delivery commitments based on delivery, cost variation, quantity, defects and specifications?
+
+SupplierID
+SupplierName
+portfolio_location
+total_cost_lines
+on_time_delivery_count
+within_budget_count
+qa_met_count
+all_commitments_met_count
+all_commitments_met_percentage
+114
+Hot Fibre
+Archived
+12
+9
+7
+8
+6
+50.00
+116
+Fixed IT
+Archived
+4
+3
+2
+3
+2
+50.00
+35
+Fibre Light
+Archived
+12
+5
+11
+5
+5
+41.67
+40
+Quarry Men
+Archived
+10
+5
+8
+4
+4
+40.00
+104
+Press Gang
+Archived
+10
+4
+4
+4
+3
+30.00
+103
+Blind Faith
+Archived
+7
+2
+2
+2
+2
+28.57
+120
+Top Team
+Archived
+10
+2
+2
+2
+2
+20.00
+118
+Plant 1
+Archived
+5
+2
+1
+2
+1
+20.00
+101
+Split Fibre
+Archived
+16
+4
+4
+7
+3
+18.75
+102
+Bust One
+Archived
+6
+1
+1
+1
+1
+16.67
+37
+Trust One
+Archived
+9
+2
+6
+3
+1
+11.11
+34
+MCS Cabling
+Archived
+10
+0
+5
+0
+0
+0.00
+39
+Optical Illusion
+Archived
+7
+0
+6
+1
+0
+0.00
+41
+Chamber Force
+Archived
+6
+0
+5
+0
+0
+0.00
+38
+Terminal One
+Archived
+6
+0
+4
+0
+0
+0.00
+119
+CW Plant
+Archived
+4
+0
+0
+0
+0
+0.00
+36
+One Hire
+Archived
+4
+3
+2
+2
+0
+0.00
+117
+Broken Arrow
+Archived
+3
+0
+0
+0
+0
+0.00
+1152 Light Fibre 
+Archived
+2
+0
+0
+0
+0
+0.00
+121
+Pressed Gang
+Archived
+1
+0
+0
+0
+0
+0.00
+Exploratory answer (not a certified EZPS metric). No suppliers on *active* projects were found to consistently meet all delivery, cost, quantity, defect, and specification commitments.
+
+The query returned results only for *archived* projects. Among these, "Hot Fibre" and "Fixed IT" are the top performers, each meeting all commitments for 50% of their cost lines. Hot Fibre achieved this on 6 out of 12 cost lines, while Fixed IT did so on 2 out of 4.
+
+DD
+The question on active projects is correct, but it sounds like no supplier has met any QA standards, as opposed to no live project is in the build phase, which I think is the status at the time of the query. This question is unlikely to be asked, before at least one project is in the build phase. If no projects are in the build phase, can the model check for this, and reply with “there are no projects in the build phase and this time”.
+
+Q2. Based on closed projects in the Archive, which supplier consistently met delivery commitments, based on delivery, cost variation, quantity, defects and specifications?
+
+SupplierID
+SupplierName
+total_cost_lines_evaluated
+on_time_delivery_count
+on_budget_count
+quantity_met_count
+defect_free_count
+specification_met_count
+overall_commitment_met_percent
+116
+Fixed IT
+4
+3
+2
+3
+3
+3
+77.78
+114
+Hot Fibre
+12
+9
+7
+8
+8
+8
+74.07
+36
+One Hire
+4
+3
+2
+3
+3
+2
+68.42
+40
+Quarry Men
+10
+5
+8
+4
+5
+5
+60.00
+35
+Fibre Light
+12
+5
+11
+5
+5
+5
+58.49
+104
+Press Gang
+10
+4
+4
+4
+6
+6
+52.17
+118
+Plant 1
+5
+2
+1
+2
+2
+2
+47.37
+37
+Trust One
+9
+2
+6
+3
+3
+3
+43.59
+101
+Split Fibre
+16
+4
+4
+7
+8
+8
+43.06
+103
+Blind Faith
+7
+2
+2
+3
+2
+3
+38.71
+39
+Optical Illusion
+7
+0
+6
+1
+2
+2
+36.67
+120
+Top Team
+10
+2
+2
+2
+2
+2
+29.41
+102
+Bust One
+6
+1
+1
+2
+2
+1
+26.92
+41
+Chamber Force
+6
+0
+5
+0
+0
+0
+20.83
+38
+Terminal One
+6
+0
+4
+0
+0
+0
+16.67
+34
+MCS Cabling
+10
+0
+5
+0
+0
+0
+12.50
+119
+CW Plant
+4
+0
+0
+0
+0
+0
+0.00
+117
+Broken Arrow
+3
+0
+0
+0
+0
+0
+0.00
+1152 Light Fibre 
+2
+0
+0
+0
+0
+0
+0.00
+121
+Pressed Gang
+1
+0
+0
+0
+0
+0
+0.00
+Exploratory answer (not a certified EZPS metric). Based on archived projects, **Fixed IT** consistently met commitments most often, achieving an overall commitment met rate of 77.78% across 4 evaluated cost lines.
+
+This rate considers whether they delivered on time, stayed within budget, met quantity requirements, were defect-free, and met specifications. Fixed IT delivered 3 out of 4 items on time, 2 out of 4 on budget, and met quantity, defect-free, and specification criteria for 3 out of 4 items.
+
+Please note this is an exploratory analysis and not a certified metric.
+DD
+The question on archived projects is correct. I am not sure that the reply includes the whole table, or just the text. The details of the top performing supplier is enough. If the user wants to query further, your model, based on the table content, which is very good, can provide the details.  
+
+
+The model will not be able to answer Q1, but it might have an answer for Q2.
+
+Which suppliers consistently meet cost commitments? 
+
+The query did not return any suppliers that matched the criteria for assessing cost commitments. This means there is no data available to determine which suppliers consistently meet their cost commitments based on the current filters.
+DD
+At the time of the test, is this Query based on active projects or does it include closed projects? The query might come up with an answer if applied to all projects, which includes those in the projects archive. Perhaps if I reframed the question as follows:
+
+Q1. In all active and archived projects, which supplier has the best cost commitment? Include a sum-total planned cost, actual cost and the variation, plus or minus in your reply.
+
+
+No suppliers were found to consistently meet cost commitments based on the available data for live projects. This means that under the current filters (Organization ID 87, live projects only), there are no ProjectCost records with both a budget and an actual cost recorded that meet the criteria for calculating a commitment rate.
+
+
+Reframed Question1: On live/inflight projects only, which supplier has the best cost commitment? Include sum planned Budget, sum ActualCost, and variation (Actual − Budget).
+No suppliers on live projects currently meet the criteria for cost commitment analysis. This means that for all active projects, the system did not find any project cost lines with both a planned budget and an actual cost recorded.
+
+It's possible that actual costs have not yet been entered for live projects, or that the filters applied were too specific.
+
+DD
+At the time of testing, it sounds like the project(s), were in the early phases of the lifecycle, and no purchasing costs in progress. So, the reply is correct. It is unlikely that this question will be asked when there are no purchasing underway. It would be good if the model can check for this status and reply with an answer, such as: “there are no live project costs to report at this stage”. 
+
+
+Reframed Question2: On archived/closed projects only, which supplier has the best cost commitment? Include sum planned Budget, sum ActualCost, and variation (Actual − Budget).
+
+SupplierID
+SupplierName
+total_cost_lines_
+with_actuals
+met_cost_
+commitment_lines
+cost_commitment_
+rate
+total_planned_
+cost
+total_actual_cost
+total_cost_variation
+120
+Top Team
+2
+2
+1.0000
+8500.00
+8500.00
+0.00
+35
+Fibre Light
+12
+11
+0.9167
+113350.00
+113400.00
+50.00
+39
+Optical Illusion
+7
+6
+0.8571
+59400.00
+60200.00
+800.00
+41
+Chamber Force
+6
+5
+0.8333
+52100.00
+54100.00
+2000.00
+40
+Quarry Men
+10
+8
+0.8000
+223600.00
+229700.00
+6100.00
+114
+Hot Fibre
+9
+7
+0.7778
+183500.00
+182800.00
+-700.00
+37
+Trust One
+9
+6
+0.6667
+77300.00
+78050.00
+750.00
+38
+Terminal One
+6
+4
+0.6667
+32800.00
+33100.00
+300.00
+116
+Fixed IT
+3
+2
+0.6667
+48000.00
+47500.00
+-500.00
+34
+MCS Cabling
+10
+5
+0.5000
+60300.00
+60851.00
+551.00
+36
+One Hire
+4
+2
+0.5000
+48500.00
+48400.00
+-100.00
+118
+Plant 1
+2
+1
+0.5000
+71000.00
+72000.00
+1000.00
+104
+Press Gang
+10
+4
+0.4000
+163200.00
+173450.00
+10250.00
+103
+Blind Faith
+7
+2
+0.2857
+59350.00
+61350.00
+2000.00
+101
+Split Fibre
+16
+4
+0.2500
+156550.00
+163650.00
+7100.00
+102
+Bust One
+6
+1
+0.1667
+62500.00
+66500.00
+4000.00
+On archived projects, "Top Team" has the best cost commitment, meeting their budget on 2 out of 2 cost lines for a 100% commitment rate. They had a total planned cost of £8,500.00 and an actual cost of £8,500.00, resulting in no cost variation.
+
+Following "Top Team", "Fibre Light" achieved a 91.67% commitment rate, meeting budget on 11 out of 12 cost lines. Their total planned cost was £113,350.00, with actual costs slightly higher at £113,400.00, leading to a £50.00 overspend.
+
+DD
+This is a very good analysis. The reply is correct. I can see a user asking plenty of questions around this query. 
+
+
+
+Which project phases are most predictable across all projects? 
+PhaseNameprojects_with
+_this_phasetotal_tasks_
+in_phasecompleted_tasks
+_in_phaseoverdue_tasks
+_in_phasethreat_tasks
+_in_phaseopen_risks
+_in_phaseopen_issues
+_in_phaseopen_dependencies
+_in_phasecompletion_
+percentageoverdue_
+percentagethreat_
+percentageClose10430000000.000.000.00Build101040000000.000.000.00Handover10530000000.000.000.00Design10440000000.000.000.00Plan1016415550009.153.053.05Initiate101301055522080.773.853.85Across all projects, the 'Close', 'Build', 'Handover', and 'Design' phases are currently the most predictable. Each of these phases appears in 10 projects and shows no overdue tasks, tasks under threat, open risks, open issues, or open dependencies. While these phases currently have 0% task completion, this indicates a lack of reported problems or deviations from plan.
+
+In contrast, the 'Initiate' phase has the highest task completion at 80.77% but also reports 5 overdue tasks, 5 tasks under threat, 2 open risks, and 2 open issues. The 'Plan' phase has 9.15% task completion and also shows overdue and threat tasks.
+
+DD
+This query should be based on all active and archived projects, to understand which of the 6 project phases during a project lifecycle, completes with the greatest number of tasks completed on time, and with the least number of tasks completed late, and least number of RAIDs.   
+
+
+PhaseName
+completed_tasks_
+in_phase
+on_time_completed_
+tasks
+late_completed_
+tasks
+on_time_completion_
+percent
+raid_risk_count
+raid_issue_count
+raid_dependency_
+count
+raid_assumption_
+count
+total_raid_
+items
+Plan
+3824
+3726
+98
+97.44
+249
+486
+229
+229
+1193
+Initiate
+3322
+3217
+105
+96.84
+708
+80
+240
+234
+1262
+Close
+1250
+1178
+72
+94.24
+235
+246
+225
+229
+935
+Design
+1264
+1188
+76
+93.99
+244
+250
+230
+229
+953
+Handover
+1512
+1381
+131
+91.34
+241
+264
+229
+229
+963
+Build
+2538
+2205
+333
+86.88
+269
+249
+228
+229
+975
+Exploratory answer (not a certified EZPS metric). The 'Plan' phase appears to be the most predictable across all projects. It has the highest on-time task completion rate at 97.44%, with only 98 tasks completed late out of 3,824 tasks. This indicates that tasks within the 'Plan' phase are most consistently finished by their planned deadlines.
+
+The 'Initiate' phase is also highly predictable, with 96.84% of its tasks completed on time. Other phases like 'Close' and 'Design' have slightly lower on-time rates and fewer completed tasks overall. This analysis is based on task completion rates and associated risks, issues, dependencies, and assumptions (RAID items) within each phase.
+
+DD
+This reply is correct. The analysis table is very good. I could have asked a better query, to obtain a reply of “the one Phase” that is most predictable. Then is the user wants information on the other phases for comparison, the data is there to pull from your table. 
+
+Which project phases exhibit the greatest variability? 
+The "Initiate" phase for both the "Hern Bay 25k" and "Mutley 6k" projects currently show the greatest variability. Each of these phases has 1 open issue, 1 open risk, 1 overdue task, and 1 task threatening the project.
+
+     DD
+At the time of the test, the live projects were not far enough in their project lifecycle for a reply to the query. It might have been better for me to reframe the question as follows:
+
+Q1. Of the live projects, which individual project exhibits the greatest variability?
+
+PhaseName
+planned_duration_stdev_days
+planned_duration_avg_days
+projects_with_phase_count
+phase_instances_count
+Plan
+21.920310216782973
+25
+2
+2
+Initiate
+11.357816691600547
+24
+3
+3
+Design
+7.0710678118654755
+10
+2
+2
+
+Exploratory answer (not a certified EZPS metric). The 'Plan' phase shows the greatest variability in its planned duration, with a standard deviation of approximately 22 days. This means the planned length of the 'Plan' phase varies considerably around its average of 25 days across different projects. This insight is based on two instances of the 'Plan' phase from two live projects. The 'Initiate' and 'Design' phases show less variability in their planned durations. Please note this is an exploratory metric and not a certified standard.
+
+DD
+Interesting reply. In the previous question, the Plan phase was deemed the most predictable. Here the plan phase has the most variables, but I think that I understand, as the query is on live projects, which is fine.
+
+
+Q2. Of the Archived projects, which individual project exhibits the greatest variability?
+
+ProjectID
+ProjectName
+total_absolute_cost_variability
+258
+Brook End 8k
+6100.00
+Exploratory answer (not a certified EZPS metric). The archived project "Brook End 8k" (Project ID 258) shows the greatest cost variability, with a total absolute variance of £6,100. This means it had the largest sum of differences between its planned and actual costs.
+
+Please note that this metric is exploratory and not a certified financial indicator.
+
+DD
+I could have asked a better question. 
+
+Of the Archived projects, which individual project exhibits the greatest cost variability? This would give your model reply above.
+Or:
+Of the Archived projects, which individual project exhibits the greatest time variability? 
+This would give a different answer.
+
+Which customers consistently deliver profitable projects? 
+CustomerName
+profitable_project_count
+total_profit_from_projects
+Devon
+3
+174400.00
+Kent Fibre
+3
+153000.00
+IoW Fibre
+2
+136000.00
+Herts BB
+2
+87000.00
+The customer "Devon" has delivered the most profitable projects, with 3 projects contributing a total profit of £174,400. "Kent Fibre" also has 3 profitable projects, generating £153,000 in total profit. Following them, "IoW Fibre" has 2 profitable projects with a total profit of £136,000, and "Herts BB" has 2 profitable projects totalling £87,000.
+
+DD
+This query is correct in terms of Project revenue and project planned cost. However, actual project cost items including any variables will give a true profit margin figure and as percentage, which can be found in the project cost table and maintain project screen details.
+
+customer_name
+projects_with_
+actual_cost
+profitable_
+project_count
+total_true_
+profit_amount
+average_true_
+profit_percent
+total_planned_
+profit_amount
+total_actual_cost
+total_revenue
+IoW Fibre
+5
+5
+566040.00
+57.20
+249240.00
+367200.00
+933240.00
+Herts BB
+7
+7
+292634.00
+40.64
+187935.00
+400751.00
+693385.00
+Bucks Fibre
+7
+7
+215305.00
+29.72
+205805.00
+480300.00
+695605.00
+Kent Fibre
+3
+3
+102210.00
+30.38
+102210.00
+238000.00
+340210.00
+Beds BB
+2
+2
+47954.00
+35.34
+43254.00
+90300.00
+138254.00
+Exploratory answer (not a certified EZPS metric). Based on projects with recorded actual costs, IoW Fibre has generated the highest total true profit of £566,040 from 5 projects. All five customers in this list, including IoW Fibre, have delivered profitable outcomes for every project where actual costs were tracked. "True profit" is calculated as project revenue minus actual costs. Please note this is an exploratory analysis and not a certified metric.
+
+DD
+The reply is correct and a very good analysis. My question could have been a little better, to obtain the details of the top customer, total revenue and average profit margin, however, the user could ask further questions, such as the next best profit margin customer, or the top 5, and your model would have the information. 
+ 
+
+
+Which project types are most predictable? 
+ProjectTypeID
+average_schedule_deviation_days
+completed_projects_count
+431
+51
+1
+Based on completed projects, Project Type "431" is the most predictable. It shows an average schedule deviation of 51 days. This finding is based on one completed project of this type.
+
+DD
+This query is correct.
+
+project_type
+_id
+total_completed
+_tasks
+on_time_completed
+_tasks
+late_completed
+_tasks
+on_time_completion
+_percent
+raid_risk_
+count
+raid_issue_
+count
+raid_dependency_
+count
+raid_assumption
+_count
+total_raid_items
+431
+13712
+12895
+815
+94.04
+1946
+1575
+1381
+1379
+6281
+Exploratory answer (not a certified EZPS metric). The query returned one project type, ID 431, as the most predictable.
+
+This project type has a high on-time completion rate of 94.04% across 13,712 completed tasks, with 815 tasks finishing late. It also has a significant number of associated risks, issues, dependencies, and assumptions, totaling 6,281 RAID items.
+
+Please note that the project type name was not resolved in this query, and this metric is exploratory, not a certified semantic measure.
+
+DD
+This query is correct.
+
+
+Which project teams demonstrate the highest delivery consistency? 
+ProjectID
+ProjectName
+project_manager_name
+overdue_task
+_count
+threat_to_project
+_task_count
+open_issue_
+count
+open_risk_count
+603
+Batford 10k
+Chancellor
+0
+0
+0
+0
+601
+Alum Bay 19k
+Lawrence Boythorne
+1
+1
+0
+0
+609
+Ashford 12k
+Father Cruncher
+1
+1
+0
+0
+607
+Barnstable 30k
+Jerry Cruncher
+1
+1
+0
+0
+606
+Clovelly 15k
+Jerry Cruncher
+1
+1
+0
+0
+602
+Cowes 8k
+Lawrence Boythorne
+1
+1
+0
+0
+604
+St. Albans 16k
+Chancellor
+1
+1
+0
+0
+610
+Hern Bay 25k
+Father Cruncher
+1
+1
+1
+1
+605
+Mutley 6k
+Jerry Cruncher
+1
+1
+1
+1
+608
+Hawley 6k
+Father Cruncher
+2
+2
+0
+0
+
+The project team for "Batford 10k" demonstrates the highest delivery consistency. This project has no overdue tasks, no tasks threatening the project, and no open issues or risks.
+
+     DD
+Although the reply is correct at the time of the test, it might have been better for me to reframe the question, one for live projects and one for archived projects to provide more insight as follows:
+
+project_manager_name
+total_completed_projects
+on_time_completed_projects
+on_time_delivery_rate_percent
+Lawrence Boythorne
+1
+1
+100.00
+Exploratory answer (not a certified EZPS metric). Lawrence Boythorne demonstrates the highest delivery consistency, completing 100% of his projects on time. He has successfully delivered 1 project on or before its expected completion date. These results are based only on projects that have already been completed.
+DD
+This query is correct.
+
+
+Q1. With all live projects, which project manager and their team demonstrate the highest delivery consistency?
+
+project_manager_name
+total_completed_tasks_in_live_projects
+on_time_completed_tasks_count
+on_time_delivery_percentage
+Father Cruncher
+38
+33
+86.84
+Lawrence Boythorne
+13
+11
+84.62
+Jerry Cruncher
+54
+45
+83.33
+Exploratory answer (not a certified EZPS metric). Based on completed tasks in live projects, **Father Cruncher** demonstrates the highest delivery consistency.
+
+They have completed 33 out of 38 tasks on time, achieving an 86.84% on-time delivery rate. This metric is an exploratory measure of consistency, based on tasks completed within their planned end dates.
+DD
+This query is correct..
+
+
+Q2. Based on closed projects in the archive, which project manager and their team demonstrate the highest delivery consistency? Do not list all their projects, just sum-total the figures by your measuring criteria.
+
+
+project_manager_nametotal_archived_
+projectsprojects_delivered
+_on_timeproject_on_time_
+delivery_percenttotal_tasks_
+completedtasks_completed
+_on_timetask_on_time_
+completion_percenttotal_cost_
+linesquality_compliant
+_cost_linesquality_c
+ompliance_percenton_budget_
+cost_lineson_budget_
+delivery_percentoverall_consistency_
+score_percentLawrence Boythorne6311.593396330797.38582136.213967.2450.60Chancellor6000.003239317497.9931619.352064.5245.47Jerry Cruncher6600.003563322090.37361027.781438.8939.26Father Cruncher6400.003409310591.0829724.14724.1434.84Exploratory answer (not a certified EZPS metric). Based on archived projects, Lawrence Boythorne demonstrates the highest delivery consistency with an overall score of 50.60%. This score is a combined measure of their team's performance across project on-time delivery, task completion, quality compliance, and budget adherence.
+
+Lawrence Boythorne's team completed 97.38% of their 3,396 tasks on time and delivered 67.24% of their 58 cost lines on budget. It's important to note that this overall consistency score is an exploratory metric and not a certified standard.
+
+DD
+This query is correct as expected. The second sentence is the information I was looking for. The user could make further queries, based on the information in your table, which is very good.
+
+
+Which business units achieve the highest rate of milestone success? 
+business_unit_name
+total_milestones
+accepted_milestones
+milestone_success_rate_percent
+Devon
+19
+0
+0E-14
+Herts BB
+12
+0
+0E-14
+IoW Fibre
+12
+0
+0E-14
+Kent Fibre
+12
+0
+0E-14
+The query identified four business units with recorded milestones: Devon, Herts BB, IoW Fibre, and Kent Fibre. However, none of the milestones for these units have been accepted by customers. This results in a 0% milestone success rate for all listed business units. Therefore, based on the current data, no business unit currently shows a positive milestone success rate.
+
+DD
+My question could have been better, as the term business units does not exist, but customers do. The model reply is trying to answer something that is not measured, as in Milestones are not measured on acceptance, they are either met or missed.
+
+customer_name
+milestones_met_count
+milestones_missed_count
+milestones_open_count
+milestone_success_rate
+Devon
+4
+3
+0
+0.57142857142857142857
+Exploratory answer (not a certified EZPS metric). The business unit 'Devon' shows the highest milestone success rate among those with completed milestones, achieving 57.14%. This means Devon has successfully met 4 milestones while missing 3. There are no open milestones currently tracked for Devon in this analysis. Please note that this metric is exploratory and not a certified performance indicator.
+
+ 
+It would be better if I reworked the question as follows:
+Q1. In live projects, which customer has the highest number of milestones met or missed?
+customer_name
+total_met_or_missed_milestones
+Devon
+7
+Exploratory answer (not a certified EZPS metric). For live projects, the customer "Devon" has the highest number of milestones that were planned to be met or missed by today, with a total of 7 such milestones.
+DD
+Although this query is correct, I could have asked a better question, such as: In live projects, which customer has the most milestones, how many are met and how many are missed?
+
+Q2. In live projects, which project manager has the highest number of milestones met or missed?
+
+
+project_manager_name
+milestones_met_count
+milestones_missed_count
+total_met_or_missed_milestones
+Jerry Cruncher
+4
+3
+7
+Exploratory answer (not a certified EZPS metric). Jerry Cruncher has the highest number of milestones that have either been met or missed across live projects, with a total of 7. Of these, 4 milestones were met, and 3 were missed. This metric provides an exploratory view and is not a certified performance indicator.
+DD
+This query is correct. I could have asked a better question, such as: In live projects, which customer has the most milestones, how many are met and how many are missed?
+
+
+
+
+
+
+
+Q3. With all Archive projects, which customer has the highest number of milestones met or missed?
+
+customer_name
+total_met_or_missed_milestones
+Herts BB
+145
+Kent Fibre
+144
+Devon
+122
+Beds BB
+110
+Bucks Fibre
+108
+IoW Fibre
+104
+Highlands
+5
+North Yorkshire
+4
+DD
+This query is correct. I could have asked a better question, such as: In the projects archive, which customer has the most milestones, how many are met and how many are missed? The reply would be the one customer, but more queries on other customer could be asked.
+.
+
+Q4. With all Archived projects, which project manager has the highest number of milestones met or missed? 
+project_manager_name
+total_milestones_met_or_missed
+Lawrence Boythorne
+277
+Chancellor
+223
+Jerry Cruncher
+187
+Father Cruncher
+70
+Exploratory answer (not a certified EZPS metric). For all archived projects, Lawrence Boythorne has the highest number of milestones that have either been met or missed, totaling 277. Chancellor follows with 223 milestones, and Jerry Cruncher with 187. This report focuses on milestones from projects that have been archived.
+
+DD
+This query is correct, however, I could have asked a better question, such as: In the projects archive, which customer has the most milestones, how many are met and how many are missed
+ SHAPE  \* MERGEFORMAT 
+6. Cohort Analysis (Highly Relevant to EZPS)
+You mentioned supplier analysis.
+I agree this is extremely valuable.
+Example Cohorts
+Compare:
+PM vs PM 
+Supplier vs Supplier 
+Customer vs Customer 
+Project Type vs Project Type 
+Region vs Region 
+Team vs Team 
+Example Questions
+Which suppliers perform best on fibre network projects? 
+SupplierName
+SupplierCity
+total_associated_inflight_projects
+fibre_network_project_count
+2 Light Fibre 
+St Albans
+0
+0
+Broken Arrow
+St Albans
+0
+0
+CW Plant
+St Albans
+0
+0
+Fixed IT
+St Albans
+0
+0
+Hot Fibre
+St Albans
+0
+0
+Plant 1
+St Albans
+0
+0
+Pressed Gang
+St Albans
+0
+0
+Test Supplier
+St Albans
+0
+0
+Top Team
+St Albans
+0
+0
+The query returned 9 suppliers. However, none of these suppliers are currently associated with any inflight projects, including fibre network projects.
+
+Based on the current data, it is not possible to identify which suppliers perform best on fibre network projects, as no such projects are linked to any of the listed suppliers.
+
+DD
+As these live projects are too early in their lifecycle, there are no suppliers to measure for this reply, so the reply is correct. It might be better for me to revise the question as follows:
+
+Exploratory answer (not a certified EZPS metric). The query did not return any suppliers matching the criteria for fibre network projects. This means there are no records of suppliers with associated cost lines on fibre projects that meet the performance metrics calculated by this query.
+
+It's possible that there are no fibre projects with supplier cost data, or no suppliers have completed work on such projects yet. This analysis is exploratory and not based on a certified performance metric.
+
+
+Q1. Based on inflight projects, which supplier performed best, based on the Quality assurance criteria of timely delivery, cost variation, quantity delivered, specification met, and ……………….
+
+he query did not return any results for suppliers on inflight projects based on the specified quality assurance criteria.
+
+This means no project cost lines were found that matched the filters for active, inflight projects within your organization. The query focused on failures related to specification, defects, and quantity delivered, and did not include timely delivery or cost variation in its output.
+
+DD
+Understood.
+
+
+Q2. Based on all archived projects, which supplier performed best, based on the Quality assurance criteria of timely delivery, cost variation, quantity delivered, specification met, and ……………….
+
+SupplierID
+SupplierName
+cost_line_count
+qa_failure_line_count
+34
+MCS Cabling
+10
+10
+101
+Split Fibre
+16
+9
+120
+Top Team
+10
+8
+35
+Fibre Light
+12
+7
+41
+Chamber Force
+6
+6
+39
+Optical Illusion
+7
+6
+104
+Press Gang
+10
+6
+40
+Quarry Men
+10
+6
+38
+Terminal One
+6
+6
+37
+Trust One
+9
+6
+103
+Blind Faith
+7
+5
+102
+Bust One
+6
+5
+119
+CW Plant
+4
+4
+114
+Hot Fibre
+12
+4
+117
+Broken Arrow
+3
+3
+118
+Plant 1
+5
+3
+1152 Light Fibre 
+2
+2
+36
+One Hire
+4
+2
+116
+Fixed IT
+4
+1
+121
+Pressed Gang
+1
+1
+For archived projects, **Fixed IT** performed best based on the available quality assurance data. They had only 1 QA failure out of 4 cost lines, meaning 75% of their deliveries met specifications, were defect-free, and had the correct quantity.
+
+The query focused on these specific quality criteria. However, the results did not include information on timely delivery or cost variation, which were also part of your original request.
+
+DD
+The reply is correct (the first paragraph “Fixed IT”), and comprehensive (the table analysis), which is good. 
+
+Which suppliers perform best by region? 
+The query found 10 active projects that do not have a supplier ID assigned.
+
+However, the available data does not include supplier names, regional information, or specific performance metrics like whether specifications were met or if there were defects. Therefore, it's not possible to determine which suppliers perform best by region with the current information.
+DD
+This reply is correct on its assessment. The live projects are too early in their lifecycle, and not yet at the procurement build stage, for the model to obtain data for this query. There is also no reference to region in the database. The question could have been better as follows:
+Q1. In live projects, based on the quality delivery performance measurements, which suppliers perform best by Project manager?
+The query for supplier quality performance on live projects returned no matching records. This means there are no project cost lines with associated supplier and project manager data that meet the criteria for live projects in the current database scope.
+DD
+Understood.
+
+
+Q2. With all Archived projects, based on the quality delivery performance measurements which suppliers perform best by Project manager?
+
+project_manager_name
+SupplierID
+SupplierName
+total_cost_line_count
+fully_compliant_line_count
+on_time_delivery_line_count
+on_budget_line_count
+overall_quality_percent
+Jerry Cruncher
+35
+Fibre Light
+2
+2
+2
+2
+100.00
+Father Cruncher
+36
+One Hire
+2
+1
+2
+1
+80.00
+Jerry Cruncher
+37
+Trust One
+1
+1
+1
+0
+80.00
+Lawrence Boythorne
+36
+One Hire
+1
+1
+1
+0
+80.00
+Lawrence Boythorne
+116
+Fixed IT
+4
+3
+3
+2
+77.78
+Lawrence Boythorne
+114
+Hot Fibre
+10
+7
+8
+6
+76.09
+Lawrence Boythorne
+40
+Quarry Men
+4
+2
+2
+4
+66.67
+Chancellor
+40
+Quarry Men
+2
+1
+1
+2
+66.67
+Jerry Cruncher
+104
+Press Gang
+3
+2
+2
+1
+64.29
+Chancellor
+114
+Hot Fibre
+2
+1
+1
+1
+62.50
+Lawrence Boythorne
+35
+Fibre Light
+8
+3
+3
+8
+57.14
+Lawrence Boythorne
+118
+Plant 1
+4
+2
+2
+1
+56.25
+Chancellor
+101
+Split Fibre
+4
+2
+2
+2
+55.56
+Chancellor
+103
+Blind Faith
+2
+1
+1
+1
+55.56
+Chancellor
+102
+Bust One
+2
+1
+1
+1
+55.56
+Jerry Cruncher
+103
+Blind Faith
+2
+1
+1
+1
+55.56
+Father Cruncher
+104
+Press Gang
+5
+2
+2
+2
+52.17
+Jerry Cruncher
+101
+Split Fibre
+4
+2
+2
+1
+50.00
+Jerry Cruncher
+40
+Quarry Men
+4
+1
+2
+2
+50.00
+Jerry Cruncher
+39
+Optical Illusion
+4
+1
+0
+3
+44.44
+Lawrence Boythorne
+37
+Trust One
+5
+1
+1
+5
+42.86
+Lawrence Boythorne
+120
+Top Team
+8
+2
+2
+2
+35.71
+Father Cruncher
+101
+Split Fibre
+8
+3
+0
+1
+33.33
+Father Cruncher
+37
+Trust One
+2
+1
+0
+0
+33.33
+Chancellor
+104
+Press Gang
+2
+0
+0
+1
+33.33
+Lawrence Boythorne
+41
+Chamber Force
+4
+0
+0
+4
+25.00
+Lawrence Boythorne
+39
+Optical Illusion
+2
+0
+0
+2
+25.00
+Lawrence Boythorne
+38
+Terminal One
+2
+0
+0
+2
+25.00
+Chancellor
+41
+Chamber Force
+1
+0
+0
+1
+25.00
+Chancellor
+36
+One Hire
+1
+0
+0
+1
+25.00
+Chancellor
+39
+Optical Illusion
+1
+0
+0
+1
+25.00
+Chancellor
+38
+Terminal One
+1
+0
+0
+1
+25.00
+Chancellor
+37
+Trust One
+1
+0
+0
+1
+25.00
+Lawrence Boythorne
+34
+MCS Cabling
+1
+0
+0
+1
+25.00
+Chancellor
+34
+MCS Cabling
+5
+0
+0
+4
+20.00
+Father Cruncher
+103
+Blind Faith
+3
+0
+0
+0
+15.38
+Father Cruncher
+102
+Bust One
+3
+0
+0
+0
+15.38
+Father Cruncher
+35
+Fibre Light
+2
+0
+0
+1
+12.50
+Jerry Cruncher
+38
+Terminal One
+2
+0
+0
+1
+12.50
+Chancellor
+119
+CW Plant
+1
+0
+0
+0
+0.00
+Chancellor
+118
+Plant 1
+1
+0
+0
+0
+0.00
+Chancellor
+120
+Top Team
+2
+0
+0
+0
+0.00
+Father Cruncher
+41
+Chamber Force
+1
+0
+0
+0
+0.00
+Father Cruncher
+38
+Terminal One
+1
+0
+0
+0
+0.00
+Jerry Cruncher1152 Light Fibre 
+2
+0
+0
+0
+0.00
+Jerry Cruncher
+117
+Broken Arrow
+3
+0
+0
+0
+0.00
+Jerry Cruncher
+102
+Bust One
+1
+0
+0
+0
+0.00
+Jerry Cruncher
+34
+MCS Cabling
+4
+0
+0
+0
+0.00
+Jerry Cruncher
+121
+Pressed Gang
+1
+0
+0
+0
+0.00
+Lawrence Boythorne
+119
+CW Plant
+3
+0
+0
+0
+0.00
+For archived projects, Jerry Cruncher's top-performing supplier is **Fibre Light**, achieving a 100% overall quality rate across 2 cost lines, meaning all items were fully compliant, delivered on time, and within budget.
+
+Other project managers and their best suppliers include:
+*   **Father Cruncher** with **One Hire**, at 80% overall quality for 2 cost lines.
+*   **Lawrence Boythorne** also with **One Hire**, at 80% overall quality for 1 cost line.
+*   **Chancellor** with **Quarry Men**, at 66.67% overall quality for 2 cost lines.
+
+The overall quality percentage considers whether items met specifications, were defect-free, delivered in the correct quantity, arrived on time, and stayed within budget.
+
+DD
+The reply is correct. However, I could have asked a better question, such as: 
+In the projects archive, based on the quality delivery performance measurements which supplier perform best by Project manager?
+The reply is to obtain one project manager name, one supplier name, percentage of overall quality, and the number of cost lines. 
+
+
+Which suppliers deliver the highest profitability? 
+The query did not return any suppliers with associated project profit. This means no active, non-archived projects linked to a supplier within the specified organization had a calculated profit (Revenue minus Actual Budget Spend).
+DD
+This reply is correct on its assessment as all live projects were too early in their lifecycle to obtain this information. The question could be better as follows:
+
+SupplierID
+SupplierName
+total_budget_committed
+total_actual_spend
+total_variance_against_budget
+variance_percentage_of_budget
+104
+Press Gang
+163200.00
+173450.00
+10250.00
+-6.280637
+101
+Split Fibre
+156550.00
+163650.00
+7100.00
+-4.535292
+40
+Quarry Men
+223600.00
+229700.00
+6100.00
+-2.728085
+102
+Bust One
+62500.00
+66500.00
+4000.00
+-6.400000
+103
+Blind Faith
+59350.00
+61350.00
+2000.00
+-3.369839
+41
+Chamber Force
+52100.00
+54100.00
+2000.00
+-3.838771
+118
+Plant 1
+71000.00
+72000.00
+1000.00
+-1.408450
+39
+Optical Illusion
+59400.00
+60200.00
+800.00
+-1.346801
+37
+Trust One
+77300.00
+78050.00
+750.00
+-0.970245
+34
+MCS Cabling
+60300.00
+60851.00
+551.00
+-0.913764
+38
+Terminal One
+32800.00
+33100.00
+300.00
+-0.914634
+35
+Fibre Light
+113350.00
+113400.00
+50.00
+-0.044111
+120
+Top Team
+8500.00
+8500.00
+0.00
+0.000000
+36
+One Hire
+48500.00
+48400.00
+-100.00
+0.206185
+116
+Fixed IT
+48000.00
+47500.00
+-500.00
+1.041666
+114
+Hot Fibre
+183500.00
+182800.00
+-700.00
+0.381471
+Exploratory answer (not a certified EZPS metric). The query results are ordered to show suppliers with the largest *overspend* first. For example, "Press Gang" overspent their budget by £10,250, which is 6.28% over their committed budget.
+
+To identify suppliers delivering the "highest profitability" (meaning they helped projects stay *under* budget), we need to look for negative variance values.
+
+Based on this, the suppliers who came in under budget are:
+*   **Fixed IT** delivered the highest percentage saving, coming in 1.04% under budget (an underspend of £500).
+*   **Hot Fibre** achieved the largest absolute saving, coming in £700 under budget (a 0.38% saving).
+*   **One Hire** also contributed to profitability by coming in £100 under budget (a 0.21% saving).
+
+Please note that this analysis is exploratory and not based on a certified semantic metric for supplier profitability.
+
+DD
+As you mentioned, I could have asked a better question, such as: For the current live projects, which supplier has the least variable costs? 
+
+Q1. In all live projects, the contain which supplier delivers the highest profitability?
+
+Exploratory answer (not a certified EZPS metric). No actual supplier profitability data was found for live projects. This is because no actual costs have been recorded for suppliers on the 3 live projects currently in progress.
+
+To determine supplier profitability, the system requires actual spend data to be recorded against supplier cost lines. This data is often sparse for projects that are still ongoing. You might consider reviewing archived projects for historical supplier profitability, or examining planned profitability if actuals are not yet available.
+
+DD
+Your last paragraph above is partially correct, as my question is still not quite right (I should not be using the word “profitability” in the query). The question should be: 
+“Of the live projects, which supplier is most under project line items cost?” 
+The calculation is by supplier, for all live projects - sum-total all line items by budget, minus all actual costs. The supplier will be over or under the budget. 
+It could be no supplier is under budget. If that is the case, the supplier least over budget is the supplier we are looking for. The supplier name, total line-item budget, total line item spend, under or over budget calculation as a figure or a percentage. If there are no live projects at the build and line item cost phase, the application can state – “no projects have actual costs at this stage”. 
+
+
+Q2. With all archived projects, which supplier has delivered the highest profitability?
+
+SupplierID
+SupplierName
+total_project_revenue_ex_vat
+total_actual_cost
+true_profit
+true_profit_percent
+101
+Split Fibre
+1758960.00
+163650.00
+1595310.00
+90.70
+114
+Hot Fibre
+1537000.00
+182800.00
+1354200.00
+88.11
+35
+Fibre Light
+1336184.00
+113400.00
+1222784.00
+91.51
+104
+Press Gang
+1113480.00
+173450.00
+940030.00
+84.42
+40
+Quarry Men
+1116682.00
+229700.00
+886982.00
+79.43
+37
+Trust One
+841507.00
+78050.00
+763457.00
+90.72
+34
+MCS Cabling
+805364.00
+60851.00
+744513.00
+92.44
+103
+Blind Faith
+763480.00
+61350.00
+702130.00
+91.96
+39
+Optical Illusion
+758400.00
+60200.00
+698200.00
+92.06
+102
+Bust One
+641980.00
+66500.00
+575480.00
+89.64
+38
+Terminal One
+467111.00
+33100.00
+434011.00
+92.91
+41
+Chamber Force
+476507.00
+54100.00
+422407.00
+88.65
+118
+Plant 1
+484000.00
+72000.00
+412000.00
+85.12
+36
+One Hire
+391060.00
+48400.00
+342660.00
+87.62
+116
+Fixed IT
+227000.00
+47500.00
+179500.00
+79.07
+120
+Top Team
+132000.00
+8500.00
+123500.00
+93.56
+Exploratory answer (not a certified EZPS metric). For archived projects, **Split Fibre** delivered the highest profitability, generating £1,595,310 in true profit, which represents a 90.70% profit margin.
+
+This analysis is based on an exploratory metric and is not a certified semantic measure of profitability.
+
+DD
+My question is not quite right (I should not be using the word “profitability” in the query). The question should be: 
+“Of the archive projects, which supplier is most under project line items cost?” 
+The calculation is by supplier, for all archived projects - sum-total all line items budget, minus all actual line item costs. The supplier will be over or under the budget. 
+It could be no supplier is under budget. If that is the case, the supplier least over budget is the supplier we are looking for. The supplier name, total line item budget, total line item spend, under or over budget calculation, either a figure or a percentage. 
+
+
+Which project managers perform best on high-value projects? 
+project_manager_name
+total_completed_projects
+on_time_completed_projects
+on_time_completion_percentage
+total_revenue_from_completed_projects
+Lawrence Boythorne
+1
+1
+100.0000000000000
+85000.00
+
+Based on completed high-value projects, Lawrence Boythorne is the top performer. He has successfully completed one project, delivering it on time. This project also generated £85,000 in revenue.
+
+DD
+I am not sure this reply is correct, as it refers to one project only. Perhaps the question could have been better as follows:
+
+project_
+manager_id
+project_manager
+_name
+archived_total_high_
+value_revenue_ex_vat
+archived_on_time_
+completion_rate_percent
+inflight_total_high_
+value_revenue_ex_vat
+inflight_overdue_
+task_count
+inflight_threat_to_
+project_task_count
+inflight_open_
+risk_count
+inflight_open_
+issue_count
+405
+Lawrence Boythorne
+85000.00
+100.00
+80000.00
+0
+0
+0
+0
+406
+Jerry Cruncher
+0.00
+0.00
+487000.00
+0
+0
+0
+0
+407
+Father Cruncher
+0.00
+0.00
+405000.00
+1
+1
+0
+0
+Exploratory answer (not a certified EZPS metric). Lawrence Boythorne shows strong performance on high-value projects, having completed all £85,000 of his archived high-value projects on time. He also has no overdue tasks, threats, risks, or issues on his current £80,000 worth of inflight high-value projects. Jerry Cruncher manages the highest value of inflight projects at £487,000, also with no current issues, but his historical performance on high-value projects is not available in this data. Father Cruncher has £405,000 in inflight high-value projects, but these include one overdue task and one task threatening the project. Please note this is an exploratory metric and not a certified performance indicator.
+
+Q1. With all archived projects, which project manager performed best on high value projects?
+
+project_manager_nametotal_high_value_
+archived_projectson_time_completed_
+projects_counton_time_completion
+_rate_percenttotal_revenue_
+ex_vattotal_actual_
+budget_spendtotal_actual_
+profitaverage_profit
+_margin_percenttotal_qa_failure
+_cost_linestotal_project_
+cost_linesoverall_qa_success
+_rate_percentLawrence Boythorne6311.5919637657.00nullnullnull375836.21Chancellor6000.0018104377.00nullnullnull253119.35Father Cruncher6400.0017741536.00nullnullnull222924.14Jerry Cruncher6600.0018943323.00nullnullnull263627.78Exploratory answer (not a certified EZPS metric). Lawrence Boythorne is identified as the top performer for high-value archived projects. He completed 1 out of 63 projects on time, resulting in an on-time completion rate of 1.59%.
+
+The query could not calculate actual budget spend or profit margins for any project manager, so the ranking relies solely on the on-time completion rate. All managers also show low overall QA success rates, with Lawrence Boythorne at 36.21%. This analysis is exploratory and not based on a certified metric.
+
+DD
+I could have asked a better question, such as: 
+“Which project manager has the best record for completing projects on time?”
+I would expect the answer to be a look up in the project archive, to find the project manager name, the number of projects run, and the number of projects completed on time.
+
+
+“Which project manager has the best record for completing projects within budget?”
+
+I would expect the answer if possible, to be a look up in the project archive, to find the project manager name, the number of projects run, the sum-total of all projects budget, the sum-total cost of those projects, and an under or over budget calculation, either a figure or a percentage. 
+
+
+
+
+Which project managers perform best during Build phase activities? 
+project_manager_name
+total_build_
+tasks_managed
+completed_build
+_tasks_managed
+overdue_build
+_tasks_managed
+threat_build_
+tasks_managed
+completion_percentage
+_build_phase
+overdue_percentage
+_build_phase
+threat_percentage_build_phase
+Lawrence Boythorne
+20
+0
+0
+0
+0E-14
+0E-14
+0E-14
+Father Cruncher
+30
+0
+0
+0
+0E-14
+0E-14
+0E-14
+Jerry Cruncher
+34
+0
+0
+0
+0E-14
+0E-14
+0E-14
+Chancellor
+20
+0
+0
+0
+0E-14
+0E-14
+0E-14
+The query identified four project managers who oversee tasks in the 'Build' phase for live projects.
+
+However, for all these project managers—Lawrence Boythorne, Father Cruncher, Jerry Cruncher, and Chancellor—the results show no completed, overdue, or threatened tasks within the 'Build' phase. This means that based on the current data, it is not possible to determine who performs "best" as no performance metrics (completion, overdue, or threat percentages) are recorded above zero for any of them.
+DD
+This reply is correct, as at the time of the query, no projects were in the build phase. The question could be better as follows:
+Q1. Of current live projects, which project manager performs best?
+
+project_manager_name
+live_projects_
+managed
+overdue_task
+_count
+threat_to_project
+_task_count
+open_risk
+_count
+open_issue
+_count
+open_dependency
+_count
+Lawrence Boythorne
+1
+0
+0
+0
+0
+0
+Jerry Cruncher
+1
+0
+0
+0
+0
+0
+Father Cruncher
+1
+1
+1
+0
+0
+0
+
+Exploratory answer (not a certified EZPS metric). Based on the current live projects, Lawrence Boythorne and Jerry Cruncher are performing best.
+
+Both project managers are each managing one live project and have no overdue tasks, no tasks threatening their projects, and no open risks, issues, or dependencies. Father Cruncher, in comparison, has one overdue task and one task threatening his project.
+
+Please note that this assessment is based on the available data and is an exploratory finding, not a certified performance metric.
+
+DD
+This query is about managing suppliers, construction teams, material logistics and sites.
+I could have asked a better question here, such as: 
+“Which project manager has the best track record (archive query), for delivering project build phase on time?”
+The query is looking for a project manager name, all projects associated with the project manager, the number of tasks, the number of tasks on time, the number of build phases closed on time, the number of build phase closed late, as a number or a percentage. 
+
+Q2. With all archived projects, which project manager performance best? 
+project_manager_nametotal_archived_projects_managedprojects_completed_on_timeon_time_completion_rate_percentprojects_completed_on_budgeton_budget_completion_rate_percenttotal_cost_lines_processedcost_lines_spec_metcost_lines_defect_freecost_lines_quantity_metcost_lines_on_time_deliverycost_lines_on_budgetoverall_cost_line_quality_percentLawrence Boythorne6311.5900.0058212121223951.67Jerry Cruncher6600.0000.0036121210101438.67Chancellor6000.0000.003177662036.51Father Cruncher6400.0000.00291011104732.81Exploratory answer (not a certified EZPS metric). Based on the analysis of archived projects, Lawrence Boythorne shows the best performance with an overall cost line quality of 51.67%. He managed 63 archived projects, completing one project on time (1.59%) and delivering 39 cost lines on budget out of 58 processed. Other project managers in this dataset did not complete any projects on time or on budget, and had lower overall cost line quality percentages.
+
+Please note that this analysis is exploratory and not based on a certified semantic metric.
+
+DD
+I could have asked a better question here, such as: 
+“Which project manager has the best track record (archive query), for delivering project build phase on time?”
+The query is looking for a project manager name, all projects associated with the project manager, the number of tasks, the number of tasks on time, the number of build phases closed on time, the number of build phase closed late, as a number or a percentage. 
+
+
+
+Which project size types produce the highest project margins? 
+ProjectTypeID
+project_count
+average_project_margin
+431
+10
+1.0000000000000000000
+The project type with ID 431 currently shows the highest average project margin.
+
+This project type has an average margin of 100% across 10 projects. This indicates that for these projects, the revenue matches the profit, suggesting no actual budget spend was recorded against them.
+DD 
+Based on the ten live projects, this reply is correct, as there are no project costs to any of the live projects at the time of the query. The question could have been better as follows:
+Q1. Of current live projects, which project types produce the highest project margins?
+ProjectTypeID
+project_
+count
+total_revenue
+_ex_vat
+total_planned
+_budget
+total_planned_
+profit_margin
+average_planned_
+profit_margin
+projects_with_actual
+_spend_count
+total_actual
+_budget_spend
+
+
+431
+3
+972000.00
+774000.00
+198000.00
+66000.000000
+0
+0.00
+
+
+Exploratory answer (not a certified EZPS metric). Of the live projects analyzed, Project Type 431 currently shows the highest planned profit margin. This type includes 3 projects with an average planned profit margin of £66,000.
+
+However, no actual spend data has been recorded for these projects, so actual profit margins cannot be determined. This means the ranking is based solely on planned figures, and actual financial performance may differ.
+
+
+Q2. In the project archive, which project type produces the highest project margins?
+
+project_type_name
+archived_project_count
+total_revenue_ex_vat
+total_actual_spend
+total_project_margin
+average_project_margin_percent
+Project Type 1
+253
+74426893.00
+1576551.00
+72850342.00
+97.881745
+Exploratory answer (not a certified EZPS metric). Based on the archived projects with recorded revenue and costs, "Project Type 1" shows the highest average project margin at 97.88%. This project type accounts for 253 archived projects, generating a total revenue of £74,426,893 with total actual spend of £1,576,551, resulting in a total project margin of £72,850,342. This finding is exploratory and not based on a certified metric.
+
+DD
+This answer and calculation is correct. However, many (test), projects in the archive have no project spend, which makes the project revenue, budget and project margin figures not true. Nothing to change on this query.  
+
+
+Which project types generate the most delivery delays? 
+ProjectTypeID
+total_overdue_tasks
+total_threat_to_project_tasks
+total_delivery_delays
+431
+10
+10
+20
+The project type with ID 431 currently has the most delivery delays, totalling 20 tasks. These delays are made up of 10 tasks that are overdue and 10 tasks that are identified as a threat to the project's progress.
+DD
+Although this reply is correct, what we are seeking is a specific project name or ID.
+Q1. Which live project has generated the most task delivery delays?
+ProjectID
+ProjectName
+delayed_task_count
+610
+Hern Bay 25k
+1
+
+Exploratory answer (not a certified EZPS metric). The live project with the most task delivery delays is 'Hern Bay 25k', which currently has 1 delayed task. This indicates that one task in this project has started but is not yet completed, despite its planned end date having passed. This metric provides an exploratory view of task delays across active projects.
+
+DD
+I could have asked a better question, such as: “Which live project has the most delivery delays?”
+If no live projects are at the build phase, with supplier line items entered, the application can reply with, or words such as: “There are no delivery items for delivery at this stage”.
+If one or more live project is at the build phase or has supplier line items ordered (one or more long lead line item can be ordered prior to the build phase, such as fibre), the application can reply with, the project name, and the number of line items with a delay. Further queries by the user, could ask for the supplier(s), involved, and possibly dates.
+
+
+Q2. In the project archive, which closed project had the most task delivery delays?
+
+ProjectID
+ProjectName
+delayed_task_count
+253
+Woodend 4k
+21
+Exploratory answer (not a certified EZPS metric). In the project archive, the "Woodend 4k" project had the most task delivery delays, with 21 tasks completed after their planned end date.
+
+DD
+Same query for historical projects in the archive. “Which archive project had the most delivery delays?”
+The application can reply with, the project name, and the number of line items with a delay. Further queries by the user, could ask for the supplier(s), involved, and possibly dates.
+
+
+
+
+
+Which teams generate the lowest defect rates? 
+DepartmentID
+total_tasks_owned_by_team
+total_issues_linked_to_team_tasks
+defect_rate_percentage
+1
+502
+22
+4.38247011952191
+3
+36
+6
+16.66666666666666
+Department "1" has the lowest defect rate at 4.38%. This rate is calculated as the percentage of issues linked to tasks owned by the team, relative to their total tasks. Department "3" has a higher defect rate of 16.67%.
+DD
+The query, which team generate the lowest defect rates, does not seem specific enough. Perhaps the query could be better as follows:
+Q1. Which project manager and team, generate the lowest defect rates of current live projects?
+The query returned no results. This means that for current live projects, no suppliers had cost lines with quality assurance failures (or any cost lines at all) under the specified filters.
+
+Please note that this query was designed to identify suppliers, not project managers or teams, so it would not have provided information on project manager or team defect rates.
+
+DD
+I could have asked a better question here, such as: “With open or live projects, which project manager has the lowest amount of supplier delivery defects?”
+
+If possible, the query is looking for a project manager name, the number of projects, category (Cabling, Material), the number of line-items, the number of (cabling and material), line-items with a defect, and a percentage. 
+
+
+Q2. Which project manager and team, generate the lowest defects rate of all archived projects? 
+project_manager_name
+total_cost_lines
+qa_failure_lines
+qa_failure_rate_percent
+Lawrence Boythorne
+58
+37
+63.79
+Jerry Cruncher
+36
+26
+72.22
+Father Cruncher
+29
+22
+75.86
+Chancellor
+31
+25
+80.65
+Exploratory answer (not a certified EZPS metric). Among archived projects, Lawrence Boythorne's projects show the lowest QA failure rate at 63.79%. This rate is calculated from project cost lines where specifications, defect-free status, or quantity requirements were not met. His projects had 37 QA failures out of 58 total cost lines. Other project managers had higher failure rates, ranging from 72.22% to 80.65%.
+
+DD
+I could have asked a better question here, such as: “With open or live projects, which project manager has the lowest amount of supplier delivery defects?” The query could also ask for “Specification met” or “Quantity met”.
+
+If possible, the query is looking for a project manager name, the number of projects, category (Cabling, Material), the number of line-items, the number of (cabling and material), line-items with a defect, and a percentage. 
+
+
+
+Which suppliers generate the lowest rework costs? 
+SupplierName
+total_rework_cost
+Hot Fibre
+5000.00
+The supplier with the lowest recorded rework costs is Hot Fibre, with a total of $5,000. This is the only supplier for whom rework costs were found in the system.
+DD
+The reply maybe correct. However, the question could be better as follows:
+Q1. In open projects, which supplier generates the lowest rework cost?
+Exploratory answer (not a certified EZPS metric). The query found no suppliers with recorded rework costs on open projects for your organization.
+
+This means that under the applied filters (open projects, quality failures in specification, defect-free status, or quantity met, and an associated actual cost), no matching records were returned.
+
+DD
+This is not a good query from me, as the application does not measure rework. 
+
+Q2. With all archived projects, which supplier generated the lowest rework cost?
+SupplierID
+SupplierName
+total_rework_cost
+rework_cost_line_count
+1152 Light Fibre 
+0.00
+2
+117
+Broken Arrow
+0.00
+3
+119
+CW Plant
+0.00
+4
+116
+Fixed IT
+0.00
+1
+118
+Plant 1
+0.00
+3
+121
+Pressed Gang
+0.00
+1
+120
+Top Team
+0.00
+8
+114
+Hot Fibre
+5000.00
+4
+36
+One Hire
+10500.00
+2
+38
+Terminal One
+33100.00
+6
+37
+Trust One
+37350.00
+6
+103
+Blind Faith
+40550.00
+5
+39
+Optical Illusion
+44200.00
+6
+102
+Bust One
+51500.00
+5
+41
+Chamber Force
+54100.00
+6
+35
+Fibre Light
+60400.00
+7
+34
+MCS Cabling
+60851.00
+10
+101
+Split Fibre
+93750.00
+9
+104
+Press Gang
+124950.00
+6
+40
+Quarry Men
+125800.00
+6
+Exploratory answer (not a certified EZPS metric). For archived projects, several suppliers recorded the lowest rework cost of £0.00. These include 2 Light Fibre (2 rework cost lines), Broken Arrow (3 lines), CW Plant (4 lines), Fixed IT (1 line), Plant 1 (3 lines), Pressed Gang (1 line), and Top Team (8 lines).
+
+This "rework cost" reflects actual costs associated with project cost lines that had quality issues, such as specifications not met, defects, or incorrect quantities. Please note that this metric is exploratory and not a certified performance indicator.
+DD
+This is not a good query from me, as the application does not measure rework. 
+
+
+Which project types generate the highest governance maturity scores? 
+ProjectTypeID
+project_count
+total_overdue
+_tasks
+total_threat_to
+_project_tasks
+total_open_issues
+total_open_risks
+combined_governance
+_problems_score
+431
+10
+10
+10
+2
+2
+24
+Project Type 431 currently shows the highest governance maturity, with a combined problem score of 24 across 10 projects. This score is derived from 10 overdue tasks, 10 tasks threatening the project, 2 open issues, and 2 open risks. A lower score indicates better governance maturity.
+DD
+This reply is correct at the time of the model test.
+ProjectTypeID
+total_open_risks
+total_open_issues
+total_overdue_tasks
+total_threat_tasks
+governance_score
+431
+0
+0
+1
+1
+2
+Exploratory answer (not a certified EZPS metric). The query returned one project type, '431', with a governance score of 2. This score is a sum of open risks, issues, and overdue or threat tasks, meaning a lower score indicates higher governance maturity.
+
+Project Type 431 currently shows the highest governance maturity, with a score of 2. This score is composed of 0 open risks, 0 open issues, 1 overdue task, and 1 task identified as a threat to the project.
+
+Please note that this metric is exploratory and only one project type was returned by the query.
+DD
+Although the application has plenty of compliance and governance in its framework, this is not a good query from me, as the application does not have a governance metric performance calculation. No more to query on this one for now. 
+
+
+ SHAPE  \* MERGEFORMAT 
+7. Predictive Scoring (The Future Goldmine)
+This is where I think the biggest commercial value sits.
+Example Questions
+What is the probability this project will complete on time? 
+ProjectIDProjectNameproject_rag_statusproject_start_dateproject_planned_
+completion_dateproject_expected_
+completion_dateproject_predicted_
+completion_dateproject_actual_
+completion_dateopen_issue_countopen_risk_countoverdue_task_countthreat_to_project_task_countproject_found_in_organization601Alum Bay 19k320.03.202601.07.202604.09.202624.06.2026null00111The 'Alum Bay 19k' project is currently marked as Red, indicating it is delayed or critical. It has one overdue task and another task threatening its progress. While the project was planned to complete by July 1, 2026, its expected completion date is now September 4, 2026. Based on these factors, the project is unlikely to finish on its original planned schedule.
+DD
+With projects so early in their lifecycle, this query is a challenge for the model to get close to a prediction. It might help if I explain how the current project baseline and algorithm works. In the example of project Alum Bay, is as follows:
+A project has a start date, in this example: 20.03.2026
+Each project template type has a list of tasks, each with a duration in days, for each project phase. This is the project plan sum-total based on weekly calendar working days to provide a planned project completion date. This would be 01.07.2026.
+The customer commit date is the Handover date agreed with the customer. This date is always agreed to be a date after the customer acceptance task date, by at least two to four weeks, which allows the project to have a certain amount of slippage, and still be delivered on time. In this example, the date is: 04.09.2026.
+A projects current predicted completion date, in the application, is an algorithm, based on the project plan tasks durations completions variables. So, for example, if the project tasks in the initiation phase complete 5 working days later than planned, the initiate phase will close 5 days late. Those 5 extra days are added to the duration of the remaining 5 phases, to give a new predicted completion date. However, if in the next phase, the plan phase, the tasks are completed six days earlier, the plan phase quality gate closed six days earlier, and now the remaining 4 phases have 6 day removed from the predicted project completion date, which means the project is expected to complete one day earlier. This variable can go back wards and forward in duration for the predicted completion date as actual tasks and project phases quality gates are completed. The earlier in the project lifecycle, the more challenging it is for the model to predict if a project will complete on time. 
+An alternative way to use the model, is to compare other projects using the same template as the Alum Bay project, the project manager performance on similar projects, as in timely Task completion and their variable, and how many of the project completed on time, or an average of their completion variables. For example, if the project manager had 10 similar projects, where 5 completed on time, and 5 were late by one day or more, the same project manager would have a 50% chance of completing Alum Bay on time. 
+You may well have other ways for the model to calculate the probability that a project will complete on time?
+
+Q:What is the probability Alum Bay 19k will complete on time?
+ProjectID
+ProjectName
+project_rag
+project_start_date
+planned_completion_date
+customer_commit_date
+predicted_completion_date
+predicted_vs_customer_commit_status
+project_manager_name
+pm_archive_on_time_rate_percent
+601
+Alum Bay 19k
+3
+2026-03-20
+2026-07-01
+2026-09-04
+2026-06-29
+Predicted on/before customer commit
+Lawrence Boythorne
+100.00
+Exploratory answer (not a certified EZPS metric). The project 'Alum Bay 19k' is currently predicted to complete by June 29, 2026, which is ahead of its customer commitment date of September 4, 2026. Despite the project being flagged as Red (Rag 3), this indicates a positive forecast for meeting the customer deadline. Project Manager Lawrence Boythorne has a strong historical record, having completed 100% of their past archived projects on time.
+DD
+The reply above makes a strong case that the project will be completed on time.
+
+
+What is the probability this milestone will be achieved? 
+In general- Based on the data for 55 milestones across several projects, none of them have been accepted by the customer yet. A significant number of these milestones are already past their scheduled date and remain unaccepted. Most milestones still have at least one incomplete task associated with them. While there are no open risks, issues, or dependencies directly linked to these milestone tasks, the current status suggests that many milestones are either delayed or face challenges in being achieved on time.
+
+Contract Framework Signed-
+MilestoneIDMilestoneNameMilestoneDateIsCustomer
+AcceptedProjectIDProjectNameProject
+Thresholdincomplete_
+tasks_countoverdue_
+tasks_countthreat_to_project
+_tasks_countopen_risks
+_countopen_issues
+_countopen_dependencies_countopen_assumptions_count10463Contract Framework Signed02.03.2023false258Brook End 8k2000000010424Contract Framework Signed22.02.2023false247Desale 8k3000000010455Contract Framework Signed08.02.2023false251Gibraltar 5k3000000010450Contract Framework Signed03.03.2023false255Mentmore 4k3000000010410Contract Framework signed20.03.2023false249Newport 7k2000000010442Contract Framework Signed01.03.2023false252Oakley 5k2000000010406Contract Framework signed15.02.2023false246Stanford 6k2000000010436Contract Framework Signed15.02.2023false250Upton 3k2000000010419Contract Framework signed15.02.2023false245Ware 4k2000000010459Contract Framework Signed01.03.2023false253Woodend 4k3000000010428Contract Framework Signed15.03.2023false248Wootton 6k30000000The query found 11 projects that have a "Contract Framework Signed" milestone.
+
+For all these projects, the milestone's planned date was in February or March 2023, which is in the past. None of these milestones have been marked as customer accepted. While there are no incomplete tasks, overdue tasks, or open risks and issues currently associated with these milestones, their past due dates and unaccepted status indicate they have not been achieved as originally planned.
+DD
+It appears these Milestones we part of test projects. Milestones are either met or missed as part of the task actual completion date time stamp measured against the milestone date - met or missed. Currently, milestones are not measured on whether customers accept the Milestone or not. A Milestone can have one or more tasks attached to the milestone. In this situation, the last tasks actual completion date needs to be before or on the same day as the Milestone, for the milestone date to be met. If the last task actual completion date is after the milestone date, the milestone will be deemed not met on.
+
+Q:  For live projects, which Contract Framework Signed (or current) milestones are met or missed using last task actual finish versus the milestone date — not customer accepted?
+ProjectIDProjectNameMilestoneIDMilestoneNameMilestoneDatetotal_linked_taskscompleted_linked_taskslinked_overdue_tasks_countlinked_threat_tasks_countopen_risks_countopen_issues_countopen_dependencies_countachievement_probability_statusestimated_achievement_probability607Barnstable 30k11317MSTN12026-04-021100000Already Missed (Tasks Completed Late)0.0607Barnstable 30k11319MSTN32026-04-241100000Already Missed (Tasks Completed Late)0.0607Barnstable 30k11323MSTN72026-07-171000000Already Missed0.0607Barnstable 30k11318MSTN22026-04-161100000Achieved1.0607Barnstable 30k11320MSTN42026-05-061100000Achieved1.0607Barnstable 30k11321MSTN52026-07-061100000Achieved1.0607Barnstable 30k11322MSTN62026-07-151100000Achieved1.0Exploratory answer (not a certified EZPS metric). For the "Barnstable 30k" project, the results show that four milestones (MSTN2, MSTN4, MSTN5, MSTN6) have already been achieved, indicating a 100% probability of achievement. However, three milestones (MSTN1, MSTN3, MSTN7) have been missed, with a 0% probability. MSTN1 and MSTN3 were missed because their linked tasks were completed late.
+
+Please note that this achievement probability metric is exploratory and not a certified semantic metric.
+
+DD
+The above reply is fine. 
+I think a better question, would be: 
+Of the open project(s), are there any milestones missed this week?
+The reply should be X number of milestones were missed this week. 
+The user can query which project(s),
+The follow up reply would be: project ID, Project name, milestone name, date missed, for each missed project milestone. Of course, it us possible for a project to have more than one missed milestone in the same project phase.
+
+Of the open projects, are there any milestones missed last week.
+The reply should be X number of milestones were missed last week.
+The user can query which project(s),
+The follow up reply would be: project ID, Project name, milestone name, date missed, for each missed project milestone. Of course, it us possible for a project to have more than one missed milestone in the same project phase.
+
+The user could make the same type of query for milestones met this week, or met last week, and of course, what milestones are due next week.
+
+
+What is the probability this project will remain profitable? 
+ProjectNameProjectIDProjectManagerNameRagRevenueExVATProjectBudget
+ExVATPredicted
+BudgetSpendActulBudget
+SpendTotalMilestone
+RevenueOpenRisk
+CountHighSeverity
+RiskCountOpenIssue
+CountOverdue
+TaskCountThreatTo
+ProjectTask
+CountAlum Bay 19k601Lawrence Boythorne3389000.00294000.00nullnull389000.0000011The 'Alum Bay 19k' project, managed by Lawrence Boythorne, has a planned revenue of £389,000.00 against a project budget of £294,000.00. All its revenue is currently tied to milestones.
+
+However, there is no recorded actual or predicted budget spend, making it difficult to assess current profitability. The project is currently flagged as Red, indicating it is delayed or critical, and has one overdue task that is also considered a threat to the project. There are no open risks or issues reported. The system cannot directly calculate a probability of profitability from the available data.
+
+DD
+At the time of the query, this reply is correct, as all live projects were not in the build phase, and therefore no project expenditure costs were being allocated.
+
+ProjectIDProjectNameproject_manager_nameproject_revenue_ex_vatproject_planned_
+budget_ex_vatplanned_profit_
+ex_vatactual_spend_
+to_datecurrent_profit
+_ex_vatpredicted_
+total_spendpredicted_
+profit_ex_vatprofitability_outlook607Barnstable 30kJerry Cruncher487000.00389000.0098000.00nullnullnullnullPlanned profitable, no actuals or predictions available610Hern Bay 25kFather Cruncher405000.00320000.0085000.00nullnullnullnullPlanned profitable, no actuals or predictions available613Royston 5kLawrence Boythorne80000.0065000.0015000.00nullnullnullnullPlanned profitable, no actuals or predictions availableExploratory answer (not a certified EZPS metric). The query returned three projects, all of which are currently planned to be profitable based on their initial budgets.
+
+However, there is no actual spend data or future predicted spend available for these projects. Therefore, it's not possible to assess their current profitability or predict the probability of them remaining profitable over time. This analysis is based on planned figures only, as actuals and predictions are missing.
+
+DD
+When a project manager is creating a new project in the maintain project screen, the project has: 
+a revenue figure, and a planned budget figure (less than the revenue). 
+The difference between the two figures is the planned, or expected project margin. Until a project starts to incur line-item costs, the project profit margin figure remains static. However…
+Once a project is in the build phase (can be in an earlier phase for long lead-time items), the project line-item costs (budget is allocated), in the “Add Project Cost” entry log. Here the project manager will allocate expected line-item costs, which can be up to the sum-total of the planned project budget. 
+
+As line-items are purchased, and invoiced, the invoice figure should match the planned budget line-item figure. If the line-item figure is more, that is a variable cost that will reduce the project profit margin. 
+If the project manager has to purchase more line-items than the planned original budget, the additional purchases will reduce the project profit margin, just any purchase less than the planned budget increases the project profit margin.
+We have an algorithm running in the background that maintains the running calculation for each live project, and for all live projects in the project portfolio screen, where the portfolio profit margin is constantly being adjusted, as line items are being purchased with a plus or minus variable.
+
+
+What is the probability this risk will become an issue? 
+ProjectID
+ProjectName
+open_risk_count
+open_issue_count
+610
+Hern Bay 25k
+1
+1
+605
+Mutley 6k
+1
+1
+601
+Alum Bay 19k
+0
+0
+609
+Ashford 12k
+0
+0
+607
+Barnstable 30k
+0
+0
+603
+Batford 10k
+0
+0
+606
+Clovelly 15k
+0
+0
+602
+Cowes 8k
+0
+0
+608
+Hawley 6k
+0
+0
+604
+St. Albans 16k
+0
+0
+The system does not provide a direct way to calculate the probability of a specific risk becoming an issue. However, we can see the current status of open risks and issues across your inflight projects. Two projects, 'Hern Bay 25k' and 'Mutley 6k', each currently have one open risk and one open issue. The remaining eight inflight projects have no open risks or issues recorded.
+DD
+At this time of the query, this reply is correct.  
+
+Exploratory answer (not a certified EZPS metric). The EZPS application does not directly track a probability or conversion rate for a specific risk becoming an issue.
+
+Currently, there are no open risks and no open issues recorded for inflight projects within your organization.
+DD
+At this time of the query, this reply is correct. I could ask a better question as we do not track risks converting to issues.
+
+
+What is the probability this supplier will miss delivery commitments? 
+Based on the available data, we cannot calculate a direct probability of suppliers missing delivery commitments.
+
+The query found no projects directly linked to any of the listed suppliers. This means we have no information on projects completed late or currently overdue for these suppliers. The `Project. SupplierID` field, used to link projects to suppliers, is often empty, which limits the visibility of supplier-related work.
+DD
+At this time of the query, this reply is correct as the projects were too early in their lifecycle to have project suppliers attached to projects, which happens in the build phase. Each project has a project cost log, for the project manager to enter project costs. Each project cost, in the table has the following key data or information:
+Description of the item. Supplier Name. Project phase, usually build phase. Task number and description. Planned delivery date. Actual delivery date. Actual cost. Variance against budget, either plus or minus the planned cost. Specification Met check box. Defect free check box. Quantity met check box.  An algorithm in the application currently ranks supplier performance based on Specification, Defects, Quantity, Punctuality, cost Variation. 
+The AI model could look up “Archived Projects” to review supplier performance, when projects are too early in their project lifecycle to answer the query. This query could also be important to ask prior to supplier selection for a project. 
+
+SupplierID
+SupplierName
+total_delivery_commitments
+missed_delivery_commitments
+probability_of_missing_delivery
+39
+Optical Illusion
+2
+2
+1.00
+102
+Bust One
+2
+1
+0.50
+101
+Split Fibre
+8
+4
+0.50
+103
+Blind Faith
+3
+1
+0.33
+104
+Press Gang
+6
+2
+0.33
+37
+Trust One
+3
+1
+0.33
+35
+Fibre Light
+5
+0
+0.00
+116
+Fixed IT
+3
+0
+0.00
+114
+Hot Fibre
+9
+0
+0.00
+36
+One Hire
+3
+0
+0.00
+118
+Plant 1
+2
+0
+0.00
+40
+Quarry Men
+5
+0
+0.00
+120
+Top Team
+2
+0
+0.00
+Exploratory answer (not a certified EZPS metric). Based on the analysis of past delivery commitments, Optical Illusion has the highest probability of missing future deliveries, with a 100% miss rate on its 2 commitments. Other suppliers like Bust One and Split Fibre also show a 50% probability of missing deliveries. Several suppliers, including Fibre Light, Fixed IT, and Hot Fibre, have a 0% probability of missing deliveries based on their past performance. This metric is exploratory and not a certified performance indicator.
+
+DD
+The archive data is correct. The query could be better, asking about one supplier. “What is the probability that supplier X will miss delivery commitments?”
+The reply would name the supplier, with a percentage performance, and the number of deliveries.
+
+
+What is the probability this project manager will achieve all milestones? 
+ProjectID
+ProjectName
+ProjectManagerName
+TotalMilestones
+UnacceptedMilestones
+PastDueUnaccepted
+Milestones
+OverdueTasksLinked
+ToMilestones
+OpenRisksLinkedToProject
+OpenIssuesLinkedToProject
+607
+Barnstable 30k
+Jerry Cruncher
+7
+7
+4
+1
+0
+0
+606
+Clovelly 15k
+Jerry Cruncher
+6
+6
+4
+0
+0
+0
+605
+Mutley 6k
+Jerry Cruncher
+6
+6
+4
+0
+1
+1
+Jerry Cruncher manages three live projects. In all of these projects, every milestone is currently unaccepted, with a total of 12 milestones past their due date. The Barnstable 30k project also has one overdue task linked to a milestone, and the Mutley 6k project has one open risk and one open issue. Based on this information, achieving all milestones across his projects appears challenging.
+
+DD
+Currently, Milestone are not accepted, they are either met or missed. In the case of Mutley 6k, which is now in the close project phase, at the time of the model test, MSTN1 was missed, but all other milestones in this project were met on time. 
+
+It could be that I have to ask a better question or two such as: 
+Q1. What is the probability that Project manager (X), will achieve his or her milestones?
+
+project_manager_name
+projects_managed_count
+total_milestones_for_pm
+met_milestones_count
+missed_milestones_count
+open_milestones_count
+milestones_without_linked_tasks
+undetermined_milestones_count
+milestone_achievement_rate_percent
+Jerry Cruncher
+67
+194
+117
+62
+0
+15
+0
+65.36
+Exploratory answer (not a certified EZPS metric). Project Manager Jerry Cruncher manages 67 projects with a total of 194 milestones. Of these, 117 milestones have been met and 62 have been missed. This results in a milestone achievement rate of 65.36% for completed milestones. There are currently no open milestones, and 15 milestones do not have linked tasks.
+
+DD
+This is a good informative reply.
+
+Q2. What is the probability of all Project managers achieving their milestones?
+project_manager_name
+total_past_milestones_evaluated
+milestones_achieved_on_time_count
+milestone_achievement_probability_percent
+Chancellor
+223
+209
+93.72
+Lawrence Boythorne
+277
+246
+88.81
+Father Cruncher
+70
+56
+80.00
+Jerry Cruncher
+187
+113
+60.43
+Exploratory answer (not a certified EZPS metric). This report evaluates the milestone achievement rates for project managers based on their *archived* projects.
+
+Chancellor has the highest milestone achievement rate at 93.72%, having achieved 209 out of 223 past milestones on time. Lawrence Boythorne follows with an 88.81% achievement rate (246 out of 277 milestones). Father Cruncher achieved 80.00% of his milestones on time (56 out of 70), while Jerry Cruncher has a 60.43% achievement rate (113 out of 187).
+
+Please note that this is an exploratory metric and not a certified performance indicator.
+
+DD
+This is a good informative reply.
+
+
+The model may have to look up all the milestones in projects archive, to understand the project managers milestone performance, to make an informed probability. 
+
+
+
+
+
+
+
+What is the probability this customer project will require change requests? 
+For the 'Mutley 6k' project, formal change control is currently not enabled. However, the project is in a Red status, indicating it is delayed or critical. It also has 1 open risk, 1 open issue, and 1 overdue task. While the data does not provide a direct probability score for future change requests, the presence of these challenges suggests that changes may be needed to bring the project back on track.
+DD
+At this time of the query, this reply is correct.  
+Q1. What is the probability that Project (X), will require a change request?
+
+Exploratory answer (not a certified EZPS metric). The query analyzed 256 projects in your organization and found that none of them have recorded a change request. This means the overall probability of a project requiring a change request, based on this historical data, is 0%.
+
+However, "Project (X)" was not found in the database, so we cannot provide a specific probability for that particular project. Please note this is an exploratory answer and not based on a certified metric.
+
+DD
+Your reply is correct. We rarely run change request projects. But the capability and process is available to do so. With repeatable customer projects, some customers may have more change requests than others. Change requests, usually have an effect on project scope, budget, revenue or some other commercial importance that requires stakeholder approval. 
+
+
+What is the probability this project will exceed budget? 
+ProjectID
+ProjectName
+ProjectBudget
+ExVAT
+Predicted
+BudgetSpend
+ActulBudget
+Spend
+open_risk
+_count
+open_issue
+_count
+overdue_task
+_count
+threat_to_project
+_task_count
+diagnostic_message
+604
+St. Albans 16k
+191000.00
+null
+null
+0
+0
+1
+19818
+Note: Probability cannot be calculated 
+directly from this database schema. 
+The above metrics indicate potential 
+risks to budget.
+The database cannot directly calculate the probability of the "St. Albans 16k" project exceeding its budget.
+
+However, we can see the project has a budget of £191,000. There is currently no predicted or actual budget spend recorded. While there are no open risks or issues, the project has 1 overdue task and a significant 19,818 tasks identified as a threat to the project. These task counts indicate potential risks that could impact the budget.
+DD
+At this time of the query, this reply is correct. Tasks threats, risks or issues due to delay, could affect a project budget, however, this query is really a financial one, based on project cost log variables, as mentioned in Query number 5. Project cost variables, which could exceed the planned costs. 
+
+ProjectIDProjectNameproject_overall_budgetproject_overall
+_actual_spendproject_overall_budget_statustotal_cost_
+line_budgettotal_cost_
+line_actual_costcost_line_
+variancecost_line_budget_statusover_budget_
+cost_lines_counttotal_cost_lines607Barnstable 30k389000.00nullNo Overall Actual Spend Recorded0.000.000.00No Cost Lines with Actual Spend00610Hern Bay 25k320000.00nullNo Overall Actual Spend Recorded0.000.000.00No Cost Lines with Actual Spend00613Royston 5k65000.00nullNo Overall Actual Spend Recorded0.000.000.00No Cost Lines with Actual Spend00
+Exploratory answer (not a certified EZPS metric). The query found three projects: Barnstable 30k, Hern Bay 25k, and Royston 5k. For these projects, no actual spend has been recorded at either the overall project level or for any individual cost lines. Without actual spend data, it is not possible to determine if they are currently exceeding budget or to assess the probability of them doing so.
+
+DD
+As per the “What is the probability this project will remain profitable?” query, a project financials have a data set framework and algorithm behind them. One or more project line-item costs variables  aggregated together, can exceed the planned project budget. For example, if the first line-item exceeds it’s allocated budget, the project could exceed its budget. The next line-item comes in under expected allocated cost, the difference between the two variables, could bring the project back on track. The key figure, is the variables sum-total, plus or minus the project budget.  
+
+
+What is the probability this project will achieve customer acceptance on first submission? 
+ProjectID
+ProjectName
+project_rag_status
+project_expected_
+completion_date
+project_actual_
+completion_date
+total_milestones
+_for_project
+customer_accepted_
+milestones_count
+open_risks_count
+open_issues
+_count
+open_dependencies
+_count
+607
+Barnstable 30k
+3
+26.08.2026
+null
+7
+0
+0
+0
+0
+601
+Alum Bay 19k
+3
+04.09.2026
+null
+6
+0
+0
+0
+0
+609
+Ashford 12k
+3
+27.08.2026
+null
+6
+0
+0
+0
+0
+603
+Batford 10k
+3
+07.08.2026
+null
+6
+0
+0
+0
+0
+606
+Clovelly 15k
+3
+27.08.2026
+null
+6
+0
+0
+0
+0
+602
+Cowes 8k
+3
+04.08.2026
+null
+6
+0
+0
+0
+0
+608
+Hawley 6k
+3
+19.06.2026
+null
+6
+0
+0
+0
+0
+605
+Mutley 6k
+3
+07.08.2026
+null
+6
+0
+1
+1
+0
+604
+St. Albans 16k
+3
+08.09.2026
+null
+6
+0
+0
+0
+0
+610
+Hern Bay 25k
+3
+24.08.2026
+null
+0
+0
+1
+1
+0
+
+Based on the current data for the "Alum Bay 19k" project, none of its 6 milestones have been customer accepted yet. The project is currently flagged as Red, indicating it is delayed or critical, with an expected completion date of September 4, 2026. The provided information does not include a direct probability score for customer acceptance on first submission.
+DD
+Milestones do not currently require customer acceptance; they are either met or missed. Customer acceptance is usually based on the product or service delivery, delivered on time, meeting a test specification, and either working or not as agreed by the contract. 
+
+ProjectID
+ProjectName
+project_manager
+_name
+total_milestones
+_count
+total_accepted
+_milestones_count
+accepted_on_
+first_submission_count
+accepted_after
+_cr_count
+pending_past_
+milestones_count
+current_project
+_first_submission
+_acceptance
+_rate_percent
+
+607
+Barnstable 30k
+Jerry Cruncher
+7
+0
+0
+0
+7
+0.00
+
+Exploratory answer (not a certified EZPS metric). For the 'Barnstable 30k' project, none of its 7 milestones have yet achieved customer acceptance. All 7 milestones are past their planned dates and are still pending acceptance.
+
+This means the project's current first submission acceptance rate is 0%. The project manager, Jerry Cruncher, also has a 0% first submission acceptance rate based on their past archived projects.
+
+This metric is exploratory and not a certified prediction, but it indicates no successful first submissions have occurred for this project so far.
+
+DD
+At the end of each project phase is a close quality gate task. Part of that task is to complete a project team satisfaction survey of the phase, and there is also a customer satisfaction survey in the Quality Gate itself, which requires selection of the “Active” icon. We rarely use these surveys. The Project Teams survey has a ranking of 1, 3, 5, 9, 15, One being poor, 15 being high satisfaction of the phase completion. The customer satisfaction has a ranking of 1,3,5, one being poor, five high satisfactions. If used, these surveys are an early indicator of how a project is progressing with the project teams and the customer. A poor customer satisfaction score during a project delivery, is likely to result in an unhappy customer, not accepting project delivery at the first attempt, as something will be contested. The details should be within the project phases, such as issues, and the project managers weekly reports, if they are documented. For the AI query, it would only have to check for a project team or customer survey during each project phase. For a live project, if there is no survey, the reply states no project phase surveys has been undertaken for this project to date.
+
+What is the probability this project will require executive escalation? 
+ProjectIDProjectNameproject_rag_
+statusPlanned
+Completion
+DateExpected
+Completion
+DatePredicted
+Completion
+DateProjectThresholdhigh_severity_
+open_risk_countopen_issue
+_countoverdue_
+task_countthreat_to_project
+_task_countproject_found
+_in_org601Alum Bay 19k301.07.202604.09.202624.06.2026100111
+The "Alum Bay 19k" project is currently rated **Red**, indicating it is delayed or in a critical state. Its expected completion date of September 4, 2026, is later than the planned July 1, 2026. Additionally, there is one task that is overdue and considered a threat to the project. These factors suggest a high likelihood that the project will require executive escalation.
+DD
+At the time of the query, this reply is a correct assessment. Whether a project has the “change control” checkbox checked or not, a project with enough delays or issues will always attract executive scrutiny due to management by exception. The question is, what information does the AI model need to answer this query? An expected completion date, beyond the planned completion date can be one measurable metric. The number of open risks, open issues (RAIDs), or RAIDs that have been open for a month or more. RAID trending upwards in a project, or RAIDs by project manager trending upwards. Overdue tasks are also good metrics. Missed milestones is another metric. Cost variation, if applicable at the time of the query, is another. A projects profit margin reducing over time.
+
+ProjectIDProjectNameproject_manager
+_nameproject_rag_
+statusthreat_to_project
+_task_counthigh_severity_
+open_risk_countmissed_contractual
+_milestone_countoverdue_
+task_counttotal_open_
+risk_counttotal_open
+_issue_countescalation_assessment_note610Hern Bay 25kFather Cruncher3100100These metrics indicate potential for executive escalation, not a direct probability.607Barnstable 30kJerry Cruncher3003000These metrics indicate potential for executive escalation, not a direct probability.613Royston 5kLawrence Boythorne3000000These metrics indicate potential for executive escalation, not a direct probability.
+Exploratory answer (not a certified EZPS metric). The query results indicate the *potential* for executive escalation, rather than a direct probability.
+
+Among the projects currently flagged as Red (RAG status 3):
+*   **Barnstable 30k** has the highest potential for escalation, with 3 missed contractual milestones.
+*   **Hern Bay 25k** also shows potential, with 1 task threatening the project and 1 overdue task.
+*   **Royston 5k** is Red but currently shows no specific overdue tasks, threats, risks, or missed milestones in these results.
+
+DD
+The question needs to be project name specific. Your reply and logic mentioning Barnstable would be a candidate for potential escalation.
+
+Hern Bay 25k is also a potential escalation candidate.
+
+Royston 5k does not need to be mentioned at the time of the query, as overdue task in themselves is not enough to require escalation. 
+
+ SHAPE  \* MERGEFORMAT 
+Looking at the way EZPS is structured, I actually think the most valuable sequence is:
+Pareto → Root Cause → Process Capability → Cohort Analysis → Predictive Scoring
+because that follows the natural maturity path:
+Identify the problem. 
+Understand why it exists. 
+Measure repeatability. 
+Compare groups. 
+Predict the future. 
+That progression aligns extremely well with the governance intelligence vision you've been describing.
+
+
+
+
+
+
+
+
+
+ PAGE   \* MERGEFORMAT 2
+
+
+
+

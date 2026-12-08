@@ -1,0 +1,25 @@
+# Secrets — never commit
+backend/.env
+.env
+*.pem
+*.bak
+
+# Python
+backend/.venv/
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+
+# Local runtime
+backend/logs/
+**/*.log
+
+# OS / editor
+.DS_Store
+**/.DS_Store
+.cursor/
+.idea/
+.vscode/

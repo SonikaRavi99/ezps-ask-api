@@ -1,0 +1,352 @@
+Real-time Broadband Fibre Projects Common RAIDs Dataset. Test Projects 29.03.2026
+Here are a common set of Task RAIDs across multiple fibre delivery projects, run by a test set of Project Managers to later test AI/NLP querying and behavioural performance analysis inside EZPS.
+To make this highly usable and not overwhelming, each task has a compact RAID format as follows: -
+Risks (R1 / R2) → description + mitigation 
+Issues (I1 / I2) → issue + impact + mitigation 
+Dependency (D) → top dependency 
+Assumption (A) → description | reason | validation action | impact if wrong 
+This keeps entries short but analytically powerful for later NLP interrogation.
+INITIATE PHASE - QG1
+Opportunity Profile
+R1: Incorrect demand forecasting → validate via customer traffic data review R2: Competitive overbuild risk → perform market intelligence check
+I1: Customer unclear on scope → delays qualification → run structured discovery workshop I2: Incomplete site data → poor opportunity scoring → request GIS baseline
+D: Customer stakeholder engagement
+A: Customer genuinely intends to procure | early engagement stage | confirm procurement timeline | pipeline distortion
+
+Proposed Solution
+R1: Wrong topology selected → run high-level design peer review R2: Capacity underestimation → include growth buffer
+I1: Legacy network constraints discovered → redesign impact → run technical workshop I2: Budget misalignment → solution rejected → introduce phased option
+D: Access to existing network architecture
+A: Existing ducts usable | reduces cost | validate via desktop survey | major redesign risk
+
+Technical Validation
+R1: Survey assumptions invalid → trigger early field validation R2: Vendor compatibility issues → lab interoperability test
+I1: Missing technical standards → delays sign-off → define design baseline I2: Fibre route infeasible → reroute cost increase → escalate alternatives
+D: Engineering SME availability
+A: Power/space available at POP | typical expectation | request site photos | deployment delay
+
+Draft Customer Proposal
+R1: Pricing volatility → include validity period R2: Scope creep → define exclusions
+I1: Customer requests redesign → bid delay → implement change control I2: Proposal lacks clarity → evaluation risk → add executive summary
+D: Commercial approval board
+A: Customer evaluation criteria known | past experience | confirm scoring matrix | bid loss
+
+Commercial Validation
+R1: Margin erosion → cost benchmarking R2: FX/material price fluctuation → include contingency
+I1: Incorrect BoQ → margin hit → cost audit I2: Contractual liability exposure → legal delay → risk review
+D: Finance approval
+A: Supplier pricing valid | quote validity | reconfirm lead times | cost overrun
+
+Health & Safety Assessment
+R1: Hazard misidentification → conduct RAMS review R2: Contractor non-compliance → H&S induction
+I1: Site access unsafe → programme delay → revise method statement I2: Traffic management requirement missed → cost/time impact → update survey
+D: H&S advisor input
+A: Standard street works conditions | past builds | validate LA constraints | permit rejection
+
+Risk Assessment
+R1: Key risk omitted → cross-functional workshop R2: Risk scoring inconsistent → use standard matrix
+I1: Stakeholder disagreement → delay approval → facilitate review session I2: Risk ownership unclear → mitigation stalls → assign RACI
+D: PM governance framework
+A: Risks stable pre-design | early phase norm | re-review post survey | unmanaged exposure
+
+Primary Contractor Reviews
+R1: Contractor capacity overstated → resource verification R2: Poor past performance → reference checks
+I1: Accreditation expired → mobilisation delay → compliance audit I2: Pricing unrealistic → re-tender → benchmark rates
+D: Contractor availability
+A: Contractor has fibre experience | shortlist basis | validate CVs | quality failure
+
+Quotation
+R1: Under-pricing → cost validation R2: Over-pricing → competitive loss → market comparison
+I1: Missing cost elements → reissue delay → BoQ reconciliation I2: Customer requests breakdown → slows award → prepare cost model
+D: Supplier quotes
+A: Quote scope aligned | internal assumption | customer review | dispute risk
+
+Sign Contract / Framework
+R1: Legal negotiation delay → pre-agree terms R2: Unclear SLAs → dispute risk → define KPIs
+I1: Contract variation required → timeline impact → change protocol I2: Insurance limits insufficient → mobilisation hold → policy update
+D: Legal team approval
+A: Framework terms accepted | prior relationship | confirm deviations | start delay
+
+Sales Order Entry
+R1: Incorrect order data → billing errors → validation checklist R2: System integration failure → manual rework → test interface
+I1: Missing cost centre → finance delay → correct entry I2: Duplicate order → reporting impact → reconciliation
+D: CRM → ERP integration
+A: Order reflects signed scope | standard process | PM verification | delivery misalignment
+
+Project Initiation Document
+R1: Scope ambiguity → define deliverables R2: Stakeholder omission → governance risk
+I1: Approval delays → start slip → pre-circulate draft I2: Baseline schedule unrealistic → replan → planning workshop
+D: Sponsor approval
+A: Resources available on start date | planning assumption | confirm allocation | schedule slip
+
+Quality Gate 1 Sign-Off (Initiate)
+R1: Gate rushed → downstream rework → enforce checklist R2: Incomplete artefacts → governance breach
+I1: Gate criteria unclear → approval delay → clarify framework I2: Conflicting feedback → decision stall → escalate
+D: Steering group availability
+A: All initiate deliverables complete | process compliance | audit docs | phase rework
+
+PLAN PHASE QG2
+Desktop Survey
+R1: Asset records inaccurate → validate sample site R2: Hidden civils constraints → include contingency
+I1: GIS data missing → design delay → request Openreach data I2: Wayleave unknown → risk route change → early land check
+D: Network records access
+A: Duct capacity exists | typical urban build | rod sample check | civils overrun
+
+Issue Revised Pricing
+R1: Customer budget shock → phased pricing R2: Supplier increases → renegotiate
+I1: Change justification weak → rejection → cost narrative I2: Internal margin conflict → approval delay → exec review
+D: Updated design
+A: Revised scope accepted | negotiation stage | customer workshop | award loss
+
+Create Project Plan
+R1: Unrealistic durations → historical benchmarking R2: Resource over-allocation → load analysis
+I1: Dependency missed → schedule clash → logic review I2: Weather window ignored → build delay → seasonal buffer
+D: Contractor schedules
+A: Permits on time | normal cycle | LA pre-check | critical delay
+
+Agree Payment Phasing
+R1: Cashflow misalignment → milestone structure R2: Retention disputes → define release terms
+I1: Customer finance slow → revenue delay → escalate I2: Incorrect milestone triggers → dispute → redefine
+D: Customer finance sign-off
+A: Customer pays on milestone | standard telecom practice | confirm terms | working capital strain
+
+Confirm Contractor Accreditations
+R1: Expired streetworks ticket → mobilisation delay R2: H&S non-compliance → work stop
+I1: Insurance gap → legal risk → update policy I2: Sub-contractor unknown → vetting delay
+D: Compliance documentation
+A: Accreditations valid duration | contract review | re-verify pre-build | stop work
+
+Plan Purchase Orders
+R1: Long lead optics → early ordering R2: Budget overspend → approval gate
+I1: Supplier stock out → programme slip → alternative vendor I2: Wrong spec ordered → return delay
+D: Approved BoQ
+A: Lead times stable | supplier quote | confirm weekly | build delay
+
+Scope Documents with Contractors
+R1: Scope misinterpretation → site briefing R2: Deliverable gaps → scope matrix
+I1: Pricing disputes → delay → scope sign-off I2: Method disagreement → redesign
+D: Final design
+A: Contractors read pack fully | experience assumption | toolbox talk | quality risk
+
+Issue Final Order Form
+R1: Scope change after issue → variation process R2: Customer PO delay → start slip
+I1: Incorrect contract ref → billing error I2: Quantity mismatch → dispute
+D: Customer procurement
+A: Order frozen | governance rule | confirm change freeze | re-baseline
+
+Wayleave & Permitting
+R1: Landlord refusal → alternative route R2: LA permit backlog → early submission
+I1: Incorrect TM plan → rejection I2: Environmental constraint → redesign
+D: Third-party approvals
+A: Standard permit SLA | historical data | track LA portal | build slip
+
+Health & Safety Procedures
+R1: RAMS not site-specific → update review R2: Workforce fatigue risk → shift planning
+I1: Missing induction → safety breach I2: PPE shortage → work stop
+D: Contractor H&S manager
+A: Standard hazards only | planning stage | dynamic RA | incident risk
+
+Finalise Risk Assessment
+R1: New risks from survey → update register R2: Risk ownership unclear → assign leads
+I1: Stakeholder challenge → delay approval I2: Risk scoring inconsistent → recalibrate
+D: Updated design inputs
+A: Risk profile stable | late plan stage | risk workshop | exposure
+
+Communication Plan
+R1: Stakeholder overload → structured cadence R2: Missing escalation path → governance define
+I1: Customer not informed → trust loss I2: Contractor unaware → rework
+D: Stakeholder list
+A: Teams use agreed channels | org norm | confirm adoption | misalignment
+
+Project Team Meeting
+R1: Key roles absent → reschedule buffer R2: Decisions not captured → MoM discipline
+I1: Action ownership unclear → delays I2: Conflicting priorities → escalate
+D: Team availability
+A: Decisions implemented | governance culture | track actions | drift
+
+Finalise Project Plan
+R1: Late design change → replan R2: Resource conflict → reprioritise
+I1: Budget mismatch → revise scope I2: Permit delay known → re-sequence
+D: Approved permits
+A: Baseline frozen | gate rule | confirm sign-off | chaos
+
+3rd Party Space / Meet Me
+R1: Rack space unavailable → reserve early R2: Power capacity insufficient → upgrade
+I1: Access window clash → delay I2: Security clearance missing → mobilisation stop
+D: Data centre provider
+A: Space reserved verbally | pre-booking | confirm contract | redesign
+
+Reserve 3rd Party Space
+R1: Reservation expires → deposit R2: Price change → contract fix
+I1: Wrong spec rack → equipment fit issue I2: Cooling limit → kit risk
+D: Procurement
+A: DC SLA acceptable | standard tier | review SLA | ops risk
+
+Quality Gate 2 Sign-Off (Plan)
+R1: Plan artefacts incomplete → checklist R2: Stakeholder disagreement → escalation
+I1: Gate delayed → start slip I2: Rework identified → cost
+D: Governance board
+A: Ready for design | maturity belief | readiness review | replan
+
+The next phase is the most performance-revealing phases for our PM analysis dataset.
+These phases are where you will see:
+decision latency 
+contractor control capability 
+technical risk anticipation 
+governance discipline 
+commercial protection behaviour 
+This is a high value data later for NLP behavioural analytics in EZPS.
+
+DESIGN PHASE - QG3
+A&B Locations
+R1: Incorrect endpoint coordinates → validate via site walk R2: Customer change of entry point → freeze location approval
+I1: Building access restrictions → design delay → arrange landlord meeting I2: No viable cable route inside premises → redesign civils
+D: Customer facilities team confirmation
+A: Agreed comms room usable | typical install assumption | request photos / layout | redesign & cost increase
+
+Final Design Validation
+R1: Design not buildable → contractor constructability review R2: Capacity / bend radius violations → peer technical check
+I1: Stakeholder late comments → approval delay → structured sign-off window I2: Duct congestion discovered → redesign route
+D: Updated survey outputs
+A: Survey data fully accurate | design maturity stage | sample validation | build rework
+
+Test Plan
+R1: Acceptance criteria unclear → define measurable OTDR thresholds R2: Missing test equipment availability → contractor confirmation
+I1: Customer disagrees test method → delay acceptance → pre-agree standards I2: Fibre topology too complex for planned testing → revise sequence
+D: Network operations standards
+A: Standard test regime accepted | industry norm | confirm with service desk | acceptance delay
+
+Quality Gate 3 Sign-Off (Design)
+R1: Design pack incomplete → governance checklist R2: Gate rushed due to schedule pressure → enforce freeze
+I1: Rework identified → programme slip → controlled change I2: Commercial impacts found → re-approval
+D: Design authority availability
+A: Design baseline frozen | gate expectation | formal sign-off record | uncontrolled change risk
+
+BUILD PHASE – QG4
+Procure Equipment
+R1: Optics / cable long lead → early ordering R2: Spec mismatch → technical approval before PO
+I1: Supplier delivery slip → re-sequence build I2: Damaged goods → replacement delay
+D: Approved BoQ & budget
+A: Supplier stock committed | quote stage belief | weekly tracking | crew idle time
+
+Confirm Wayleave & Permitting
+R1: Permit conditions changed → reapply buffer R2: Landlord dispute → escalation path
+I1: Permit expiry → work stop → monitor validity I2: Traffic management restriction window → night working cost
+D: Local authority approval
+A: Permits cover full route | planning assumption | route audit | civils halt
+
+Submit Whereabouts Notifications
+R1: Notification missed → regulatory fine → schedule reminders R2: Incorrect location notice → complaint risk
+I1: Utility clash not notified → emergency stop I2: Resident objection → access delay
+D: Streetworks coordination system
+A: Notice periods sufficient | statutory norm | verify LA rules | enforcement action
+
+Trial Rod & Rope
+R1: Duct blockage → contingency civils team R2: Collapsed duct section → reroute design
+I1: Unexpected water ingress → pump delay I2: Third-party cable congestion → redesign
+D: Access to chambers
+A: Duct route continuous | desktop survey belief | pilot section test | major programme impact
+
+Pull Sub-Duct
+R1: Sub-duct snagging → lubricant & pulling plan R2: Incorrect duct diameter → spec validation
+I1: Drum delivery late → crew downtime I2: Sub-duct damage during install → replacement
+D: Successful rod & rope
+A: Installation distances achievable | contractor estimate | monitor pull tension | additional chambers
+
+Blow Fibre
+R1: Blow length exceeds limits → mid-point chamber plan R2: Fibre sheath damage → handling training
+I1: Compressor failure → delay I2: Fibre jam → extraction & retry
+D: Installed sub-duct continuity
+A: Weather suitable for blowing | planning assumption | daily review | install failure
+
+Fibre Testing
+R1: Loss above threshold → splice optimisation R2: Test equipment calibration issue → certification check
+I1: OTDR trace inconclusive → retest delay I2: Fibre break found → repair
+D: Completed fibre install
+A: Test windows available | ops coordination | confirm booking | service delay
+
+QA Audit – Contractor Work
+R1: Non-compliant reinstatement → rework cost R2: Poor workmanship hidden → sample inspections
+I1: Documentation missing → payment hold I2: Safety breach found → stop work
+D: QA resource availability
+A: Contractor follows NRSWA standards | accreditation basis | random audits | penalty risk
+
+As-Built to Openreach
+R1: Records rejected → mapping accuracy check R2: Submission format incorrect → template control
+I1: Survey gaps → re-site visit I2: Late submission → asset registration delay
+D: Field survey data
+A: Openreach acceptance criteria unchanged | historic norm | confirm latest spec | network unusable
+
+Quality Gate 4 Sign-Off (Build)
+R1: Incomplete test pack → hold gate R2: Commercial variations unresolved → escalate
+I1: Snag list outstanding → delay handover I2: Customer walkthrough fails → rework
+D: Completed QA & testing
+A: Build deliverables complete | PM belief | readiness review | handover slip
+
+HANDOVER PHASE – QG5
+Handover to Service Desk
+R1: Ops unaware of topology → service risk → knowledge transfer session R2: Monitoring not configured → outage blind spot
+I1: Missing circuit IDs → support delay I2: Incorrect escalation matrix → incident impact
+D: NOC readiness
+A: Ops capacity available | BAU load assumption | confirm resourcing | degraded support
+
+Handover to Billing
+R1: Incorrect asset values → revenue leakage R2: Billing trigger misunderstood → delayed invoicing
+I1: Missing milestone proof → invoice hold I2: Contract rate error → dispute
+D: Signed acceptance docs
+A: Billing system updated | process assumption | reconcile data | cashflow impact
+
+Handover to Customer
+R1: Customer not technically prepared → onboarding session R2: Documentation unclear → service dissatisfaction
+I1: Access credentials missing → go-live delay I2: Training requested late → resource strain
+D: Customer IT readiness
+A: Customer migration plan ready | expectation | confirm timeline | service delay
+
+Customer Acceptance
+R1: Performance test failure → optimisation window R2: Commercial dispute → senior escalation
+I1: Acceptance criteria interpretation differs → negotiation I2: Snag items raised → rework
+D: Successful fibre testing
+A: Customer signs promptly | contract norm | confirm signatory | revenue delay
+
+Quality Gate 5 Sign-Off (Handover)
+R1: Artefacts missing → governance delay R2: Stakeholder unavailable → decision slip
+I1: Financial reconciliation incomplete → hold close I2: Operational concerns raised → remedial work
+D: Completed acceptance
+A: Project ready to close | PM judgement | steering review | extended overhead
+
+CLOSE PHASE – QG6
+Project Review
+R1: Lessons not captured → lost improvement → formal retrospective R2: Blame culture → poor insight → facilitated review
+I1: Data incomplete → weak analysis I2: Contractor feedback absent → performance gap
+D: PM & stakeholder attendance
+A: Teams provide honest input | governance maturity | anonymous survey | repeated mistakes
+
+Close Out Invoice Payments
+R1: Disputed variations → commercial review R2: Retention not released → cashflow risk
+I1: Missing invoice backup → payment delay I2: Customer finance cycle mismatch → forecast impact
+D: Customer finance approval
+A: All costs captured | finance process belief | reconciliation audit | margin loss
+
+Close Project
+R1: Residual risks transferred to BAU → service exposure R2: Documentation archive incomplete → audit risk
+I1: Asset register not updated → ops confusion I2: Final KPI report missing → governance gap
+D: Final gate approval
+A: No further scope changes | closure norm | confirm change log | reopen project
+
+Quality Gate 6 Sign-Off (Close)
+R1: Gate treated as admin only → governance erosion R2: Financial closure not verified → reporting risk
+I1: Sponsor unavailable → delay I2: Benefits not measured → value unclear
+D: Steering committee decision
+A: All deliverables complete | PM assertion | closure checklist | reputational risk
+
+VERY IMPORTANT (For our EZPS AI Vision) 
+This RAID set will allow future AI/NLP to analyse:
+Which PMs anticipate duct blockage risks early 
+Which PMs react late at Build Quality Gate 4
+Who manages commercial exposure vs technical exposure 
+Who creates assumptions that later become issues 
+Who escalates dependencies effectively 
+This becomes behavioural project intelligence, not just project reporting.
+
+
+

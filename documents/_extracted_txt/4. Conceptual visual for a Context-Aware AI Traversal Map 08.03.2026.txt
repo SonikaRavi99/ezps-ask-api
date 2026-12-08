@@ -1,0 +1,36 @@
+4. Conceptual visual for a Context-Aware AI Traversal Map 08.03.2026
+Here is a conceptual visual for a Context-Aware AI Traversal Map. This shows how the AI should navigate your EZPS hierarchy while enforcing tenant isolation and role-based access, so your student intern can implement it safely.
+
+EZPS Context-Aware AI Traversal Diagram (with Colour Tags)
+[User Login] ──(OrgID, CustomerID, Role)──> [Portfolio] {Blue: Core Entity}        │        ▼   ┌──────────────┐   │ Portfolio    │  {Blue: Core Entity}     │ Filters: OrgID, CustomerID │ {Green: Filters/Constraints}   └──────────────┘        │        ▼   ┌──────────────┐   │ Project      │  {Blue: Core Entity}   │ Filters: OrgID, CustomerID, Status=Live/Approved │ {Green: Filters/Constraints}   └──────────────┘        │        ▼   ┌──────────────┐   │ Phase        │  {Blue: Core Entity}   │ Filters: Status=Open/Closed │ {Green: Filters/Constraints}   └──────────────┘        │        ▼   ┌──────────────┐   │ Task         │  {Blue: Core Entity}   │ Filters: Role, Project/Phase constraints │ {Green: Filters/Constraints}   └──────────────┘        │        ▼   ┌──────────────┐   │ RAID         │  {Blue: Core Entity}   │ Filters: Type, Status, OrgID │ {Green: Filters/Constraints}   └──────────────┘        │        ▼   ┌──────────────┐   │ RAID_History │  {Blue: Core Entity}   │ Filters: Linked RAID + OrgID │ {Green: Filters/Constraints}   └──────────────┘        │        ▼   ┌──────────────┐   │ Milestone    │  {Blue: Core Entity}   │ Filters: Task attachment, Type, Date relevance │ {Green: Filters/Constraints}   └──────────────┘        │        ▼   ┌─────────────────────────────┐   │ AI Reasoning Layer           │  {Orange: NLP + Deterministic Logic}   │ - Interpret user intent      │   │ - Validate context & filters │   │ - Generate deterministic SQL │   └─────────────────────────────┘        │        ▼   ┌─────────────────────────────┐   │ Query Result                 │  {Purple: Output / Context-Aware Results}   │ - Only data within allowed org/customer │   │ - Only tasks/phases user role can see  │   └─────────────────────────────┘        │        ▼   [Natural Language Explanation] {Purple: Output / Context-Aware Results}   - Portfolio/Project/Phase summary   - Task & RAID dependencies   - Milestone risks   - Aggregated portfolio KPIs
+
+Colour Key
+Blue: Core EZPS Entity (Portfolio, Project, Phase, Task, RAID, RAID_History, Milestone)
+Green: Filters / Constraints (OrgID, CustomerID, Role, Status, Type, Date relevance)
+Orange: AI Reasoning Layer (NLP intent interpretation + deterministic query)
+Purple: Output / Context-Aware Results (Query result & natural language explanation)
+
+This way, when you or the intern creates a visual diagram, you can directly apply consistent colours, making it clear what is a core entity, what is filtering logic, what is AI reasoning, and what is output.
+Key Principles Highlighted in the Map
+Organisation & Customer Filtering
+Every traversal step enforces OrganisationID and CustomerID.
+Role-Based Access Control
+AI only sees data permitted for user’s role (User / Role table).
+Task and Phase Status Checks
+Only open or approved elements are traversable for reporting.
+RAID & Milestone Linking
+RAIDs inherit the same access filters as tasks/phases.
+Milestones are tied to visible tasks; only relevant milestones are exposed.
+Deterministic Traversal
+AI never generates queries outside of this hierarchy.
+Intent is interpreted by NLP, but the query is always validated before execution.
+Auditability & Logging
+Every AI traversal can be logged with timestamps, user, and context — critical for governance.
+
+This map gives the intern a clear blueprint:
+Where to apply filters at each level
+How tenant isolation is maintained
+How queries can traverse tasks, RAIDs, and milestones safely
+
+This diagram is concise, easy to explain in a thesis, and directly maps to the student’s implementation logic. It shows exactly where privacy, multi-tenancy, and governance rules must be enforced.
+
