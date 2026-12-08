@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EZPS — test UI</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2332;
+      --text: #e7ecf3;
+      --muted: #8b98a8;
+      --accent: #3d8bfd;
+      --border: #2d3a4d;
+      --ok: #3ecf8e;
+      --err: #f56565;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 1.25rem;
+      line-height: 1.45;
+      max-width: 56rem;
+      margin-inline: auto;
+    }
+    h1 { font-size: 1.25rem; font-weight: 600; margin: 0 0 0.5rem; }
+    p.hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 1rem; }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 1rem;
+    }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.35rem; }
+    input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 5rem; font-family: inherit; resize: vertical; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin-bottom: 0.75rem; }
+    .row > div { flex: 1; min-width: 10rem; }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: var(--accent);
+      color: #fff;
+    }
+    button.secondary { background: #3d4f66; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem;
+      overflow: auto;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; }
+    .badge.ok { background: #1e3d2f; color: var(--ok); }
+    .badge.warn { background: #3d3520; color: #f6e05e; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { border: 1px solid var(--border); padding: 0.4rem 0.5rem; text-align: left; }
+    th { background: var(--bg); color: var(--muted); font-weight: 500; }
+    #statusLine { font-size: 0.85rem; min-height: 1.2rem; }
+    #statusLine.error { color: var(--err); }
+    #statusLine.success { color: var(--ok); }
+    .result-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      align-items: center;
+    }
+    .result-tabs button.tab {
+      background: #2a3545;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .result-tabs button.tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .result-tabs button.tab:disabled {
+      opacity: 0.45;
+    }
+    .result-panel { display: none; }
+    .result-panel.active { display: block; }
+    pre.sql-view {
+      max-height: 22rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      white-space: pre;
+      overflow: auto;
+    }
+    pre.json-view { max-height: 18rem; font-size: 0.75rem; }
+    .meta-line { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+    #orgResolvedPanel {
+      background: #243044 !important;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <h1>EZPS test UI</h1>
+  <p class="hint">
+    You must open this page through the API (not as a file). Example:
+    <code>http://127.0.0.1:8000/ui/</code>
+    — same host/port as <code>uvicorn</code>. Swagger:
+    <a href="/docs" style="color: var(--accent);">/docs</a>.
+  </p>
+
+  <section>
+    <div id="modeLine"></div>
+    <div class="toolbar">
+      <button type="button" class="secondary" id="btnHealth">GET /health</button>
+      <button type="button" class="secondary" id="btnDbSmoke">GET /db-smoke</button>
+      <button type="button" class="secondary" id="btnDevToken" hidden>POST /api/auth/dev-token</button>
+    </div>
+    <div id="statusLine"></div>
+    <pre id="quickOut" hidden></pre>
+  </section>
+
+  <section>
+    <div class="row">
+      <div>
+        <label for="employeeId">Employee (UserID, username, full name, or personnel number)</label>
+        <input type="text" id="employeeId" placeholder="e.g. 405 or Lawrence Boythorne" autocomplete="off" />
+      </div>
+      <div style="flex: 0 0 auto; min-width: auto;">
+        <label style="visibility: hidden;">Action</label>
+        <button type="button" class="secondary" id="btnResolveEmployee">Resolve now</button>
+      </div>
+    </div>
+    <p class="hint" id="resolveHint" style="margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--muted);">
+      Organisation is fetched automatically after you stop typing (or press Enter).
+    </p>
+    <div id="orgResolvedPanel" hidden style="margin-top: 0.5rem; padding: 0.6rem 0.75rem; background: #f4f8fc; border-radius: 6px; font-size: 0.9rem;">
+      <strong>Subscriber</strong> <span id="resolvedOrgLine"></span><br />
+      <strong>User</strong> <span id="resolvedUserLine"></span><br />
+      <strong>Role</strong> <span id="resolvedRoleLine"></span>
+    </div>
+    <pre id="resolveOut" hidden style="margin-top: 0.5rem;"></pre>
+    <div class="row" style="margin-top: 0.75rem;">
+      <div id="wrapOrg">
+        <label for="orgId">Organization ID (legacy mode)</label>
+        <input type="number" id="orgId" min="1" value="1" />
+      </div>
+      <div id="wrapToken" hidden>
+        <label for="bearer">Bearer token (JWT)</label>
+        <input type="text" id="bearer" placeholder="paste access_token" autocomplete="off" />
+      </div>
+      <div id="wrapDevRole" hidden style="margin-top: 0.5rem;">
+        <label for="devRole">Dev token — optional role claim (e.g. viewer, pm)</label>
+        <input type="text" id="devRole" placeholder="omit for no role" autocomplete="off" />
+      </div>
+      <div id="wrapEffectiveRole" hidden style="margin-top: 0.5rem;">
+        <label for="effectiveRole">Effective role (legacy mode; table RBAC)</label>
+        <input type="text" id="effectiveRole" placeholder="e.g. viewer or pm — required when RBAC_TABLE_POLICY_FILE is set" autocomplete="off" />
+      </div>
+    </div>
+    <label for="question">Question (type or use microphone in Chrome / Edge)</label>
+    <textarea id="question" placeholder="e.g. How many active projects are there per RAG value?"></textarea>
+    <div class="toolbar" style="margin-top: 0.5rem;">
+      <button type="button" class="secondary" id="btnMic" title="Web Speech API">Mic — speak question</button>
+    </div>
+    <label style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; cursor: pointer;">
+      <input type="checkbox" id="chkIncludeSummary" checked />
+      <span>Include short spoken answer in the same response (David: answer first, table only if asked)</span>
+    </label>
+    <div class="toolbar" style="margin-top: 0.75rem;">
+      <button type="button" id="btnAsk">POST /api/ask</button>
+      <button type="button" class="secondary" id="btnDownloadCsv" disabled title="Last successful ask rows">Download CSV (last ask)</button>
+    </div>
+  </section>
+
+  <section id="sectionLastResponse">
+    <label>Last response</label>
+    <div class="result-tabs">
+      <button type="button" class="tab active" id="tabResults" data-view="results">Results</button>
+      <button type="button" class="tab" id="tabSql" data-view="sql" disabled>SQL</button>
+      <button type="button" class="tab secondary" id="tabJson" data-view="json" disabled>Full JSON</button>
+      <button type="button" class="secondary" id="btnCopySql" hidden disabled title="Copy SQL to clipboard">Copy SQL</button>
+    </div>
+
+    <div id="panelResults" class="result-panel active">
+      <div id="metaLine" class="meta-line">Run POST /api/ask to see row count and warnings here.</div>
+      <label for="summaryOut" style="margin-top: 0.5rem;">Spoken answer</label>
+      <pre id="summaryOut" style="min-height: 3rem;">Short answer appears here (table stays hidden until you show data).</pre>
+      <div class="toolbar" style="margin-top: 0.75rem;">
+        <button type="button" class="secondary" id="btnShowData" disabled title="Evidence table from SQL">Show data table</button>
+        <button type="button" class="secondary" id="btnSummarize" disabled>POST /api/summarize (last ask)</button>
+      </div>
+      <div id="tableWrap" hidden></div>
+    </div>
+
+    <div id="panelSql" class="result-panel">
+      <pre id="sqlOut" class="sql-view">Generated SQL will appear here.</pre>
+    </div>
+
+    <div id="panelJson" class="result-panel">
+      <pre id="rawOut" class="json-view">Full API JSON (for debugging).</pre>
+    </div>
+  </section>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let lastAsk = null;
+    let lastAskResponse = null;
+
+    function setResultView(view) {
+      const views = ["results", "sql", "json"];
+      if (!views.includes(view)) view = "results";
+      views.forEach((v) => {
+        const panel = $("panel" + v.charAt(0).toUpperCase() + v.slice(1));
+        const tab = $("tab" + v.charAt(0).toUpperCase() + v.slice(1));
+        if (panel) panel.classList.toggle("active", v === view);
+        if (tab) tab.classList.toggle("active", v === view);
+      });
+    }
+
+    ["tabResults", "tabSql", "tabJson"].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.onclick = () => {
+        if (el.disabled) return;
+        setResultView(el.getAttribute("data-view"));
+      };
+    });
+
+    $("btnCopySql").onclick = async () => {
+      const sql = $("sqlOut").textContent;
+      if (!sql || sql.startsWith("Generated SQL")) {
+        setStatus("No SQL to copy.", "error");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(sql);
+        setStatus("SQL copied to clipboard.", "success");
+      } catch (e) {
+        setStatus("Copy failed: " + e.message, "error");
+      }
+    };
+
+    function renderAskSuccess(data, q) {
+      lastAskResponse = data;
+      lastAsk = {
+        question: q,
+        sql: data.sql,
+        columns: data.columns,
+        rows: data.rows,
+      };
+
+      $("tabSql").disabled = false;
+      $("tabJson").disabled = false;
+      $("btnCopySql").hidden = false;
+      $("btnCopySql").disabled = !data.sql;
+
+      $("sqlOut").textContent = data.sql || "(no sql in response)";
+      const jsonForDebug = { ...data };
+      if (jsonForDebug.rows && jsonForDebug.rows.length > 80) {
+        jsonForDebug.rows = jsonForDebug.rows.slice(0, 80);
+        jsonForDebug._rows_truncated = "Showing first 80 rows in JSON view; full data is in the Results table.";
+      }
+      $("rawOut").textContent = JSON.stringify(jsonForDebug, null, 2);
+
+      const gen = data.attempts != null ? " · LLM generations: " + data.attempts : "";
+      const path = data.certification
+        ? " · " + data.certification + (data.execution_path ? " (" + data.execution_path + ")" : "")
+        : "";
+      let warn = "";
+      if (data.warnings && data.warnings.length) {
+        warn = " · warnings: " + data.warnings.map((w) => String(w)).join(" | ");
+      }
+      $("metaLine").textContent =
+        "row_count: " + data.row_count + path + gen + warn + (data.sql ? " — SQL tab / Show data for evidence." : "");
+
+      $("btnSummarize").disabled = false;
+      $("btnDownloadCsv").disabled = !(data.columns && data.rows && data.rows.length);
+
+      if (data.summary) {
+        $("summaryOut").textContent = data.summary;
+      } else if (data.summary_error) {
+        $("summaryOut").textContent = "Summary failed: " + data.summary_error;
+      } else {
+        $("summaryOut").textContent = $("chkIncludeSummary").checked
+          ? "(No summary in response)"
+          : "Run summarize to generate plain-language text.";
+      }
+
+      $("tableWrap").hidden = true;
+      $("tableWrap").innerHTML = "";
+      if (data.columns && data.rows && data.rows.length) {
+        const th = data.columns.map((c) => "<th>" + escapeHtml(String(c)) + "</th>").join("");
+        const trs = data.rows
+          .map(
+            (row) =>
+              "<tr>" +
+              row.map((cell) => "<td>" + escapeHtml(String(cell)) + "</td>").join("") +
+              "</tr>"
+          )
+          .join("");
+        $("tableWrap").innerHTML =
+          "<table><thead><tr>" + th + "</tr></thead><tbody>" + trs + "</tbody></table>";
+        $("tableWrap").hidden = true;
+        $("btnShowData").disabled = false;
+        $("btnShowData").textContent = "Show data table";
+      } else {
+        $("btnShowData").disabled = true;
+        $("btnShowData").textContent = "Show data table";
+      }
+
+      setResultView("results");
+    }
+
+    $("btnShowData").onclick = () => {
+      if ($("btnShowData").disabled) return;
+      const hidden = $("tableWrap").hidden;
+      $("tableWrap").hidden = !hidden;
+      $("btnShowData").textContent = hidden ? "Hide data table" : "Show data table";
+    };
+
+    function setStatus(msg, cls) {
+      const el = $("statusLine");
+      el.textContent = msg || "";
+      el.className = cls || "";
+    }
+
+    async function loadConfig() {
+      if (window.location.protocol === "file:") {
+        throw new Error(
+          "Page opened as a local file (file://). Start the API and open http://127.0.0.1:8000/ui/ in the browser instead."
+        );
+      }
+      const url = new URL("/api/config/client", window.location.origin);
+      const r = await fetch(url);
+      if (!r.ok) {
+        throw new Error("HTTP " + r.status + " from " + url.pathname);
+      }
+      return r.json();
+    }
+
+    function applyConfig(cfg) {
+      let scopeHtml = "";
+      if (cfg.ask_scope_configuration_error) {
+        scopeHtml =
+          ' <span class="badge warn">ASK_ALLOWED_ORGANIZATION_IDS invalid</span> — check server .env: ' +
+          escapeHtml(String(cfg.ask_scope_configuration_error));
+      } else if (cfg.ask_allowed_organization_ids && cfg.ask_allowed_organization_ids.length) {
+        scopeHtml =
+          ' <span class="badge warn">Ask org scope</span> — only organisation_id in [' +
+          cfg.ask_allowed_organization_ids.join(", ") +
+          "] for POST /api/ask.";
+      }
+      if (cfg.governance_scope_hint_active || cfg.governance_scope_hint_configured) {
+        scopeHtml += ' <span class="badge ok">Governance NL→SQL hints</span> active (file and/or GOVERNANCE_TEST_SCOPE_HINT).';
+      }
+      $("modeLine").innerHTML = cfg.jwt_required
+        ? '<span class="badge warn">JWT mode</span> — set Bearer token below (or mint dev token).' + scopeHtml
+        : '<span class="badge ok">Legacy mode</span> — organization_id is sent in the JSON body.' + scopeHtml;
+      const orgLabel = $("wrapOrg").querySelector("label");
+      if (cfg.jwt_required && cfg.dev_token_available) {
+        $("wrapOrg").hidden = false;
+        orgLabel.textContent = "Organization ID (for dev-token mint only)";
+      } else if (cfg.jwt_required) {
+        $("wrapOrg").hidden = true;
+      } else {
+        $("wrapOrg").hidden = false;
+        orgLabel.textContent = "Organization ID (legacy mode)";
+      }
+      $("wrapToken").hidden = !cfg.jwt_required;
+      $("btnDevToken").hidden = !(cfg.dev_token_available);
+      if (cfg.schema_slice_enabled) {
+        const sm = cfg.schema_slice_mode ? " (" + cfg.schema_slice_mode + ")" : "";
+        $("modeLine").insertAdjacentHTML(
+          "beforeend",
+          ' <span class="badge ok">Schema slicing ON' + sm + "</span>"
+        );
+      }
+      if (cfg.rbac_table_policy_error) {
+        $("modeLine").insertAdjacentHTML(
+          "beforeend",
+          ' <span class="badge warn">RBAC policy file</span> — ' +
+            escapeHtml(String(cfg.rbac_table_policy_error))
+        );
+      } else if (cfg.rbac_table_policy_active) {
+        $("modeLine").insertAdjacentHTML(
+          "beforeend",
+          ' <span class="badge warn">Table RBAC ON</span> — JWT role or legacy effective_role required.'
+        );
+      }
+      $("wrapDevRole").hidden = !cfg.jwt_required || !cfg.dev_token_available;
+      $("wrapEffectiveRole").hidden =
+        cfg.jwt_required || !(cfg.rbac_table_policy_active || cfg.rbac_table_policy_error);
+    }
+
+    async function getJson(path, opts = {}) {
+      const r = await fetch(path, { ...opts, headers: { Accept: "application/json", ...opts.headers } });
+      const text = await r.text();
+      let data;
+      try { data = text ? JSON.parse(text) : null; } catch { data = { _raw: text }; }
+      if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data));
+      return data;
+    }
+
+    $("btnHealth").onclick = async () => {
+      $("quickOut").hidden = true;
+      setStatus("Loading…");
+      try {
+        const data = await getJson("/health");
+        $("quickOut").hidden = false;
+        $("quickOut").textContent = JSON.stringify(data, null, 2);
+        setStatus("OK", "success");
+      } catch (e) {
+        setStatus(String(e.message), "error");
+      }
+    };
+
+    $("btnDbSmoke").onclick = async () => {
+      $("quickOut").hidden = true;
+      setStatus("Loading…");
+      try {
+        const data = await getJson("/db-smoke");
+        $("quickOut").hidden = false;
+        $("quickOut").textContent = JSON.stringify(data, null, 2);
+        setStatus("OK", "success");
+      } catch (e) {
+        setStatus(String(e.message), "error");
+      }
+    };
+
+    function roleSlugForRbac(roleName) {
+      if (!roleName) return "";
+      const s = String(roleName).trim().toLowerCase();
+      if (s.includes("project manager") || s === "pm") return "pm";
+      if (s.includes("viewer") || s.includes("read")) return "viewer";
+      if (s.includes("admin")) return "admin";
+      return s.replace(/\s+/g, "_").replace(/[^a-z0-9_]/g, "");
+    }
+
+    function applyResolvedMatch(first) {
+      $("orgId").value = String(first.organization_id);
+      $("orgResolvedPanel").hidden = false;
+      $("resolvedOrgLine").textContent =
+        first.organization_id +
+        " — " +
+        (first.organization_name || "(no name)") +
+        " (via " +
+        first.match_source +
+        ")";
+      const userBits = [];
+      if (first.full_name) userBits.push(first.full_name);
+      if (first.username) userBits.push("@" + first.username);
+      if (first.user_id != null) userBits.push("UserID " + first.user_id);
+      if (first.personnel_name) userBits.push(first.personnel_name);
+      if (first.personnel_number) userBits.push("Personnel " + first.personnel_number);
+      $("resolvedUserLine").textContent = userBits.length ? userBits.join(" · ") : "—";
+      $("resolvedRoleLine").textContent = first.user_role_name
+        ? first.user_role_name + (first.user_role_id != null ? " (id " + first.user_role_id + ")" : "")
+        : "— (personnel-only match; no app user role)";
+      const er = $("effectiveRole");
+      if (er && !er.hidden && first.user_role_name) {
+        const slug = roleSlugForRbac(first.user_role_name);
+        if (slug && !er.value.trim()) er.value = slug;
+      }
+      const dr = $("devRole");
+      if (dr && !dr.hidden && first.user_role_name) {
+        const slug = roleSlugForRbac(first.user_role_name);
+        if (slug && !dr.value.trim()) dr.value = slug;
+      }
+    }
+
+    let resolveDebounceTimer = null;
+
+    async function resolveEmployeeNow() {
+      const emp = $("employeeId").value.trim();
+      if (!emp) {
+        $("orgResolvedPanel").hidden = true;
+        setStatus("Enter an employee id or name.", "error");
+        return;
+      }
+      setStatus("Resolving employee…");
+      $("resolveOut").hidden = true;
+      try {
+        const data = await getJson("/api/auth/resolve-employee", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ employee_id: emp }),
+        });
+        $("resolveOut").hidden = false;
+        $("resolveOut").textContent = JSON.stringify(data, null, 2);
+        if (data.match_count === 0) {
+          $("orgResolvedPanel").hidden = true;
+          setStatus("No matches for that employee.", "error");
+          return;
+        }
+        if (data.match_count > 1) {
+          setStatus(
+            data.match_count + " matches — using the first; see JSON below.",
+            ""
+          );
+        }
+        applyResolvedMatch(data.matches[0]);
+        const first = data.matches[0];
+        setStatus(
+          "Organisation " +
+            first.organization_id +
+            " (" +
+            (first.organization_name || "") +
+            ") loaded." +
+            (first.user_role_name ? " Role: " + first.user_role_name + "." : "") +
+            " Mint dev token if using JWT.",
+          "success"
+        );
+      } catch (e) {
+        $("orgResolvedPanel").hidden = true;
+        setStatus(String(e.message), "error");
+      }
+    }
+
+    $("btnResolveEmployee").onclick = () => resolveEmployeeNow();
+
+    $("employeeId").addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        resolveEmployeeNow();
+      }
+    });
+
+    $("employeeId").addEventListener("input", () => {
+      if (resolveDebounceTimer) clearTimeout(resolveDebounceTimer);
+      const emp = $("employeeId").value.trim();
+      if (emp.length < 2) {
+        $("orgResolvedPanel").hidden = true;
+        return;
+      }
+      resolveDebounceTimer = setTimeout(() => resolveEmployeeNow(), 700);
+    });
+
+    $("btnDevToken").onclick = async () => {
+      const org = parseInt($("orgId").value, 10);
+      if (!org || org < 1) {
+        setStatus("Enter organization_id in the (legacy) field first, or type a number in org field.", "error");
+        return;
+      }
+      setStatus("Minting dev token…");
+      try {
+        const roleTrim = $("devRole").value.trim();
+        const payload = { organization_id: org };
+        if (roleTrim) {
+          payload.role = roleTrim;
+        }
+        const data = await getJson("/api/auth/dev-token", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        $("bearer").value = data.access_token || "";
+        setStatus("Dev token pasted into Bearer field.", "success");
+      } catch (e) {
+        setStatus(String(e.message), "error");
+      }
+    };
+
+    $("btnAsk").onclick = async () => {
+      const q = $("question").value.trim();
+      if (q.length < 3) {
+        setStatus("Question must be at least 3 characters.", "error");
+        return;
+      }
+      setStatus("Asking…");
+      $("tableWrap").hidden = true;
+      $("tableWrap").innerHTML = "";
+      $("btnShowData").disabled = true;
+      $("btnShowData").textContent = "Show data table";
+      $("metaLine").textContent = "Waiting for response…";
+
+      let cfg;
+      try { cfg = await loadConfig(); } catch (e) {
+        setStatus("Config failed: " + e.message, "error");
+        return;
+      }
+
+      const headers = { "Content-Type": "application/json", Accept: "application/json" };
+      let body;
+
+      if (cfg.jwt_required) {
+        const tok = $("bearer").value.trim();
+        if (!tok) {
+          setStatus("JWT mode: paste a Bearer token or mint one with dev-token.", "error");
+          return;
+        }
+        headers.Authorization = "Bearer " + tok;
+        body = JSON.stringify({
+          question: q,
+          include_summary: $("chkIncludeSummary").checked,
+        });
+      } else {
+        const org = parseInt($("orgId").value, 10);
+        if (!org || org < 1) {
+          setStatus("Enter a valid organization_id.", "error");
+          return;
+        }
+        const legacyBody = {
+          question: q,
+          organization_id: org,
+          include_summary: $("chkIncludeSummary").checked,
+        };
+        const er = $("effectiveRole").value.trim();
+        if (cfg.rbac_table_policy_active && er) {
+          legacyBody.effective_role = er;
+        }
+        body = JSON.stringify(legacyBody);
+      }
+
+      try {
+        const r = await fetch("/api/ask", { method: "POST", headers, body });
+        const text = await r.text();
+        let data;
+        try { data = JSON.parse(text); } catch { data = { _raw: text }; }
+        if (!r.ok) {
+          $("rawOut").textContent = JSON.stringify(data, null, 2);
+          $("tabJson").disabled = false;
+          $("tabSql").disabled = true;
+          setResultView("json");
+          setStatus("Error " + r.status + ": " + (data.detail || text), "error");
+          return;
+        }
+        renderAskSuccess(data, q);
+        setStatus("OK — row_count: " + data.row_count, "success");
+      } catch (e) {
+        setStatus(String(e.message), "error");
+        $("rawOut").textContent = String(e);
+        $("tabJson").disabled = false;
+        setResultView("json");
+      }
+    };
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    $("btnDownloadCsv").onclick = () => {
+      if (!lastAsk || !lastAsk.columns || !lastAsk.rows || !lastAsk.rows.length) {
+        setStatus("Run a successful POST /api/ask first.", "error");
+        return;
+      }
+      const cols = lastAsk.columns;
+      const escape = (v) => {
+        const s = v == null ? "" : String(v);
+        if (/[",\n\r]/.test(s)) {
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+        return s;
+      };
+      const lines = [cols.map(escape).join(",")];
+      for (const row of lastAsk.rows) {
+        lines.push(row.map(escape).join(","));
+      }
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ezps_ask_result.csv";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      setStatus("CSV downloaded.", "success");
+    };
+
+    $("btnSummarize").onclick = async () => {
+      if (!lastAsk) {
+        setStatus("Run POST /api/ask successfully first.", "error");
+        return;
+      }
+      setStatus("Summarizing…");
+      try {
+        const r = await fetch("/api/summarize", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(lastAsk),
+        });
+        const text = await r.text();
+        let data;
+        try { data = JSON.parse(text); } catch { data = { _raw: text }; }
+        if (!r.ok) {
+          setStatus("Summarize error " + r.status + ": " + (data.detail || text), "error");
+          $("summaryOut").textContent = typeof data.detail === "string" ? data.detail : JSON.stringify(data, null, 2);
+          return;
+        }
+        $("summaryOut").textContent = data.summary || "";
+        setStatus("Summary ready.", "success");
+      } catch (e) {
+        setStatus(String(e.message), "error");
+      }
+    };
+
+    (function setupSpeech() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const btn = $("btnMic");
+      if (!SR) {
+        btn.disabled = true;
+        btn.title = "Web Speech API not available in this browser";
+        return;
+      }
+      const rec = new SR();
+      rec.lang = "en-GB";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      btn.onclick = () => {
+        try {
+          rec.start();
+          setStatus("Listening… speak your question.", "");
+        } catch (e) {
+          setStatus(String(e.message), "error");
+        }
+      };
+      rec.onresult = (ev) => {
+        const t = (ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || "";
+        const ta = $("question");
+        ta.value = (ta.value ? ta.value.trim() + " " : "") + t.trim();
+        setStatus("Speech added to question.", "success");
+      };
+      rec.onerror = (ev) => {
+        setStatus("Speech error: " + (ev.error || "unknown"), "error");
+      };
+      rec.onend = () => {
+        /* user may start again */
+      };
+    })();
+
+    loadConfig().then(applyConfig).catch((e) => {
+      const msg = (e && e.message) ? String(e.message) : String(e);
+      $("modeLine").innerHTML =
+        '<span class="badge warn">Config failed.</span> ' +
+        escapeHtml(msg) +
+        " — Start the server (<code>uvicorn … --port 8000</code>), then open <code>http://127.0.0.1:8000/ui/</code> (not a downloaded HTML file).";
+      console.error(e);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+EZPS governance test slice (subscriber scope — set OrganisationID via JWT or request; do not invent other tenants).
+
+Scope
+- Restrict analysis to the request OrganisationID / OrganizationID only.
+- Project managers often in scope for behavioural tests: Lawrence Boythorne, Chancellor, Jerry Cruncher, Father Cruncher (resolve via dbo.[User] / dbo.Project.ProjectManager).
+- Live inflight projects are identified by dbo.Project.IsArchived = 0 (or NULL), not by a fixed id list in code.
+- Optional: set GOVERNANCE_LIVE_PROJECT_IDS in .env to a comma-separated ProjectID list your client confirms (e.g. after querying UKPLC inflight). If unset, use IsArchived only.
+- Archived portfolio: dbo.Project.IsArchived = 1 — completed/killed, not live WIP. OMIT from default SQL unless user asks archive/history/all.
+- Unresolved issues (default): RaidIssue.Status=1 on inflight projects only — AND (IsArchived=0 OR IsArchived IS NULL). Do not rank Aspley Heath 8k (533) with live projects unless archive is requested.
+
+Risk scoring (EZPS — not a generic continuous scale)
+- Likelihood and Impact each use only 1, 3, or 5.
+- RiskScore = product of Likelihood × Impact → only 1, 3, 9, 15, or 25. Maximum is 25; never call 9 the highest possible score.
+- Rank open risks with ORDER BY RiskScore DESC; use TOP N. High-severity tag may use score >= 15 but still show 9 when listing "critical" projects unless user asks only for >=15.
+- Open risk: dbo.RaidRisk.Status per RISK_OPEN_STATUS_VALUE in .env (default 1).
+
+Issues (dbo.RaidIssue)
+- Impact and Priority are separate integers (High/Medium/Low style RAG in UI). Do not treat like risk Likelihood×Impact.
+- Status is int — map "open issue" using app docs or DISTINCT Status query.
+
+Workflow (six phases: Initiate, Plan, Design, Build, Handover, Close)
+- Tasks live under phases; RAIDs (issues/risks/deps) are optional per task.
+- Light blue = not started (Status 2, IsTaskStarted=0). Dark blue = started on time. Green = complete.
+- Amber = delay (Status 3 or started + past EndDate). Red = threat (Status 5 when started, or EndDate + ProjectThreshold days late).
+- Later tasks/phases stay light blue until predecessors finish; 2–3 tasks may run in parallel.
+- Pending/overdue/delay: only if IsTaskStarted=1 AND StartDate <= today AND EndDate < today. Never mark not-started or future StartDate tasks as delayed.
+
+Project vs phase RAG
+- Project-level: dbo.Project.Rag — follow RAG_STATUS_MEANING in .env.
+- Phase-level: dbo.ProjectPhase.PhaseStatus — separate from Project.Rag. Phase delay uses same started/start-date rule with QGStartDate/QGFinishDate where applicable.
+
+Contractual milestones and at-risk payments
+- Contractual milestone: dbo.ProjectMilestones.RevenueValue > 0.
+- Same definition for list and SUM(RevenueValue). Link tasks via dbo.ProjectPhaseTask.MilestoneId = ProjectMilestones.MilestoneID where applicable.
+- UK date fields (nvarchar): parse as day/month/year; 01.05.2023 = 1 May 2023, not US month-first.
+- Milestone TYPE (not MilestoneName): join dbo.ProjectMilestones.ProjectMilestoneTypeId → dbo.ProjectMilestoneType.Id for labels (Contractual Payment, Customer Satisfaction, Project Progress, Regulatory Approval, Certification, Other). Never group by MilestoneName when the user asks "milestone type".
+- ProjectMilestoneType is often a SHARED catalog: OrganisationId on the type row may differ from
+  the request Project.OrganizationID. Join on mt.Id only; do NOT filter mt.OrganisationId = request tenant
+  or you get zero rows. Tenant scope stays on dbo.Project.OrganizationID.
+- Met vs missed vs open: milestones are met or missed from TASK evidence — NOT dbo.ProjectMilestones.IsCustomerAccepted. Met when the last linked task dbo.ProjectPhaseTask.ActualFinishDate (UK parse) is on or before the milestone date. Missed when milestone date is before today AND (last ActualFinishDate after milestone date OR incomplete tasks on a phase that has already started). Do not call future/unmet milestones "missed" when linked tasks are still not-started in later phases; those are OPEN. Return open_milestone_count separately from missed_milestone_count.
+- Milestone root-cause / "why missed" questions on live portfolio: default (IsArchived=0 OR IsArchived IS NULL); do not pull archived projects unless user asks archive/history.
+- Common causes of missed contractual milestones: RAID is NOT on the milestone row. Chain = Milestone → Task (MilestoneId) → open RaidRisk/Issue/Dependency/Assumption on that Task. Always count missed contractual milestones (RevenueValue>0); LEFT JOIN causes via tasks — never INNER JOIN RAID only and return empty when milestones were missed but have no open RAID.
+
+Schedule / delivery
+- Customer delivery date is often dbo.Project.ExpectedCompletionDate (verify in schema excerpt).
+- Compare ActualCompletiondDate and ExpectedCompletionDate when judging if a project delivered on time.
+- Overdue task: IsTaskCompleted = 0, IsDeleted = 0, dbo.ProjectPhaseTask.EndDate parsed UK-first (TRY_CONVERT style 104) before today.
+- Threat to project (legend red): same overdue condition AND days late >= dbo.Project.ProjectThreshold (if threshold is 0, use 1 day).
+- Q1a: TOP 1 inflight project by overdue_task_count then threat_to_project_task_count — never invent a combined "risk score" from task counts; RAID RiskScore max is 25 (Q1c/Q4).
+
+Phases
+- Only one phase should be actively in progress; template creates six phases but do not report all as simultaneously active without evidence.
+
+Quality gate delays by phase (dbo.ProjectPhase.QGFinishDate)
+- LIVE/inflight: count phases where planned QGFinishDate < today AND the gate is still open
+  (IsQGActive=1 OR IsActive=1 OR no completed Quality Gate / QG task with ActualFinishDate).
+- ARCHIVE/closed: NEVER use QGFinishDate < GETDATE() alone — almost every archived phase has a past
+  planned date, so every PhaseName gets ~archive project count (e.g. ~244). That is NOT a delay ranking.
+- ARCHIVE delay = actual close AFTER planned QGFinishDate. Actual close = ActualFinishDate of a task whose
+  TaskName contains 'Quality Gate' or 'QG'; else MAX(ActualFinishDate) of completed tasks in that phase.
+- "Least" quality gate delays: return all six phases with zero-fill (LEFT JOIN), ORDER BY count ASC —
+  do not return only the single phase that had any delays and call it "least".
+- State live vs archive in the answer; ask/clarify if the question does not specify.
+
+RAID aggregation
+- When counting "concentration" of risks and issues per phase, return open_risk_count and open_issue_count separately; do not add them into one wrong total unless user asks for combined RAID count.
+- Risk→issue: no direct FK; optional Risk ID in issue text only.
+
+Suppliers (discover from schema — multiple tables, not only InventorySupplier)
+- Master: dbo.InventorySupplier. Region for "by region": usually Supplier.City.
+- IMPORTANT: InventorySupplier.OrgnizationID is often a SHARED catalog (not the project tenant).
+  Join suppliers ON SupplierID (+ IsDeleted) only — do NOT require s.OrgnizationID = project tenant or late/defect rows disappear.
+  Tenant scope stays on dbo.Project.OrganizationID via ProjectCost → Project.
+- Performance / delivery KPIs: prefer dbo.ProjectCost joined to dbo.Project on ProjectID + OrganizationID (SupplierId, PlannedDeliveryDate, ActualDeliveryDate, Budget, ActualCost, VarianceAgainstBudget, IsSpecificationMet, IsDefectFree, IsQuantityMet).
+- Supplier delivery late: ActualDeliveryDate > PlannedDeliveryDate by 1+ day on dbo.ProjectCost lines — NOT dbo.Project.ActualCompletiondDate vs ExpectedCompletionDate.
+- "Increasing delivery delays": MoM late_line_count from ProjectCost with LAG; prior month IS NOT NULL (never LAG(...,0)). Include archive. Prefer DD wording with time window: most delays over past week/month/3/6 months.
+- Supplier defects / QA: any of IsSpecificationMet=0, IsDefectFree=0, IsQuantityMet=0 on ProjectCost — NOT dbo.RaidIssue and not dbo.ProjectDefect as primary (Openreach-style; often empty; column SuppierID). "Increasing defect rates": MoM QA failure rate with LAG; prior month IS NOT NULL; include archive.
+- VarianceAgainstBudget (DD): under budget is fine; OVER budget is NEGATIVE. Overrun = VarianceAgainstBudget < 0 OR ActualCost > Budget; sum ABS(negative variance) or ActualCost-Budget. Suppliers trending more negative are a commercial risk.
+- Cost overrun by supplier: use negative variance / ActualCost > Budget as above; state live vs archive and time window when ambiguous. Zero rows = no data under filters — not "no overruns in the business".
+- Cost commitment / "best cost commitment": ALWAYS filter portfolio explicitly —
+  live: (IsArchived=0 OR IsArchived IS NULL); archive: IsArchived=1. If both questions return identical
+  rows, the SQL omitted IsArchived. Always return SUM(Budget), SUM(ActualCost), total_cost_variation
+  (Actual−Budget: + overspend, − underspend). Only score lines with ActualCost IS NOT NULL AND ActualCost > 0
+  (and Budget present) — £0 actual with Budget>0 is incomplete booking, not "met commitment".
+- dbo.Project.SupplierID is often NULL even when ProjectCost has supplier lines — do not rely on Project.SupplierID alone.
+- Live UKPLC projects often have zero ProjectCost rows; supplier history is usually on archived projects — say so and include archive when the question needs trends.
+- Also in schema: SupplierPerformanceHistory (snapshots/JsonText), SupplierTaskRateCard, ProjectDefectSupplier, WorkOrderDetail, ProjectSite — pick columns that exist in the excerpt.
+- Do NOT add fibre, route, or metre filters unless the user asks.
+- "Perform best": rank suppliers by an explicit KPI (quality %, on-time, compliant lines) — do not dump every PM×supplier pair including 0% compliant as "best".
+- "Perform best by region": there is usually no Region table (DD). InventorySupplier.City is only a weak proxy. If live has no ProjectCost / Project.SupplierID, empty is correct (pre-procurement). Do NOT silently remap region → project manager. DD's better questions are Q1 live / Q2 archive: quality delivery by Project manager.
+- Suppliers best by Project manager (quality delivery): ProjectCost + Project.ProjectManager → User.FullName. KPIs: IsSpecificationMet, IsDefectFree, IsQuantityMet, ActualDeliveryDate vs PlannedDeliveryDate, VarianceAgainstBudget (>=0 and ActualCost <= Budget). Return rates and ORDER BY overall_quality_percent DESC. LIVE must filter (IsArchived=0 OR NULL); ARCHIVE IsArchived=1. If live and archive return the same rows, IsArchived was omitted. Empty live is valid.
+- "Contractual milestones most likely to be missed": RevenueValue > 0; prefer predictive ranking of open/future milestones by linked overdue/threat tasks + open RAID. Separately report already-missed past milestones with task evidence. Do not conflate "already missed" with "likely to miss".
+- "Highest probability of missing their next milestone": next = soonest milestone NOT YET MET (task ActualFinishDate evidence). Exclude already-met. Rank by overdue/threat/RAID on linked tasks. Also return already_missed_milestone_count (DD: next can still be met later while earlier milestones were missed). Do not INNER JOIN only overdue and return empty when open next milestones exist.
+
+Unexplained delays (late tasks with no open RAID on the task)
+- Late/overdue task: same started + EndDate rules as above (IsTaskStarted=1, not Status 2, EndDate before today) — EZPS amber/overdue. Includes tasks that may also be red/threat if past ProjectThreshold; do not use red-only unless the question asks for threat tasks.
+- Has RAID on task: open RaidRisk, RaidIssue, or RaidDependency with matching TaskID (Status=1, IsDeleted=0).
+- Rank project managers by unexplained_delay_tasks_count DESC first (alias late_tasks_with_no_raid is fine); proportion is secondary. Name who has the most unexplained delays by count (e.g. Father Cruncher with 3), not only 100% proportion on fewer tasks — even when the user asks for "highest proportion".
+
+Profitability and variance
+- Planned margin ≈ RevenueExVAT − ProjectBudgetExVAT per project. Actual margin needs dbo.Project.ActulBudgetSpend and/or dbo.ProjectCost actuals — live UKPLC projects early in lifecycle (pre-Build / no PO) often have NULL/zero spend; say margin cannot be measured yet (DD).
+- "Customers consistently deliver profitable projects": DD — planned Revenue−Budget is NOT true profit. Use dbo.ProjectCost ActualCost (lines with ActualCost > 0). True profit = RevenueExVAT − SUM(ActualCost); also return true_profit_percent. Rank by true profit; show planned profit separately. Include archive; live often has no cost lines.
+- "Increasingly / less profitable" customers: only rank projects where ActulBudgetSpend IS NOT NULL (usually archive or post-PO). Do NOT conclude "no unprofitable projects" or invent MoM profit trends from planned Revenue/Budget alone when spend is null.
+- Without monthly spend history, report measurable actual_profit_margin (RevenueExVAT − ActulBudgetSpend) — do not claim "becoming increasingly" without time-series evidence.
+- "Profitability variance by project type" means measurable actual margin (Revenue − ProjectCost.ActualCost) only where ActualCost > 0 — never SUM all live project planned Revenue−Budget into one ProjectTypeID total.
+- Change requests: dbo.CR + dbo.CRDetail (ProjectId → Project → Customer). Count CRs per customer for live vs archive. Do not claim there is no CR module. ChangePlan is not the project CR log.
+- Pareto 80/20: if the top 20% of PMs/suppliers/etc. do not account for ~80% of the measure, say the 80/20 split is not met; still name the top contributor.
+- Project-manager performance on high-value projects: split into TWO outputs, not one blended success %:
+  (1) archived/completed on-time completion rate; (2) inflight risk posture (overdue/threat/open RAID counts).
+  Do not label inflight "healthy/no RAID" as delivery success.
+
+PM on-time task completion trends (improving / deteriorating)
+- On-time completed task: IsTaskCompleted=1 AND ActualFinishDate <= planned EndDate (UK parse).
+- Keep the current 3-month KPI: current_period_on_time_tasks / current_period_total_tasks (DD-approved).
+- Do NOT claim Improving/Deteriorating from calendar MoM unless previous_period_total_tasks > 0.
+  If prior window is empty, say "Current period only — trend not measurable" and still report current rates.
+- Also include phase-matched history in the SAME SELECT (no UNION): for each PM, take their active live
+  PhaseName (IsActive/IsQGActive), measure on-time rate on that PhaseName in their last 10 archived projects,
+  and compare to current live completed-task on-time in that phase (vs_own_phase_history =
+  Above history / In line / Below history / Insufficient history).
+- Prefer ranking/improving narrative from vs_own_phase_history when calendar prior period is empty.
+
+Business unit / customer milestone success
+- "Business unit" usually means dbo.Customer.CustomerName — there is no separate business-unit table.
+- Milestone success = met vs missed (task ActualFinishDate rule) — not IsCustomerAccepted rate.
+- Prefer customer/PM met vs missed counts (live and/or archive) — never 0% success from unaccepted flags.
+
+Task types and risks
+- Prefer TaskName (+ PhaseName) when answering "task types" with risks — not raw TaskType int alone.
+- DD: first task after each quality gate is often "Task 1"; risks there may cascade from prior phase/QG delay.
+
+Delivery reliability / predictable phases / project delays
+- "Highest delivery reliability" for PMs: include ALL completed projects with ActualCompletiondDate (live completed + archive), not inflight-only.
+- Phase predictability (DD): ALL live + archived projects. Rank by (1) most tasks completed on time,
+  (2) fewest completed late, (3) fewest RAID on phase tasks (Risk/Issue/Dependency/Assumption, IsDeleted=0 —
+  not open-only, archive RAIDs are often closed). Do NOT call Design/Build/Handover/Close "most predictable"
+  because they have 0 overdue and 0% complete on live WIP. Zero-fill all six phases; phases with 0 completed
+  tasks rank last (insufficient evidence), not first.
+- "Most delivery delays": return ProjectID/ProjectName (live overdue/threat; archive late ActualFinishDate>EndDate). Do not answer with ProjectTypeID alone when the user wants which project.
+
+On-time probability (named project)
+- Customer commit ≈ ExpectedCompletionDate. App predicted finish ≈ PredictedCompletionDate (moves as phases close early/late).
+- Compare PredictedCompletionDate to ExpectedCompletionDate; also show PlannedCompletionDate. Optional: PM archive on-time rate on similar completed projects. Do not invent % without evidence.
+- Milestone achievement probability for a PM: met/missed rates (task evidence), preferably archive history — not "unaccepted" / IsCustomerAccepted counts.
+
+Output
+- Prefer aggregates (COUNT, TOP N) before long lists. Return ProjectID, ProjectName, and proof columns for audit.
+- When row_count=0 or diagnostic counts are zero, report missing data under stated filters; do not claim the business has no delays, overruns, or defects.

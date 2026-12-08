@@ -1,0 +1,25 @@
+name: cost_commitment
+description: Supplier cost commitment rate with planned/actual/variation totals
+compiler_key: cost_commitment
+certified: true
+intent: ANALYTICAL
+formula: |
+  Only lines with Budget IS NOT NULL AND ActualCost IS NOT NULL AND ActualCost > 0.
+  Met = ActualCost <= Budget AND ISNULL(VarianceAgainstBudget,0) >= 0.
+  Always return SUM(Budget), SUM(ActualCost), variation (Actual−Budget).
+source_entities: [project_cost, project, inventory_supplier]
+required_joins: [project_cost_to_project, project_cost_to_supplier]
+allowed_dimensions: [supplier]
+default_dimensions: [supplier]
+default_scope: live
+allowed_scopes: [live, archive]
+empty_live_ok: true
+empty_live_ok_reason: "Live may have no booked ActualCost > 0 lines."
+synonyms:
+  - cost commitment
+  - best cost commitment
+  - meet cost commitment
+  - suppliers cost commitment
+verified_goldens:
+  - 60_supplier_best_cost_commitment_live.sql
+  - 61_supplier_best_cost_commitment_archive.sql

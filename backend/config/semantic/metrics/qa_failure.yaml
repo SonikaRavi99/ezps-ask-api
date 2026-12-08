@@ -1,0 +1,26 @@
+name: qa_failure
+description: Supplier QA failures on ProjectCost (spec / defect-free / quantity)
+compiler_key: qa_failure
+certified: true
+intent: ANALYTICAL
+formula: |
+  QA failure line = IsSpecificationMet=0 OR IsDefectFree=0 OR IsQuantityMet=0.
+source_entities: [project_cost, project, inventory_supplier]
+required_joins: [project_cost_to_project, project_cost_to_supplier]
+allowed_dimensions: [supplier]
+default_dimensions: [supplier]
+default_scope: all
+allowed_scopes: [live, archive, all]
+empty_live_ok: true
+empty_live_ok_reason: "Live projects may have no ProjectCost QA lines yet."
+synonyms:
+  - defect rates
+  - QA failures
+  - suppliers defects
+  - quality or cost problems
+  - quality assurance criteria
+  - increasing defect rates
+verified_goldens:
+  - 29_supplier_defects_and_cost_variance_projectcost.sql
+  - 36_supplier_defect_rates_projectcost_qa.sql
+  - 46_supplier_increasing_defect_rates_mom.sql

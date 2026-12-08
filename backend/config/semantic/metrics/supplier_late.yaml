@@ -1,0 +1,29 @@
+name: supplier_late_deliveries
+description: Supplier delivery delays from ProjectCost planned vs actual delivery dates
+compiler_key: supplier_late_deliveries
+certified: true
+intent: ANALYTICAL
+formula: |
+  Late line = ActualDeliveryDate > PlannedDeliveryDate on dbo.ProjectCost.
+  NOT Project.ActualCompletiondDate / ExpectedCompletionDate.
+source_entities: [project_cost, project, inventory_supplier]
+required_joins: [project_cost_to_project, project_cost_to_supplier]
+allowed_dimensions: [supplier]
+default_dimensions: [supplier]
+default_scope: all
+allowed_scopes: [live, archive, all]
+empty_live_ok: true
+empty_live_ok_reason: "Live UKPLC projects are often pre-procurement with zero ProjectCost lines."
+synonyms:
+  - supplier delivery delays
+  - suppliers late delivery
+  - supplier late deliveries
+  - late supplier deliveries
+  - late supplier delivery
+  - increasing delivery delays
+  - which suppliers have the most delivery delays
+verified_goldens:
+  - 28_supplier_delivery_delays_projectcost.sql
+  - 45_supplier_increasing_delivery_delays_mom.sql
+  - 48_supplier_most_delivery_delays_past_month.sql
+  - 56_supplier_consistently_meet_delivery_projectcost.sql

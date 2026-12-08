@@ -1,0 +1,32 @@
+{
+  "always": ["Organisation"],
+  "modules": {
+    "MyTasks": ["Project", "ProjectPhase", "ProjectPhaseTask", "User"],
+    "UpdateTaskOwners": ["ProjectPhaseTask", "User", "Project"],
+    "Raid": ["RaidRisk", "RaidIssue", "RaidDependency", "RaidAssumption", "Project", "ProjectPhaseTask"],
+    "RaidLibrary": ["RaidRisk", "RaidIssue", "RaidDependency", "RaidAssumption"],
+    "ProjectCost": ["ProjectCost", "InventorySupplier", "Project"],
+    "ProjectCostandBudgetAnalysis": ["ProjectCost", "Project"],
+    "PortfolioFinance": ["ProjectCost", "Project", "Customer"],
+    "PortfolioFinanceArchive": ["ProjectCost", "Project", "Customer"],
+    "PortfolioFinanceHistory": ["ProjectCost", "Project", "Customer"],
+    "SupplierDetails": ["InventorySupplier", "ProjectCost", "Project"],
+    "PortfolioSupplierTable": ["InventorySupplier", "ProjectCost", "Project"],
+    "ProjectMilestoneLog": ["ProjectMilestones", "ProjectMilestoneType", "Project", "ProjectPhaseTask"],
+    "CustomerDetails": ["Customer", "Project"],
+    "Users": ["User", "UserRole"],
+    "UsersAdvance": ["User", "UserRole"],
+    "InflightPortfolio": ["Project", "User", "Customer"],
+    "ProjectsArchive": ["Project", "User", "Customer"],
+    "Projects": ["Project", "User", "Customer"],
+    "ProjectDetails": ["Project", "User", "Customer"],
+    "ProjectPlan": ["Project", "ProjectPhase", "ProjectPhaseTask"],
+    "ProjectHealth": ["Project", "RaidRisk", "RaidIssue"],
+    "ProjectTeam": ["ProjectPersonnel", "User", "Project"],
+    "InflightPhaseView": ["ProjectPhase", "Project"],
+    "ProjectDefects": ["ProjectCost", "Project"],
+    "SiteInspectionQa": ["ProjectCost", "Project"],
+    "EstimateRateCard": ["ProjectCost", "InventorySupplier"],
+    "SupplierRateCard": ["InventorySupplier", "ProjectCost"]
+  }
+}

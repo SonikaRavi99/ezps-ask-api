@@ -1,0 +1,44 @@
+# EZPS Semantic Layer — dimensions
+version: 1
+
+dimensions:
+  project_manager:
+    description: Project manager display name
+    entity: user
+    column: FullName
+    join_via: project.ProjectManager → user.UserID
+    output_alias: project_manager_name
+
+  supplier:
+    description: Supplier identity and name from catalog
+    entity: inventory_supplier
+    columns: [SupplierID, SupplierName]
+    join_via: project_cost.SupplierId → inventory_supplier.SupplierID
+    notes: "Shared catalog — join on SupplierID + IsDeleted only."
+
+  customer:
+    description: Customer name
+    entity: customer
+    column: CustomerName
+    join_via: project.CustomerID → customer.CustomerID
+    output_alias: customer_name
+
+  phase_name:
+    description: Phase name (Initiate, Plan, Design, Build, Handover, Close)
+    entity: project_phase
+    column: PhaseName
+    output_alias: PhaseName
+
+  project:
+    description: Project identity
+    entity: project
+    columns: [ProjectID, ProjectName]
+
+  portfolio_scope:
+    description: Live vs archive portfolio (not a physical column alone)
+    entity: project
+    column: IsArchived
+    values:
+      live: "(IsArchived = 0 OR IsArchived IS NULL)"
+      archive: "IsArchived = 1"
+      all: "no IsArchived filter"

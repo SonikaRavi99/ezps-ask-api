@@ -1,0 +1,73 @@
+# Cross-cutting EZPS business rules (authoritative; do not duplicate in prompts)
+version: 1
+
+rules:
+  tenant:
+    description: Always scope project-domain queries via dbo.Project.OrganizationID
+    predicate: "p.OrganizationID = {organization_id} AND p.IsDeleted = 0"
+
+  portfolio:
+    live: "(p.IsArchived = 0 OR p.IsArchived IS NULL)"
+    archive: "p.IsArchived = 1"
+    all: "1=1"
+
+  late_task:
+    description: >
+      Started incomplete task past planned EndDate (EZPS amber/overdue).
+      Not-started light-blue (Status 2 / IsTaskStarted=0) is never overdue.
+    source: golden_queries/26_unexplained_delays_by_project_manager.sql
+    predicate: >
+      t.IsDeleted = 0 AND t.IsTaskCompleted = 0 AND t.IsTaskStarted = 1
+      AND t.Status NOT IN (2)
+      AND COALESCE(TRY_CONVERT(date, t.EndDate, 104), TRY_CONVERT(date, t.EndDate)) < CAST(GETDATE() AS date)
+
+  supplier_late:
+    description: ProjectCost ActualDeliveryDate > PlannedDeliveryDate (1+ day)
+    source: golden_queries/28_supplier_delivery_delays_projectcost.sql
+
+  qa_failure:
+    description: Any of IsSpecificationMet / IsDefectFree / IsQuantityMet unchecked (0)
+    source: golden_queries/29_supplier_defects_and_cost_variance_projectcost.sql
+
+  variance_over_budget:
+    description: >
+      VarianceAgainstBudget is NEGATIVE when over budget (DD).
+      Overrun = VarianceAgainstBudget < 0 OR ActualCost > Budget.
+    source: golden_queries/29_supplier_defects_and_cost_variance_projectcost.sql
+
+  true_profit:
+    description: >
+      Actual profit margin (user screens) = RevenueExVAT − SUM(ProjectCost.ActualCost)
+      where ActualCost > 0. Default grain is project. Planned profit =
+      RevenueExVAT − ProjectBudgetExVAT is forecast only. Do not treat
+      "consistently profitable" as this metric.
+    source: golden_queries/62_customers_true_profit_from_projectcost.sql
+
+  cost_commitment:
+    description: >
+      Score only lines with Budget present and ActualCost IS NOT NULL AND ActualCost > 0.
+      Met when ActualCost <= Budget AND VarianceAgainstBudget >= 0.
+    source: golden_queries/60_supplier_best_cost_commitment_live.sql
+
+  quality_gate_delay_live:
+    description: Planned QGFinishDate < today on open/active gate (inflight only)
+    source: golden_queries/39_quality_gate_delays_by_phase_inflight.sql
+
+  quality_gate_delay_archive:
+    description: Actual QG/task close AFTER planned QGFinishDate (never past-planned alone)
+    source: golden_queries/40_quality_gate_delays_by_phase_archive.sql
+
+  shared_catalogs:
+    inventory_supplier: "Join on SupplierID only — never require OrgnizationID = project tenant"
+    project_milestone_type: "Join on Id only — never require OrganisationId = project tenant"
+
+ambiguities:
+  - id: region_entity
+    status: unresolved
+    note: "DD — no Region table in EZPS DB. InventorySupplier.City is only a weak proxy."
+  - id: phase_status_codes
+    status: unresolved
+    note: "PhaseStatus integer colour mapping is tenant-defined; do not invent Green/Amber/Red without RAG_STATUS_MEANING / product sign-off."
+  - id: risk_to_issue_fk
+    status: unresolved
+    note: "No direct Risk→Issue FK; conversion rates must not be fabricated."

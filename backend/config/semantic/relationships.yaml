@@ -1,0 +1,52 @@
+# EZPS Semantic Layer — approved join paths (current development schema)
+# Note: avoid YAML key "on" (boolean true in YAML 1.1); use join_on.
+version: 1
+
+relationships:
+  - name: project_cost_to_project
+    from_entity: project_cost
+    to_entity: project
+    join_type: INNER
+    join_on: "pc.ProjectID = p.ProjectID"
+    required_filters_on_target:
+      - "p.IsDeleted = 0"
+      - "p.OrganizationID = {organization_id}"
+
+  - name: project_cost_to_supplier
+    from_entity: project_cost
+    to_entity: inventory_supplier
+    join_type: INNER
+    join_on: "s.SupplierID = pc.SupplierId AND s.IsDeleted = 0"
+    notes: "Do NOT add s.OrgnizationID = tenant (shared catalog)."
+
+  - name: project_to_customer
+    from_entity: project
+    to_entity: customer
+    join_type: LEFT
+    join_on: "c.CustomerID = p.CustomerID AND c.IsDeleted = 0"
+
+  - name: project_to_project_manager
+    from_entity: project
+    to_entity: user
+    join_type: LEFT
+    join_on: "u.UserID = p.ProjectManager AND u.IsDeleted = 0"
+    notes: "User.OrganisationID UK spelling; optional OrganisationID filter on User."
+
+  - name: project_to_phase
+    from_entity: project
+    to_entity: project_phase
+    join_type: INNER
+    join_on: "ph.ProjectID = p.ProjectID AND ph.IsDeleted = 0"
+
+  - name: phase_to_task
+    from_entity: project_phase
+    to_entity: project_phase_task
+    join_type: INNER
+    join_on: "t.PhaseID = ph.PhaseID AND t.IsDeleted = 0"
+
+  - name: milestone_to_type
+    from_entity: project_milestones
+    to_entity: project_milestone_type
+    join_type: INNER
+    join_on: "mt.Id = m.ProjectMilestoneTypeId AND mt.IsDeleted = 0"
+    notes: "Shared catalog — do not filter mt.OrganisationId to project tenant."

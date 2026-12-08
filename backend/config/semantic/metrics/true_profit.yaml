@@ -1,0 +1,37 @@
+name: true_profit
+description: >
+  Actual profit margin (EZPS user screens) — RevenueExVAT minus ProjectCost ActualCost.
+  "True profit" is an alias, not screen wording.
+compiler_key: true_profit
+certified: true
+intent: ANALYTICAL
+formula: |
+  actual_profit_margin_amount = RevenueExVAT − SUM(ProjectCost.ActualCost)
+  where ActualCost IS NOT NULL AND ActualCost > 0.
+  Also return percent of revenue.
+  Planned profit (Revenue − ProjectBudgetExVAT) is forecast only — not actual margin.
+  Default grain is by project (user screen); roll up to customer or project manager when asked.
+source_entities: [project, project_cost, customer]
+required_joins: [project_cost_to_project, project_to_customer]
+allowed_dimensions: [project, customer, project_manager]
+default_dimensions: [project]
+default_scope: all
+allowed_scopes: [live, archive, all]
+empty_live_ok: true
+empty_live_ok_reason: "Live pre-Build projects often have no ActualCost lines; empty is valid."
+synonyms:
+  - actual profit margin
+  - actual profit
+  - actual_profit_margin
+  - true profit
+  - true_profit
+  - true profit margin
+  - revenue minus actual cost
+  - profit from project cost
+verified_goldens:
+  - 62_customers_true_profit_from_projectcost.sql
+  - 47_customers_measurable_profit_margin.sql
+  - 27_project_profit_margin_per_project.sql
+notes: |
+  Product (David, Oct 2026): user screens say Actual Profit Margin, by project,
+  aggregatable to portfolio. Consistently profitable is not a screen term — do not synonym it.

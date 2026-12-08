@@ -1,0 +1,27 @@
+name: late_task_count
+description: Count of late (amber/overdue) started incomplete tasks
+compiler_key: late_task_by_pm
+certified: true
+intent: ANALYTICAL
+formula: |
+  Late task = IsTaskStarted=1, IsTaskCompleted=0, Status NOT IN (2),
+  EndDate < today (TRY_CONVERT 104). Not-started light-blue never overdue.
+source_entities: [project, project_phase_task, user]
+required_joins: [project_to_project_manager]
+allowed_dimensions: [project_manager]
+default_dimensions: [project_manager]
+default_scope: live
+allowed_scopes: [live, archive, all]
+empty_live_ok: true
+empty_live_ok_reason: "Live portfolio may have zero overdue started tasks."
+synonyms:
+  - late tasks
+  - overdue tasks
+  - unexplained delays
+  - amber delays
+  - which project managers have the most unexplained delays
+verified_goldens:
+  - 26_unexplained_delays_by_project_manager.sql
+notes: |
+  Unexplained = late with no open RAID (Risk/Issue/Dependency Status=1) on the task.
+  Rank by unexplained_delay_tasks_count DESC before proportion.

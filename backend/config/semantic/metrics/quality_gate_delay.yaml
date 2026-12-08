@@ -1,0 +1,26 @@
+name: quality_gate_delay
+description: Quality gate delays by phase (live vs archive definitions differ)
+compiler_key: quality_gate_delay
+certified: true
+intent: ANALYTICAL
+formula: |
+  LIVE: planned QGFinishDate < today AND gate still open/active.
+  ARCHIVE: actual Quality Gate/QG task ActualFinishDate > planned QGFinishDate.
+  NEVER use QGFinishDate < GETDATE() alone on archive.
+source_entities: [project, project_phase, project_phase_task]
+required_joins: [project_to_phase]
+allowed_dimensions: [phase_name]
+default_dimensions: [phase_name]
+default_scope: live
+allowed_scopes: [live, archive]
+empty_live_ok: true
+empty_live_ok_reason: "Inflight projects may have no past-due open quality gates."
+synonyms:
+  - quality gate delays
+  - QG delays
+  - which phases generate quality gate delays
+  - least quality gate delays
+verified_goldens:
+  - 39_quality_gate_delays_by_phase_inflight.sql
+  - 40_quality_gate_delays_by_phase_archive.sql
+  - 41_quality_gate_delays_least_by_phase_inflight.sql

@@ -1,0 +1,25 @@
+name: supplier_quality_by_pm
+description: Supplier quality delivery performance by project manager
+compiler_key: supplier_quality_by_pm
+certified: true
+intent: ANALYTICAL
+formula: |
+  Quality = IsSpecificationMet + IsDefectFree + IsQuantityMet + on-time delivery
+  + on-budget (ActualCost <= Budget AND VarianceAgainstBudget >= 0).
+  Rank by overall_quality_percent DESC. 0% compliant is not "best".
+source_entities: [project_cost, project, inventory_supplier, user]
+required_joins: [project_cost_to_project, project_cost_to_supplier, project_to_project_manager]
+allowed_dimensions: [project_manager, supplier]
+default_dimensions: [project_manager, supplier]
+default_scope: live
+allowed_scopes: [live, archive]
+empty_live_ok: true
+empty_live_ok_reason: "Live pre-procurement often has zero ProjectCost rows (DD-correct empty)."
+synonyms:
+  - suppliers perform best by project manager
+  - quality delivery performance
+  - suppliers perform best by PM
+  - quality delivery by project manager
+verified_goldens:
+  - 63_suppliers_quality_by_pm_live.sql
+  - 64_suppliers_quality_by_pm_archive.sql

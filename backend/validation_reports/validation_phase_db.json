@@ -1,0 +1,35 @@
+{
+  "ts": "2026-08-30T20:42:14Z",
+  "verdict": "READY FOR CONTROLLED TESTING",
+  "production_ready": false,
+  "database": "EzpsDbDevs",
+  "org": 87,
+  "connectivity": "reachable",
+  "certified_metrics_executed": 7,
+  "certified_questions_ok": 11,
+  "certified_failures": 0,
+  "answer_level_verified": 0,
+  "true_profit_status": "BUSINESS CLARIFICATION REQUIRED",
+  "empty_live_ok": {
+    "cost_commitment_live_rows": 0,
+    "cost_commitment_archive_rows": 16,
+    "supplier_quality_by_pm_live_rows": 0,
+    "supplier_quality_by_pm_archive_rows": 50,
+    "rewritten_to_archive_or_exploratory": false
+  },
+  "tenant": {
+    "org87_true_profit_rows": 5,
+    "org1_true_profit_rows": 0,
+    "isolation": "compiled_literal_check_not_injection_or_rls"
+  },
+  "golden_integration": {
+    "passed": 63,
+    "failed": 2,
+    "failed_files": [
+      "43_pm_ontime_phase_matched_last10_archive.sql",
+      "55_pm_milestone_met_missed_rates.sql"
+    ],
+    "note": "Golden files are eval fixtures, not certified compiler output."
+  },
+  "detail_file": "db_execution.json"
+}

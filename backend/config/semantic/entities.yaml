@@ -1,0 +1,103 @@
+# EZPS Semantic Layer — entities (logical → physical)
+# Schema source: schema_exports/2026-04-18_tables_columns.csv (current project export)
+# Future: replace adapter with INFORMATION_SCHEMA without changing these logical names.
+
+version: 1
+schema_source: schema_exports/2026-04-18_tables_columns.csv
+
+entities:
+  project:
+    description: EZPS project (tenant-scoped via OrganizationID)
+    table: dbo.Project
+    alias: p
+    primary_key: ProjectID
+    tenant_column: OrganizationID
+    soft_delete_column: IsDeleted
+    portfolio_column: IsArchived
+    notes: "Tenant filter ALWAYS on Project.OrganizationID for project-domain queries."
+
+  project_cost:
+    description: Project cost / PO / delivery QA lines
+    table: dbo.ProjectCost
+    alias: pc
+    primary_key: CostID
+    soft_delete_column: IsDeleted
+    notes: "Supplier KPIs live here (SupplierId, delivery dates, QA flags, Budget/ActualCost)."
+
+  inventory_supplier:
+    description: Supplier master catalog (often shared across orgs)
+    table: dbo.InventorySupplier
+    alias: s
+    primary_key: SupplierID
+    soft_delete_column: IsDeleted
+    tenant_column: OrgnizationID  # spelling as in DB
+    shared_catalog: true
+    notes: "Do NOT require s.OrgnizationID = project tenant when joining from ProjectCost."
+
+  customer:
+    description: Customer master
+    table: dbo.Customer
+    alias: c
+    primary_key: CustomerID
+    soft_delete_column: IsDeleted
+    tenant_column: OrgnizationID
+
+  user:
+    description: Application user (project managers, owners)
+    table: dbo.[User]
+    alias: u
+    primary_key: UserID
+    soft_delete_column: IsDeleted
+    tenant_column: OrganisationID  # UK spelling
+    notes: "Project.ProjectManager → User.UserID; User.OrganisationID uses UK spelling."
+
+  project_phase:
+    description: Project phase (Initiate…Close) with quality gate dates
+    table: dbo.ProjectPhase
+    alias: ph
+    primary_key: PhaseID
+    soft_delete_column: IsDeleted
+
+  project_phase_task:
+    description: Phase task / schedule work item
+    table: dbo.ProjectPhaseTask
+    alias: t
+    primary_key: TaskID
+    soft_delete_column: IsDeleted
+
+  raid_risk:
+    description: Open RAID risk linked to project/task
+    table: dbo.RaidRisk
+    alias: rr
+    primary_key: RiskID
+    soft_delete_column: IsDeleted
+
+  raid_issue:
+    description: Open RAID issue linked to project/task
+    table: dbo.RaidIssue
+    alias: ri
+    primary_key: IssueID
+    soft_delete_column: IsDeleted
+
+  raid_dependency:
+    description: Open RAID dependency linked to project/task
+    table: dbo.RaidDependency
+    alias: rd
+    primary_key: DependencyID
+    soft_delete_column: IsDeleted
+
+  project_milestones:
+    description: Project milestones (contractual when RevenueValue > 0)
+    table: dbo.ProjectMilestones
+    alias: m
+    primary_key: MilestoneID
+    soft_delete_column: IsDeleted
+
+  project_milestone_type:
+    description: Shared milestone type catalog
+    table: dbo.ProjectMilestoneType
+    alias: mt
+    primary_key: Id
+    soft_delete_column: IsDeleted
+    shared_catalog: true
+    notes: "Do NOT filter OrganisationId to project tenant."
